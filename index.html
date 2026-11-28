@@ -17,7 +17,7 @@
     }
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+
   body {
     margin: 0; background: var(--bg); color: var(--ink);
     font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -40,10 +40,13 @@
   }
   #neu-laden:disabled { opacity: .5; cursor: default; }
   nav { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0; }
+  nav { scrollbar-width: none; }
+  nav::-webkit-scrollbar { display: none; }
   nav a {
     flex: none; text-decoration: none; color: var(--ink); background: var(--chip);
     padding: 5px 12px; border-radius: 999px; font-size: 14px;
   }
+  nav a.aktiv { background: var(--ink); color: var(--bg); }
   main { padding-bottom: 60px; }
   #hinweis { display: none; margin: 14px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--chip); font-size: 14px; }
   section { scroll-margin-top: 110px; }
@@ -51,7 +54,7 @@
     font-size: 15px; text-transform: uppercase; letter-spacing: .1em;
     margin: 26px 0 8px; padding-bottom: 6px; border-bottom: 2px solid var(--ink);
   }
-  section#breaking h2 { color: var(--accent); border-color: var(--accent); }
+  section.breaking h2 { color: var(--accent); border-color: var(--accent); }
   ul { list-style: none; margin: 0; padding: 0; }
   li { padding: 9px 8px; border-bottom: 1px solid var(--line); border-radius: 6px; transition: background 2s; }
   li.frisch { background: var(--neu); }
@@ -59,11 +62,9 @@
   li a:hover { text-decoration: underline; }
   .meta { font-size: 13px; color: var(--dim); margin-top: 1px; }
   .eil { background: var(--accent); color: #fff; font-weight: 700; font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-right: 6px; letter-spacing: .05em; }
-  section#breaking li a { font-size: 18px; }
-  .mehr {
-    margin-top: 8px; border: 0; background: none; color: var(--dim);
-    font: inherit; font-size: 14px; cursor: pointer; padding: 6px 8px;
-  }
+  section.breaking li a { font-size: 18px; }
+  .mehr { display: inline-block; margin-top: 6px; color: var(--dim); font-size: 14px; padding: 6px 8px; text-decoration: none; }
+  .mehr:hover { color: var(--ink); }
   .leer { color: var(--dim); font-size: 14px; padding: 8px; }
   footer { margin-top: 30px; color: var(--dim); font-size: 13px; }
 </style>
@@ -88,14 +89,15 @@
     Schlagzeilen und Links aus den öffentlichen Nachrichten-Feeds der genannten Quellen. Die Texte stehen bei den Quellen.
     Privates Lernprojekt, keine Einnahmen. Die Schlagzeilen werden etwa alle 10 Minuten neu eingesammelt.
     Breaking zeigt Eilmeldungen und die Themen, über die in den letzten 48 Stunden die meisten Quellen berichtet haben.
+    Die Themen-Reiter werden per Stichwort aus allen Quellen gefüllt, einzelne Fehltreffer sind möglich.
   </footer>
 </main>
 
 <script>
 (function () {
-  var ANFANG = 8;          // so viele Meldungen je Rubrik zeigen, der Rest hinter "mehr"
+  var VORSCHAU = 4;        // so viele Meldungen je Rubrik auf der Startseite
   var ABSTAND = 60000;     // alle 60 Sekunden nach neuen Daten schauen
-  var daten = null, bekannt = null, offen = {};
+  var daten = null, bekannt = null;
   var el = function (id) { return document.getElementById(id); };
 
   function vor(ms) {
@@ -126,43 +128,62 @@
     hinweis(alter > 45 * 60000 ? "Der letzte Sammellauf ist länger als 45 Minuten her (" + vor(alter) + "). GitHub ist gerade im Verzug." : "");
   }
 
+  function meldungZeile(m, jetzt, frisch) {
+    var li = document.createElement("li");
+    if (frisch && frisch[m.link]) li.className = "frisch";
+    var link = document.createElement("a");
+    if (typeof m.link === "string" && m.link.indexOf("https://") === 0) { link.href = m.link; link.target = "_blank"; link.rel = "noopener"; }
+    link.textContent = m.titel;
+    var meta = document.createElement("div"); meta.className = "meta";
+    var d = new Date(m.zeit);
+    if (m.eil) { var e = document.createElement("span"); e.className = "eil"; e.textContent = "EIL"; meta.appendChild(e); }
+    var text = m.quelle + " · " + (m.gesehen ? "gesehen " : "") + vor(jetzt - d.getTime()) + " · " + uhr(d) + " Uhr";
+    if (m.anzahl > 1 && Array.isArray(m.auch)) text += " · auch bei " + m.auch.join(", ");
+    meta.appendChild(document.createTextNode(text));
+    li.appendChild(link); li.appendChild(meta);
+    return li;
+  }
+
+  function aktiverTab() {
+    var h = (location.hash || "").replace("#", "");
+    var gibtEs = daten && (daten.rubriken || []).some(function (r) { return r.id === h; });
+    return gibtEs ? h : "start";
+  }
+
   function zeichne(frisch) {
-    var jetzt = Date.now();
+    var jetzt = Date.now(), tab = aktiverTab();
     var nav = el("nav"), inhalt = el("inhalt");
     nav.textContent = ""; inhalt.textContent = "";
-    (daten.rubriken || []).forEach(function (r) {
-      var a = document.createElement("a");
-      a.href = "#" + r.id; a.textContent = r.name; nav.appendChild(a);
 
-      var sec = document.createElement("section"); sec.id = r.id;
-      var h = document.createElement("h2"); h.textContent = r.name; sec.appendChild(h);
+    var reiter = [{ id: "start", name: "Start" }].concat(daten.rubriken || []);
+    reiter.forEach(function (r) {
+      var a = document.createElement("a");
+      a.href = "#" + r.id; a.textContent = r.name;
+      if (r.id === tab) { a.className = "aktiv"; a.setAttribute("aria-current", "page"); }
+      nav.appendChild(a);
+    });
+    var aktiv = nav.querySelector(".aktiv");
+    if (aktiv && aktiv.scrollIntoView) aktiv.scrollIntoView({ block: "nearest", inline: "center" });
+
+    (daten.rubriken || []).forEach(function (r) {
+      if (tab !== "start" && tab !== r.id) return;
       var liste = r.meldungen || [];
+      var sec = document.createElement("section"); sec.className = r.id === "breaking" ? "breaking" : "";
+      var h = document.createElement("h2");
+      h.textContent = r.name + (tab === "start" ? "" : " · " + liste.length + " Meldungen");
+      sec.appendChild(h);
       if (!liste.length) {
         var leer = document.createElement("div"); leer.className = "leer";
-        leer.textContent = "Gerade keine Meldungen."; sec.appendChild(leer);
+        leer.textContent = "Gerade keine Meldungen zu diesem Thema."; sec.appendChild(leer);
       }
       var ul = document.createElement("ul");
-      var grenze = offen[r.id] ? liste.length : ANFANG;
-      liste.slice(0, grenze).forEach(function (m) {
-        var li = document.createElement("li");
-        if (frisch && frisch[m.link]) li.className = "frisch";
-        var link = document.createElement("a");
-        if (typeof m.link === "string" && m.link.indexOf("https://") === 0) { link.href = m.link; link.target = "_blank"; link.rel = "noopener"; }
-        link.textContent = m.titel;
-        var meta = document.createElement("div"); meta.className = "meta";
-        var d = new Date(m.zeit);
-        if (m.eil) { var e = document.createElement("span"); e.className = "eil"; e.textContent = "EIL"; meta.appendChild(e); }
-        var text = m.quelle + " · " + (m.gesehen ? "gesehen " : "") + vor(jetzt - d.getTime()) + " · " + uhr(d) + " Uhr";
-        if (m.anzahl > 1 && Array.isArray(m.auch)) text += " · auch bei " + m.auch.join(", ");
-        meta.appendChild(document.createTextNode(text));
-        li.appendChild(link); li.appendChild(meta); ul.appendChild(li);
-      });
+      var grenze = (tab === "start" && r.id !== "breaking") ? VORSCHAU : liste.length;
+      liste.slice(0, grenze).forEach(function (m) { ul.appendChild(meldungZeile(m, jetzt, frisch)); });
       sec.appendChild(ul);
-      if (liste.length > ANFANG && !offen[r.id]) {
-        var b = document.createElement("button"); b.className = "mehr"; b.type = "button";
-        b.textContent = "Weitere " + (liste.length - ANFANG) + " anzeigen";
-        b.addEventListener("click", function () { offen[r.id] = true; zeichne(null); });
-        sec.appendChild(b);
+      if (tab === "start" && liste.length > grenze) {
+        var mehr = document.createElement("a"); mehr.className = "mehr"; mehr.href = "#" + r.id;
+        mehr.textContent = "Alle " + liste.length + " in " + r.name + " →";
+        sec.appendChild(mehr);
       }
       inhalt.appendChild(sec);
     });
@@ -202,6 +223,7 @@
   }
 
   el("neu-laden").addEventListener("click", function () { lade(true); });
+  window.addEventListener("hashchange", function () { if (daten) { zeichne(null); window.scrollTo(0, 0); } });
   document.addEventListener("visibilitychange", function () { if (!document.hidden) lade(false); });
   setInterval(function () { if (!document.hidden) lade(false); }, ABSTAND);
   lade(false);

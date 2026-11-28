@@ -102,7 +102,8 @@ def lies_feed(url, versuche=3):
         link = link_von(knoten)
         if not titel or not link.startswith("https://"):
             continue
-        eintraege.append({"titel": titel, "link": link, "zeit": zeit_von(knoten)})
+        text = sauber(kind_text(knoten, "description") or kind_text(knoten, "summary"))[:400]
+        eintraege.append({"titel": titel, "link": link, "zeit": zeit_von(knoten), "text": text})
     return eintraege
 
 
@@ -139,6 +140,28 @@ def themen_finden(meldungen):
         t["quellen"] = sorted({m["quelle"] for m in t["meldungen"]})
         t["neueste"] = t["meldungen"][0]
     return themen
+
+
+def stichwort_pruefer(stichwoerter):
+    """'Klima*' passt auf Wortanfang (Klimaschutz), 'Xi' nur auf das ganze Wort.
+    Woerter ganz in Grossbuchstaben (EU, KI) muessen auch gross geschrieben sein."""
+    gross, normal = [], []
+    for w in stichwoerter:
+        anfang = w.endswith("*")
+        kern = re.escape(w.rstrip("*"))
+        muster = r"(?<![\wäöüÄÖÜß])" + kern + ("" if anfang else r"(?![\wäöüÄÖÜß])")
+        (gross if w.rstrip("*-").isupper() else normal).append(muster)
+    r_gross = re.compile("|".join(gross)) if gross else None
+    r_normal = re.compile("|".join(normal), re.IGNORECASE) if normal else None
+
+    def passt(text):
+        return bool((r_gross and r_gross.search(text)) or (r_normal and r_normal.search(text)))
+    return passt
+
+
+def ausgabe(m):
+    """Nur die Felder, die auf die Seite sollen (ohne den Hilfstext)."""
+    return {k: v for k, v in m.items() if not k.startswith("_")}
 
 
 def main():
@@ -178,7 +201,7 @@ def main():
             if zeit < grenze:
                 continue
             m = {"titel": e["titel"], "quelle": quelle["name"], "link": e["link"],
-                 "zeit": zeit.isoformat(timespec="seconds")}
+                 "zeit": zeit.isoformat(timespec="seconds"), "_text": e.get("text", "")}
             if nur_gesehen:
                 m["gesehen"] = True
             fertig.append(m)
@@ -187,6 +210,9 @@ def main():
     # 1. Die normalen Rubriken
     rubriken, vergeben = [], set()
     for rubrik in plan["rubriken"]:
+        if "stichwoerter" in rubrik:  # Themen-Rubrik, wird weiter unten aus dem Pool gefuellt
+            rubriken.append({"id": rubrik["id"], "name": rubrik["name"], "meldungen": []})
+            continue
         meldungen = []
         for quelle in rubrik["quellen"]:
             neu = hole(quelle, rubrik["name"])
@@ -220,8 +246,25 @@ def main():
     for r in rubriken:
         if r["id"] in b.get("aus_rubriken", []):
             becken.extend(r["meldungen"])
-    for quelle in b.get("zusatz", []):
-        becken.extend(hole(quelle, "Breaking") or [])
+    # Der Pool: breite Quellen, aus denen die Themen-Rubriken per Stichwort gefuellt werden
+    pool = {}
+    for quelle in plan.get("pool", []):
+        for m in hole(quelle, "Pool") or []:
+            pool.setdefault(m["link"], m)
+    becken.extend(pool.values())
+    for r in rubriken:
+        if r["id"] not in ("sport", "kultur"):
+            for m in r["meldungen"]:
+                pool.setdefault(m["link"], m)
+    for rubrik, ziel in zip(plan["rubriken"], rubriken):
+        if "stichwoerter" not in rubrik:
+            continue
+        passt = stichwort_pruefer(rubrik["stichwoerter"])
+        treffer = [m for m in pool.values() if passt(m["titel"]) or passt(m.get("_text", ""))]
+        # Titel-Treffer sind verlaesslicher als Treffer nur im Vorspann: die kommen zuerst dran
+        treffer.sort(key=lambda m: m["zeit"], reverse=True)
+        ziel["meldungen"] = treffer[:rubrik.get("max", maximal)]
+        print(f"Thema {rubrik['name']:20} {len(treffer)} Treffer")
     ohne = b.get("ohne_adressen", [])  # z. B. Sport soll nicht in Breaking landen
     einmalig = {}
     for m in becken:
@@ -243,6 +286,8 @@ def main():
     if not breaking:  # nichts gefunden: lieber den letzten Stand zeigen als eine leere Rubrik
         breaking = [m for m in alt_rubriken.get("breaking", []) if datetime.fromisoformat(m["zeit"]) >= grenze]
     rubriken.insert(0, {"id": "breaking", "name": "Breaking", "meldungen": breaking[:anzahl]})
+    for r in rubriken:
+        r["meldungen"] = [ausgabe(m) for m in r["meldungen"]]
 
     gesamt = sum(len(r["meldungen"]) for r in rubriken)
     if gesamt == 0 and DATEN.exists():

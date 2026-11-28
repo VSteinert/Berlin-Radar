@@ -39,6 +39,297 @@
       ]
     },
     {
+      "id": "europa",
+      "name": "Europa",
+      "stichwoerter": [
+        "EU",
+        "EU-*",
+        "Brüssel*",
+        "Europa*",
+        "europäisch*",
+        "Kommission",
+        "von der Leyen",
+        "Europaparlament*",
+        "Eurozone",
+        "EZB",
+        "Binnenmarkt*",
+        "Schengen*",
+        "Mercosur"
+      ]
+    },
+    {
+      "id": "china",
+      "name": "China",
+      "stichwoerter": [
+        "China*",
+        "chinesisch*",
+        "Peking*",
+        "Xi",
+        "Taiwan*",
+        "Hongkong*",
+        "Huawei",
+        "BYD",
+        "Volksrepublik",
+        "Shanghai",
+        "Shenzhen",
+        "TikTok",
+        "Seidenstraße*"
+      ]
+    },
+    {
+      "id": "sicherheit",
+      "name": "Sicherheit",
+      "stichwoerter": [
+        "NATO",
+        "Nato",
+        "Bundeswehr*",
+        "Verteidigung*",
+        "Rüstung*",
+        "Ukraine*",
+        "Drohne*",
+        "Pistorius",
+        "Wehrpflicht*",
+        "Wehrdienst*",
+        "Militär*",
+        "Waffen*",
+        "Rheinmetall",
+        "Raketen*",
+        "Cyberangriff*",
+        "Spionage*",
+        "Sabotage*",
+        "Geheimdienst*",
+        "Gaza*",
+        "Israel*",
+        "Iran*"
+      ]
+    },
+    {
+      "id": "klima",
+      "name": "Klima",
+      "stichwoerter": [
+        "Klima*",
+        "CO2*",
+        "Emission*",
+        "Energiewende*",
+        "Erneuerbare*",
+        "Windkraft*",
+        "Windenergie*",
+        "Solar*",
+        "Photovoltaik*",
+        "Wärmepumpe*",
+        "Heizungsgesetz*",
+        "Wasserstoff*",
+        "Kohleausstieg*",
+        "Erderwärmung*",
+        "Weltklimakonferenz*",
+        "COP31",
+        "Stromnetz*",
+        "Strompreis*",
+        "Gaskraftwerk*",
+        "Atomkraft*",
+        "Hitzewelle*",
+        "Dürre*",
+        "Extremwetter*"
+      ]
+    },
+    {
+      "id": "esg",
+      "name": "ESG",
+      "stichwoerter": [
+        "ESG",
+        "Nachhaltigkeit*",
+        "nachhaltig*",
+        "Lieferkette*",
+        "CSRD",
+        "Taxonomie*",
+        "Greenwashing*",
+        "Menschenrechte*",
+        "Kinderarbeit*",
+        "Kreislaufwirtschaft*",
+        "Sorgfaltspflicht*",
+        "Diversität*",
+        "Entwaldung*",
+        "Mindestlohn*",
+        "Tariftreue*",
+        "Betriebsrat*",
+        "Mitbestimmung*"
+      ]
+    },
+    {
+      "id": "wirtschaft",
+      "name": "Wirtschaft",
+      "stichwoerter": [
+        "Konzern*",
+        "Dax*",
+        "DAX",
+        "Vorstand*",
+        "Aufsichtsrat*",
+        "Börse*",
+        "Konjunktur*",
+        "Insolvenz*",
+        "Übernahme*",
+        "Quartal*",
+        "Gewinn*",
+        "Umsatz*",
+        "Stellenabbau*",
+        "Industrie*",
+        "Zölle*",
+        "Zoll*",
+        "Inflation*",
+        "Leitzins*",
+        "Start-up*",
+        "Startup*",
+        "Mittelstand*",
+        "Export*",
+        "Rezession*",
+        "Wirtschaftswachstum*",
+        "Autobauer*",
+        "Chiphersteller*"
+      ]
+    },
+    {
+      "id": "bildung",
+      "name": "Bildung",
+      "stichwoerter": [
+        "Bildung*",
+        "Schule*",
+        "Schüler*",
+        "Lehrer*",
+        "Lehrkräfte*",
+        "Kita*",
+        "Abitur*",
+        "Pisa*",
+        "PISA",
+        "Hochschule*",
+        "Universität*",
+        "Studierende*",
+        "Bafög*",
+        "BAföG",
+        "Kultusminister*",
+        "Ausbildung*",
+        "Azubi*",
+        "Berufsschule*",
+        "Ganztag*",
+        "Lehrermangel*",
+        "Startchancen*"
+      ]
+    },
+    {
+      "id": "forschung",
+      "name": "Forschung",
+      "stichwoerter": [
+        "Forschung*",
+        "Forscher*",
+        "Wissenschaft*",
+        "Studie",
+        "Innovation*",
+        "Künstliche Intelligenz",
+        "KI",
+        "KI-*",
+        "Quanten*",
+        "Max-Planck*",
+        "Fraunhofer*",
+        "Helmholtz*",
+        "Leibniz-*",
+        "DFG",
+        "Nobelpreis*",
+        "Exzellenz*",
+        "Biotech*",
+        "Chip*",
+        "Halbleiter*",
+        "Supercomputer*",
+        "Kernfusion*"
+      ]
+    },
+    {
+      "id": "agrar",
+      "name": "Agrar & Ernährung",
+      "stichwoerter": [
+        "Landwirt*",
+        "Agrar*",
+        "Bauern*",
+        "Ernte*",
+        "Lebensmittel*",
+        "Ernährung*",
+        "Tierwohl*",
+        "Tierhaltung*",
+        "Glyphosat*",
+        "Pestizid*",
+        "Dünge*",
+        "Milchpreis*",
+        "Fleisch*",
+        "Supermarkt*",
+        "Discounter*",
+        "Getreide*",
+        "Weizen*",
+        "Schweinepest*",
+        "Vogelgrippe*",
+        "Geflügelpest*",
+        "Bio-*",
+        "Ökolandbau*",
+        "Gentechnik*"
+      ]
+    },
+    {
+      "id": "afrika",
+      "name": "Afrika",
+      "stichwoerter": [
+        "Afrika*",
+        "afrikanisch*",
+        "Sahel*",
+        "Nigeria*",
+        "Südafrika*",
+        "Kenia*",
+        "Äthiopien*",
+        "Sudan*",
+        "Kongo*",
+        "Mali",
+        "Niger",
+        "Ghana*",
+        "Senegal*",
+        "Ruanda*",
+        "Uganda*",
+        "Tansania*",
+        "Marokko*",
+        "Ägypten*",
+        "Tunesien*",
+        "Algerien*",
+        "Libyen*",
+        "Somalia*",
+        "Simbabwe*",
+        "Mosambik*",
+        "Namibia*",
+        "Burkina Faso"
+      ]
+    },
+    {
+      "id": "raumfahrt",
+      "name": "Raumfahrt",
+      "stichwoerter": [
+        "Raumfahrt*",
+        "Weltraum*",
+        "Rakete",
+        "Raketenstart*",
+        "Satellit*",
+        "ESA",
+        "NASA",
+        "Nasa",
+        "SpaceX",
+        "Starship",
+        "Starlink",
+        "ISS",
+        "Raumstation*",
+        "Mond*",
+        "Mars",
+        "Astronaut*",
+        "Ariane*",
+        "Isar Aerospace",
+        "Asteroid*",
+        "Teleskop*",
+        "Raumsonde*"
+      ]
+    },
+    {
       "id": "sport",
       "name": "Sport",
       "quellen": [
@@ -79,20 +370,6 @@
         "url": "https://www.spiegel.de/schlagzeilen/eilmeldungen/index.rss"
       }
     ],
-    "zusatz": [
-      {
-        "name": "Tagesschau",
-        "url": "https://www.tagesschau.de/index~rss2.xml"
-      },
-      {
-        "name": "Spiegel",
-        "url": "https://www.spiegel.de/schlagzeilen/index.rss"
-      },
-      {
-        "name": "Zeit",
-        "url": "https://newsfeed.zeit.de/index"
-      }
-    ],
     "ohne_adressen": [
       "/sport/",
       "sportschau.de",
@@ -112,5 +389,111 @@
       "biathlon",
       "skispringen"
     ]
-  }
+  },
+  "pool": [
+    {
+      "name": "Tagesschau",
+      "url": "https://www.tagesschau.de/index~rss2.xml"
+    },
+    {
+      "name": "Tagesschau",
+      "url": "https://www.tagesschau.de/ausland/index~rss2.xml"
+    },
+    {
+      "name": "Tagesschau",
+      "url": "https://www.tagesschau.de/wirtschaft/index~rss2.xml"
+    },
+    {
+      "name": "Tagesschau",
+      "url": "https://www.tagesschau.de/wissen/index~rss2.xml"
+    },
+    {
+      "name": "Spiegel",
+      "url": "https://www.spiegel.de/schlagzeilen/index.rss"
+    },
+    {
+      "name": "Spiegel",
+      "url": "https://www.spiegel.de/wirtschaft/index.rss"
+    },
+    {
+      "name": "Spiegel",
+      "url": "https://www.spiegel.de/ausland/index.rss"
+    },
+    {
+      "name": "Spiegel",
+      "url": "https://www.spiegel.de/wissenschaft/index.rss"
+    },
+    {
+      "name": "Zeit",
+      "url": "https://newsfeed.zeit.de/index"
+    },
+    {
+      "name": "Zeit",
+      "url": "https://newsfeed.zeit.de/wirtschaft/index"
+    },
+    {
+      "name": "Zeit",
+      "url": "https://newsfeed.zeit.de/wissen/index"
+    },
+    {
+      "name": "FAZ",
+      "url": "https://www.faz.net/rss/aktuell/"
+    },
+    {
+      "name": "FAZ",
+      "url": "https://www.faz.net/rss/aktuell/wirtschaft/"
+    },
+    {
+      "name": "Süddeutsche",
+      "url": "https://rss.sueddeutsche.de/rss/Topthemen"
+    },
+    {
+      "name": "Süddeutsche",
+      "url": "https://rss.sueddeutsche.de/rss/Wirtschaft"
+    },
+    {
+      "name": "Deutschlandfunk",
+      "url": "https://www.deutschlandfunk.de/nachrichten-100.rss"
+    },
+    {
+      "name": "Deutsche Welle",
+      "url": "https://rss.dw.com/xml/rss-de-all"
+    },
+    {
+      "name": "n-tv",
+      "url": "https://www.n-tv.de/rss"
+    },
+    {
+      "name": "taz",
+      "url": "https://taz.de/!p4608;rss/"
+    },
+    {
+      "name": "Handelsblatt",
+      "url": "https://www.handelsblatt.com/contentexport/feed/top-themen"
+    },
+    {
+      "name": "Euractiv",
+      "url": "https://www.euractiv.de/feed/"
+    },
+    {
+      "name": "Klimareporter",
+      "url": "https://www.klimareporter.de/rss"
+    },
+    {
+      "name": "heise",
+      "url": "https://www.heise.de/rss/heise-atom.xml"
+    },
+    {
+      "name": "Agrarheute",
+      "url": "https://www.agrarheute.com/rss.xml"
+    },
+    {
+      "name": "Bildungsklick",
+      "url": "https://bildungsklick.de/rss.xml"
+    },
+    {
+      "name": "idw",
+      "url": "https://idw-online.de/de/pressreleasesrss"
+    }
+  ]
 }
