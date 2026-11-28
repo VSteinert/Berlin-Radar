@@ -90,7 +90,7 @@
   <footer>
     Schlagzeilen und Links aus den öffentlichen Nachrichten-Feeds der genannten Quellen. Die Texte stehen bei den Quellen.
     Privates Lernprojekt, keine Einnahmen. Die Schlagzeilen werden etwa alle 10 Minuten neu eingesammelt.
-    Breaking zeigt nur Primärquellen: amtliche Warnungen, Behörden, Parlamente. Steht „auch bei“ dabei, hat die Presse die Meldung aufgegriffen.
+    Breaking zeigt amtliche Warnungen und die Themen, über die die meisten Quellen berichten. Gibt es dazu eine Meldung der Behörde selbst, führt der Link dorthin.
     Artikel hinter einer Bezahlschranke sind ausgeblendet, soweit sie erkannt werden. <button class="schalter" id="plus-schalter" type="button">Bezahl-Artikel einblenden</button>
     Die Themen-Reiter werden per Stichwort aus allen Quellen gefüllt, einzelne Fehltreffer sind möglich.
   </footer>
@@ -141,6 +141,7 @@
     var meta = document.createElement("div"); meta.className = "meta";
     var d = new Date(m.zeit);
     if (m.warnung) { var e = document.createElement("span"); e.className = "eil"; e.textContent = "WARNUNG"; meta.appendChild(e); }
+    if (m.amtlich) { var am = document.createElement("span"); am.className = "plus"; am.textContent = "Originalquelle"; meta.appendChild(am); }
     if (m.plus) { var pl = document.createElement("span"); pl.className = "plus"; pl.textContent = "Bezahl-Artikel"; meta.appendChild(pl); }
     var text = m.quelle + " · " + (m.gesehen ? "gesehen " : "") + vor(jetzt - d.getTime()) + " · " + uhr(d) + " Uhr";
     if (m.anzahl > 1 && Array.isArray(m.auch)) text += " · auch bei " + m.auch.join(", ");

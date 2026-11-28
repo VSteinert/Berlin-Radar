@@ -295,19 +295,39 @@ def main():
         ziel["meldungen"] = treffer[:rubrik.get("max", maximal)]
         print(f"Thema {rubrik['name']:20} {len(treffer)} Treffer")
 
-    # 5. Breaking: nur Primaerquellen. Reihenfolge: amtliche Warnungen zuerst, dann Meldungen,
-    #    die auch die Presse aufgegriffen hat (je mehr Quellen, desto weiter oben), dann die neuesten.
-    anzahl = plan.get("breaking", {}).get("anzahl", 6)
-    presse = [(woerter(m["titel"]), m["quelle"]) for m in pool.values()]
-    presse = [(w, q) for w, q in presse if len(w) >= 2]
-    amtliche_namen = {q["name"] for q in plan.get("primaer", [])}
-    for m in amtlich:
-        w = woerter(m["titel"])
-        echo = sorted({q for w2, q in presse if len(w) >= 2 and aehnlich(w, w2)} - amtliche_namen)
-        if echo:
-            m["anzahl"], m["auch"] = len(echo) + 1, echo
-    breaking = sorted([m for m in amtlich if not m.get("_nicht_breaking")], key=lambda m: (bool(m.get("warnung")), len(m.get("auch", [])), m["zeit"]),
-                      reverse=True)[:anzahl]
+    # 5. Breaking. Die Presse bestimmt, welches Thema gross ist (je mehr Quellen, desto weiter oben).
+    #    Verlinkt wird die Primaerquelle, wenn es zu dem Thema eine gibt, sonst eine frei lesbare Quelle.
+    #    Amtliche Warnungen stehen immer ganz oben.
+    b = plan.get("breaking", {})
+    anzahl = b.get("anzahl", 6)
+    try:
+        bekannt_bezahlt = {l for l, v in json.loads((ORDNER / "paywall.json").read_text(encoding="utf-8")).items() if v}
+    except (OSError, ValueError):
+        bekannt_bezahlt = set()
+    frei_zuerst = b.get("frei_zuerst", ["Tagesschau", "Deutschlandfunk", "rbb24", "Deutsche Welle"])
+    kandidaten = [m for m in pool.values()
+                  if not sperre(m["titel"]) and not any(teil in m["link"] for teil in ohne_adr)]
+    themen = [t for t in themen_finden(kandidaten) if len(t["quellen"]) >= b.get("min_quellen", 2)]
+    themen.sort(key=lambda t: (len(t["quellen"]), t["neueste"]["zeit"]), reverse=True)
+    amtlich_w = [(woerter(m["titel"]), m) for m in amtlich]
+
+    breaking = [dict(m) for m in amtlich if m.get("warnung")]
+    drin = {m["link"] for m in breaking}
+    for t in themen:
+        if len(breaking) >= anzahl:
+            break
+        original = next((m for w, m in amtlich_w if len(w) >= 2 and any(aehnlich(w, w2) for w2 in t["woerter"])), None)
+        if original:
+            wahl = dict(original, amtlich=True)
+        else:
+            lesbar = [m for m in t["meldungen"] if m["link"] not in bekannt_bezahlt] or t["meldungen"]
+            wahl = dict(next((m for m in lesbar if m["quelle"] in frei_zuerst), lesbar[0]))
+        if wahl["link"] in drin:
+            continue
+        drin.add(wahl["link"])
+        wahl["auch"] = [q for q in t["quellen"] if q != wahl["quelle"]]
+        wahl["anzahl"] = len(t["quellen"]) + (1 if original else 0)
+        breaking.append(wahl)
     if not breaking:  # nichts gefunden: lieber den letzten Stand zeigen als eine leere Rubrik
         breaking = alt_rubriken.get("breaking", [])
     rubriken.insert(0, {"id": "amtlich", "name": "Amtlich", "meldungen": amtlich[:maximal]})

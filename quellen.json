@@ -407,7 +407,8 @@
       "/sport/",
       "sportschau.de",
       "kicker.de"
-    ]
+    ],
+    "min_quellen": 3
   },
   "pool": [
     {
