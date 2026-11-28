@@ -58,6 +58,8 @@
   li a { color: inherit; text-decoration: none; font-weight: 600; display: block; }
   li a:hover { text-decoration: underline; }
   .meta { font-size: 13px; color: var(--dim); margin-top: 1px; }
+  .eil { background: var(--accent); color: #fff; font-weight: 700; font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-right: 6px; letter-spacing: .05em; }
+  section#breaking li a { font-size: 18px; }
   .mehr {
     margin-top: 8px; border: 0; background: none; color: var(--dim);
     font: inherit; font-size: 14px; cursor: pointer; padding: 6px 8px;
@@ -85,6 +87,7 @@
   <footer>
     Schlagzeilen und Links aus den öffentlichen Nachrichten-Feeds der genannten Quellen. Die Texte stehen bei den Quellen.
     Privates Lernprojekt, keine Einnahmen. Die Schlagzeilen werden etwa alle 10 Minuten neu eingesammelt.
+    Breaking zeigt Eilmeldungen und die Themen, über die in den letzten 48 Stunden die meisten Quellen berichtet haben.
   </footer>
 </main>
 
@@ -148,7 +151,10 @@
         link.textContent = m.titel;
         var meta = document.createElement("div"); meta.className = "meta";
         var d = new Date(m.zeit);
-        meta.textContent = m.quelle + " · " + (m.gesehen ? "gesehen " : "") + vor(jetzt - d.getTime()) + " · " + uhr(d) + " Uhr";
+        if (m.eil) { var e = document.createElement("span"); e.className = "eil"; e.textContent = "EIL"; meta.appendChild(e); }
+        var text = m.quelle + " · " + (m.gesehen ? "gesehen " : "") + vor(jetzt - d.getTime()) + " · " + uhr(d) + " Uhr";
+        if (m.anzahl > 1 && Array.isArray(m.auch)) text += " · auch bei " + m.auch.join(", ");
+        meta.appendChild(document.createTextNode(text));
         li.appendChild(link); li.appendChild(meta); ul.appendChild(li);
       });
       sec.appendChild(ul);
@@ -182,11 +188,17 @@
         (neu.rubriken || []).forEach(function (r) { (r.meldungen || []).forEach(function (m) { bekannt[m.link] = true; }); });
         daten = neu;
         if (geaendert) zeichne(frisch); else zeichne(null);
+        return geaendert ? "Neuer Stand" : "Schon aktuell";
       })
       .catch(function () {
         if (!daten) { el("stand").textContent = "Keine Daten"; hinweis("Die Schlagzeilen konnten nicht geladen werden. Der erste Sammellauf ist vielleicht noch nicht durch."); }
+        return "Keine Verbindung";
       })
-      .then(function () { knopf.disabled = false; knopf.textContent = "Aktualisieren"; });
+      .then(function (meldung) {
+        if (!vonHand) return;
+        knopf.textContent = meldung;
+        setTimeout(function () { knopf.disabled = false; knopf.textContent = "Aktualisieren"; }, 1800);
+      });
   }
 
   el("neu-laden").addEventListener("click", function () { lade(true); });

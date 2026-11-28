@@ -3,21 +3,6 @@
   "max_pro_rubrik": 40,
   "rubriken": [
     {
-      "id": "breaking",
-      "name": "Breaking",
-      "quellen": [
-        {
-          "name": "Spiegel Eil",
-          "url": "https://www.spiegel.de/schlagzeilen/eilmeldungen/index.rss"
-        },
-        {
-          "name": "Tagesschau",
-          "url": "https://www.tagesschau.de/index~rss2.xml"
-        }
-      ],
-      "max": 10
-    },
-    {
       "id": "berlin",
       "name": "Berlin",
       "quellen": [
@@ -81,5 +66,32 @@
         }
       ]
     }
-  ]
+  ],
+  "breaking": {
+    "anzahl": 6,
+    "aus_rubriken": [
+      "berlin",
+      "politik"
+    ],
+    "eil": [
+      {
+        "name": "Spiegel",
+        "url": "https://www.spiegel.de/schlagzeilen/eilmeldungen/index.rss"
+      }
+    ],
+    "zusatz": [
+      {
+        "name": "Tagesschau",
+        "url": "https://www.tagesschau.de/index~rss2.xml"
+      },
+      {
+        "name": "Spiegel",
+        "url": "https://www.spiegel.de/schlagzeilen/index.rss"
+      },
+      {
+        "name": "Zeit",
+        "url": "https://newsfeed.zeit.de/index"
+      }
+    ]
+  }
 }

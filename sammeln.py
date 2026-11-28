@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """BERLIN-RADAR: holt Schlagzeilen aus den Feeds in quellen.json und schreibt daten.json.
 
-Braucht nur Python, keine Zusatzpakete. Eine Quelle, die nicht antwortet,
-wird uebersprungen und unter "fehler" in daten.json vermerkt.
+Braucht nur Python, keine Zusatzpakete.
+- Eine Quelle, die nicht antwortet, wird dreimal versucht. Klappt es nicht, bleiben
+  ihre Meldungen vom letzten Lauf stehen und sie wird unter "fehler" vermerkt.
+- "Breaking" wird berechnet: Eilmeldungen zuerst, danach die Themen, ueber die in
+  den letzten 48 Stunden die meisten Quellen berichtet haben.
 """
 import html
 import json
 import re
 import sys
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -19,9 +23,19 @@ QUELLEN = ORDNER / "quellen.json"
 DATEN = ORDNER / "daten.json"
 KOPF = {"User-Agent": "Mozilla/5.0 (compatible; Berlin-Radar/1.0; privates Lernprojekt)"}
 
+# Woerter, die fuer den Themenvergleich nichts aussagen
+FUELLWOERTER = set("""
+aber alle allem allen aller alles also andere anderen auch beim bereits bisher dabei damit dann dass
+deren dessen deshalb deutlich diese diesem diesen dieser dieses doch dort durch eine einem einen einer
+eines erst erste ersten etwa fuer gegen geht gibt haben hatte heute hier immer jetzt kann kein keine
+koennen kommt laut mehr mehrere muss nach nicht noch oder ohne schon sehr sein seine seinen seiner
+seit sich sind sollen soll sowie ueber unter viele vier wegen weiter weitere werden wieder will wird
+wurde wurden zwei zwischen zum zur drei neue neuen neuer neues nun offenbar warum was wie wer wo
+berlin berliner deutschland deutsche deutschen deutscher jahr jahre jahren uhr update liveblog
+""".split())
+
 
 def lokal(tag):
-    """Tag-Name ohne Namensraum: '{http://...}entry' -> 'entry'."""
     return tag.rsplit("}", 1)[-1].lower()
 
 
@@ -66,10 +80,19 @@ def sauber(text):
     return re.sub(r"\s+", " ", html.unescape(text)).strip()
 
 
-def lies_feed(url):
-    anfrage = urllib.request.Request(url, headers=KOPF)
-    with urllib.request.urlopen(anfrage, timeout=20) as antwort:
-        roh = antwort.read()
+def lies_feed(url, versuche=3):
+    letzter = None
+    for nr in range(versuche):
+        try:
+            anfrage = urllib.request.Request(url, headers=KOPF)
+            with urllib.request.urlopen(anfrage, timeout=25) as antwort:
+                roh = antwort.read()
+            break
+        except Exception as e:
+            letzter = e
+            time.sleep(2 + 3 * nr)
+    else:
+        raise letzter
     wurzel = ET.fromstring(roh)
     eintraege = []
     for knoten in wurzel.iter():
@@ -83,60 +106,139 @@ def lies_feed(url):
     return eintraege
 
 
+def woerter(titel):
+    t = titel.lower()
+    for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
+        t = t.replace(a, b)
+    return {w for w in re.findall(r"[a-z0-9]{4,}", t) if w not in FUELLWOERTER}
+
+
+def aehnlich(a, b):
+    """Zwei Schlagzeilen meinen dasselbe Thema, wenn sie genug wichtige Woerter teilen."""
+    gemeinsam = a & b
+    if len(gemeinsam) < 2:
+        return False
+    return len(gemeinsam) / len(a | b) >= 0.25 or len(gemeinsam) >= 4
+
+
+def themen_finden(meldungen):
+    """Fasst Meldungen zum selben Thema zusammen. Jede Meldung: titel, quelle, link, zeit."""
+    themen = []
+    for m in sorted(meldungen, key=lambda m: m["zeit"], reverse=True):
+        w = woerter(m["titel"])
+        if len(w) < 2:
+            continue
+        for t in themen:
+            if any(aehnlich(w, w2) for w2 in t["woerter"]):
+                t["meldungen"].append(m)
+                t["woerter"].append(w)
+                break
+        else:
+            themen.append({"meldungen": [m], "woerter": [w]})
+    for t in themen:
+        t["quellen"] = sorted({m["quelle"] for m in t["meldungen"]})
+        t["neueste"] = t["meldungen"][0]
+    return themen
+
+
 def main():
     jetzt = datetime.now(timezone.utc)
     plan = json.loads(QUELLEN.read_text(encoding="utf-8"))
     grenze = jetzt - timedelta(hours=plan.get("max_alter_stunden", 48))
     maximal = plan.get("max_pro_rubrik", 40)
 
-    # Zeiten merken, zu denen eine Meldung ohne eigene Uhrzeit zuerst gesehen wurde
-    gesehen = {}
+    alt = {}
     if DATEN.exists():
         try:
             alt = json.loads(DATEN.read_text(encoding="utf-8"))
-            for rubrik in alt.get("rubriken", []):
-                for m in rubrik.get("meldungen", []):
-                    if m.get("gesehen"):
-                        gesehen[m["link"]] = m["zeit"]
-        except (ValueError, KeyError):
-            pass
+        except ValueError:
+            alt = {}
+    alt_rubriken = {r["id"]: r.get("meldungen", []) for r in alt.get("rubriken", [])}
+    gesehen = {m["link"]: m["zeit"] for ms in alt_rubriken.values() for m in ms if m.get("gesehen")}
 
-    fehler, rubriken, vergeben = [], [], set()
+    fehler = []
+
+    def hole(quelle, rubrik_name):
+        """Liest einen Feed. Gibt None zurueck, wenn die Quelle nicht antwortet."""
+        try:
+            eintraege = lies_feed(quelle["url"])
+        except Exception as e:
+            fehler.append({"rubrik": rubrik_name, "quelle": quelle["name"], "grund": str(e)[:200]})
+            print("FEHLER", quelle["name"], quelle["url"], e, file=sys.stderr)
+            return None
+        print(f"{rubrik_name:10} {quelle['name']:18} {len(eintraege)} Eintraege")
+        fertig = []
+        for e in eintraege:
+            if e["zeit"]:
+                zeit, nur_gesehen = min(e["zeit"], jetzt), False
+            else:
+                alt_zeit = gesehen.get(e["link"])
+                zeit = datetime.fromisoformat(alt_zeit) if alt_zeit else jetzt
+                nur_gesehen = True
+            if zeit < grenze:
+                continue
+            m = {"titel": e["titel"], "quelle": quelle["name"], "link": e["link"],
+                 "zeit": zeit.isoformat(timespec="seconds")}
+            if nur_gesehen:
+                m["gesehen"] = True
+            fertig.append(m)
+        return fertig
+
+    # 1. Die normalen Rubriken
+    rubriken, vergeben = [], set()
     for rubrik in plan["rubriken"]:
         meldungen = []
         for quelle in rubrik["quellen"]:
-            try:
-                eintraege = lies_feed(quelle["url"])
-            except Exception as e:  # eine kaputte Quelle darf den Lauf nicht stoppen
-                fehler.append({"rubrik": rubrik["name"], "quelle": quelle["name"], "grund": str(e)[:200]})
-                print("FEHLER", quelle["name"], quelle["url"], e, file=sys.stderr)
-                continue
-            if not eintraege:
+            neu = hole(quelle, rubrik["name"])
+            if neu is None:  # Quelle ausgefallen: Meldungen vom letzten Lauf behalten
+                neu = [m for m in alt_rubriken.get(rubrik["id"], [])
+                       if m["quelle"] == quelle["name"] and datetime.fromisoformat(m["zeit"]) >= grenze]
+            elif not neu:
                 fehler.append({"rubrik": rubrik["name"], "quelle": quelle["name"], "grund": "keine Eintraege gefunden"})
-            print(f"{rubrik['name']:10} {quelle['name']:18} {len(eintraege)} Eintraege")
-            for e in eintraege:
-                if e["link"] in vergeben:
-                    continue  # steht schon in einer frueheren Rubrik
-                if e["zeit"]:
-                    zeit, nur_gesehen = e["zeit"], False
-                    if zeit > jetzt:
-                        zeit = jetzt
-                else:
-                    alt_zeit = gesehen.get(e["link"])
-                    zeit = datetime.fromisoformat(alt_zeit) if alt_zeit else jetzt
-                    nur_gesehen = True
-                if zeit < grenze:
-                    continue
-                vergeben.add(e["link"])
-                m = {"titel": e["titel"], "quelle": quelle["name"], "link": e["link"],
-                     "zeit": zeit.isoformat(timespec="seconds")}
-                if nur_gesehen:
-                    m["gesehen"] = True
-                meldungen.append(m)
+            for m in neu:
+                if m["link"] not in vergeben:
+                    vergeben.add(m["link"])
+                    meldungen.append(m)
         meldungen.sort(key=lambda m: m["zeit"], reverse=True)
-        for m in meldungen[rubrik.get("max", maximal):]:
+        grenze_anzahl = rubrik.get("max", maximal)
+        for m in meldungen[grenze_anzahl:]:
             vergeben.discard(m["link"])
-        rubriken.append({"id": rubrik["id"], "name": rubrik["name"], "meldungen": meldungen[:rubrik.get("max", maximal)]})
+        rubriken.append({"id": rubrik["id"], "name": rubrik["name"], "meldungen": meldungen[:grenze_anzahl]})
+
+    # 2. Breaking: Eilmeldungen, dann die Themen mit den meisten Quellen
+    b = plan.get("breaking", {})
+    anzahl = b.get("anzahl", 6)
+    breaking, drin = [], set()
+    for quelle in b.get("eil", []):
+        for m in hole(quelle, "Eil") or []:
+            if m["link"] not in drin:
+                drin.add(m["link"])
+                breaking.append(dict(m, eil=True))
+    breaking.sort(key=lambda m: m["zeit"], reverse=True)
+
+    becken = []
+    for r in rubriken:
+        if r["id"] in b.get("aus_rubriken", []):
+            becken.extend(r["meldungen"])
+    for quelle in b.get("zusatz", []):
+        becken.extend(hole(quelle, "Breaking") or [])
+    einmalig = {}
+    for m in becken:
+        einmalig.setdefault(m["link"], m)
+    themen = [t for t in themen_finden(list(einmalig.values())) if len(t["quellen"]) >= 2]
+    themen.sort(key=lambda t: (len(t["quellen"]), t["neueste"]["zeit"]), reverse=True)
+    eil_woerter = [woerter(m["titel"]) for m in breaking]
+    for t in themen:
+        if len(breaking) >= anzahl:
+            break
+        m = t["neueste"]
+        if m["link"] in drin or any(aehnlich(woerter(m["titel"]), w) for w in eil_woerter if len(w) >= 2):
+            continue
+        drin.add(m["link"])
+        breaking.append(dict(m, anzahl=len(t["quellen"]), auch=[q for q in t["quellen"] if q != m["quelle"]]))
+    if not breaking:  # nichts gefunden: lieber den letzten Stand zeigen als eine leere Rubrik
+        breaking = [m for m in alt_rubriken.get("breaking", []) if datetime.fromisoformat(m["zeit"]) >= grenze]
+    rubriken.insert(0, {"id": "breaking", "name": "Breaking", "meldungen": breaking[:anzahl]})
 
     gesamt = sum(len(r["meldungen"]) for r in rubriken)
     if gesamt == 0 and DATEN.exists():
@@ -146,6 +248,8 @@ def main():
     ergebnis = {"stand": jetzt.isoformat(timespec="seconds"), "rubriken": rubriken, "fehler": fehler}
     DATEN.write_text(json.dumps(ergebnis, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"Fertig: {gesamt} Meldungen, {len(fehler)} Quellen mit Fehler.")
+    for m in breaking[:anzahl]:
+        print("  BREAKING", "EIL" if m.get("eil") else m.get("anzahl"), m["quelle"], m["titel"][:80])
 
 
 if __name__ == "__main__":
