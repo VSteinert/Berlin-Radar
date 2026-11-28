@@ -19,8 +19,24 @@
           "url": "https://www.berliner-zeitung.de/feed.xml"
         },
         {
-          "name": "Polizei Berlin",
-          "url": "https://www.berlin.de/polizei/polizeimeldungen/index.php/rss"
+          "name": "Berliner Morgenpost",
+          "url": "https://www.morgenpost.de/berlin/rss"
+        },
+        {
+          "name": "B.Z.",
+          "url": "https://www.bz-berlin.de/feed"
+        },
+        {
+          "name": "Berliner Kurier",
+          "url": "https://www.berliner-kurier.de/feed.xml"
+        },
+        {
+          "name": "taz",
+          "url": "https://taz.de/Berlin/!p4649;rss/"
+        },
+        {
+          "name": "nd",
+          "url": "https://www.nd-aktuell.de/rss/berlin.php"
         }
       ]
     },
@@ -388,7 +404,61 @@
     }
   ],
   "breaking": {
-    "anzahl": 6,
+    "min_redaktionen": 4,
+    "min_berlin": 2,
+    "min_bund": 2,
+    "fenster_stunden": 12,
+    "agentur_muster": [
+      "/dpa-",
+      "zeit.de/news/",
+      "/afp-",
+      "-afp-",
+      "/reuters-"
+    ],
+    "berlin_orte": [
+      "Berlin*",
+      "Mitte",
+      "Friedrichshain*",
+      "Kreuzberg*",
+      "Pankow*",
+      "Prenzlauer Berg",
+      "Weißensee",
+      "Charlottenburg*",
+      "Wilmersdorf*",
+      "Spandau*",
+      "Steglitz*",
+      "Zehlendorf*",
+      "Tempelhof*",
+      "Schöneberg*",
+      "Neukölln*",
+      "Treptow*",
+      "Köpenick*",
+      "Marzahn*",
+      "Hellersdorf*",
+      "Lichtenberg*",
+      "Reinickendorf*",
+      "Wedding",
+      "Moabit",
+      "Tiergarten",
+      "Adlershof",
+      "Gropiusstadt",
+      "Hohenschönhausen",
+      "Alexanderplatz",
+      "Ku'damm",
+      "Kurfürstendamm",
+      "Potsdamer Platz",
+      "Brandenburger Tor",
+      "Tegel",
+      "BER",
+      "Spree",
+      "Wannsee",
+      "Müggelsee",
+      "BVG",
+      "S-Bahn Berlin",
+      "Hauptstadt*",
+      "Wegner",
+      "Abgeordnetenhaus"
+    ],
     "ohne_woerter": [
       "bundesliga",
       "fußball",
@@ -407,8 +477,7 @@
       "/sport/",
       "sportschau.de",
       "kicker.de"
-    ],
-    "min_quellen": 3
+    ]
   },
   "pool": [
     {
@@ -502,6 +571,10 @@
     {
       "name": "idw",
       "url": "https://idw-online.de/de/pressreleasesrss"
+    },
+    {
+      "name": "Welt",
+      "url": "https://www.welt.de/feeds/latest.rss"
     }
   ],
   "themen_ohne_woerter": [
@@ -532,19 +605,29 @@
       "name": "Warnung (NINA)",
       "art": "nina",
       "url": "https://warnung.bund.de/api31/dashboard/110000000000.json",
-      "warnung": true
+      "warnung": true,
+      "berlin": true
     },
     {
       "name": "Polizei Berlin",
-      "url": "https://www.berlin.de/polizei/polizeimeldungen/index.php/rss"
+      "url": "https://www.berlin.de/polizei/polizeimeldungen/index.php/rss",
+      "berlin": true
+    },
+    {
+      "name": "Feuerwehr Berlin",
+      "art": "feuerwehr",
+      "url": "https://www.berliner-feuerwehr.de/aktuelles/einsaetze/",
+      "berlin": true
     },
     {
       "name": "Senat Berlin",
-      "url": "https://www.berlin.de/presse/pressemitteilungen/index/feed"
+      "url": "https://www.berlin.de/presse/pressemitteilungen/index/feed",
+      "berlin": true
     },
     {
       "name": "Bundespolizei Berlin",
-      "url": "https://www.presseportal.de/rss/dienststelle_70238.rss"
+      "url": "https://www.presseportal.de/rss/dienststelle_70238.rss",
+      "berlin": true
     },
     {
       "name": "Bundesregierung",
@@ -599,5 +682,79 @@
     "taz",
     "n-tv"
   ],
-  "paywall_pruefungen_pro_lauf": 120
+  "paywall_pruefungen_pro_lauf": 120,
+  "redaktionen": {
+    "rbb24": {
+      "gruppe": "ARD",
+      "berlin": true
+    },
+    "Tagesschau": {
+      "gruppe": "ARD",
+      "berlin": false
+    },
+    "Tagesspiegel": {
+      "gruppe": "Holtzbrinck/DvH",
+      "berlin": true
+    },
+    "Zeit": {
+      "gruppe": "Holtzbrinck/DvH",
+      "berlin": false
+    },
+    "Handelsblatt": {
+      "gruppe": "Holtzbrinck/DvH",
+      "berlin": false
+    },
+    "Berliner Zeitung": {
+      "gruppe": "Berliner Verlag",
+      "berlin": true
+    },
+    "Berliner Kurier": {
+      "gruppe": "Berliner Verlag",
+      "berlin": true
+    },
+    "B.Z.": {
+      "gruppe": "Springer",
+      "berlin": true
+    },
+    "Welt": {
+      "gruppe": "Springer",
+      "berlin": false
+    },
+    "Berliner Morgenpost": {
+      "gruppe": "Funke",
+      "berlin": true
+    },
+    "taz": {
+      "gruppe": "taz",
+      "berlin": true
+    },
+    "nd": {
+      "gruppe": "nd",
+      "berlin": true
+    },
+    "Spiegel": {
+      "gruppe": "Spiegel",
+      "berlin": false
+    },
+    "FAZ": {
+      "gruppe": "FAZ",
+      "berlin": false
+    },
+    "Süddeutsche": {
+      "gruppe": "Süddeutsche",
+      "berlin": false
+    },
+    "Deutschlandfunk": {
+      "gruppe": "Deutschlandradio",
+      "berlin": false
+    },
+    "Deutsche Welle": {
+      "gruppe": "Deutsche Welle",
+      "berlin": false
+    },
+    "n-tv": {
+      "gruppe": "RTL",
+      "berlin": false
+    }
+  }
 }

@@ -90,7 +90,8 @@
   <footer>
     Schlagzeilen und Links aus den öffentlichen Nachrichten-Feeds der genannten Quellen. Die Texte stehen bei den Quellen.
     Privates Lernprojekt, keine Einnahmen. Die Schlagzeilen werden etwa alle 10 Minuten neu eingesammelt.
-    Breaking zeigt amtliche Warnungen und die Themen, über die die meisten Quellen berichten. Gibt es dazu eine Meldung der Behörde selbst, führt der Link dorthin.
+    Breaking zeigt nur Berlin-Themen: amtliche Warnungen für Berlin, oder Themen, über die mindestens vier unabhängige Redaktionen berichten, davon zwei aus Berlin und zwei bundesweite. Medien desselben Verlags und übernommene Agenturmeldungen zählen jeweils nur einmal. Verlinkt wird, wenn möglich, die Primärquelle. Ein Breaking-Thema bleibt stehen, bis das nächste auslöst.
+    „Amtlich“ zeigt die Berliner Primärquellen: Polizei, Feuerwehr, Bundespolizei, Senat, Warnungen.
     Artikel hinter einer Bezahlschranke sind ausgeblendet, soweit sie erkannt werden. <button class="schalter" id="plus-schalter" type="button">Bezahl-Artikel einblenden</button>
     Die Themen-Reiter werden per Stichwort aus allen Quellen gefüllt, einzelne Fehltreffer sind möglich.
   </footer>
@@ -141,11 +142,17 @@
     var meta = document.createElement("div"); meta.className = "meta";
     var d = new Date(m.zeit);
     if (m.warnung) { var e = document.createElement("span"); e.className = "eil"; e.textContent = "WARNUNG"; meta.appendChild(e); }
-    if (m.amtlich) { var am = document.createElement("span"); am.className = "plus"; am.textContent = "Originalquelle"; meta.appendChild(am); }
+    if (m.breaking) { var bk = document.createElement("span"); bk.className = "eil"; bk.textContent = "BREAKING"; meta.appendChild(bk); }
+    if (m.top) { var tp = document.createElement("span"); tp.className = "plus"; tp.textContent = "Top-Thema, keine Eilmeldung"; meta.appendChild(tp); }
     if (m.plus) { var pl = document.createElement("span"); pl.className = "plus"; pl.textContent = "Bezahl-Artikel"; meta.appendChild(pl); }
     var text = m.quelle + " · " + (m.gesehen ? "gesehen " : "") + vor(jetzt - d.getTime()) + " · " + uhr(d) + " Uhr";
-    if (m.anzahl > 1 && Array.isArray(m.auch)) text += " · auch bei " + m.auch.join(", ");
     meta.appendChild(document.createTextNode(text));
+    if (Array.isArray(m.bestaetigt) && m.bestaetigt.length) {
+      var bs = document.createElement("div");
+      bs.textContent = "Bestätigt von " + m.bestaetigt.join(", ") + (m.redaktionen ? " (" + m.redaktionen + " unabhängige Redaktionen)" : "");
+      if (m.seit) { var s = new Date(m.seit); bs.textContent += " · Breaking seit " + s.toLocaleString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); }
+      meta.appendChild(bs);
+    }
     li.appendChild(link); li.appendChild(meta);
     return li;
   }

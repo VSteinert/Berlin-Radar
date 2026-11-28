@@ -27,7 +27,7 @@ jobs:
         run: |
           git config user.name "Berlin-Radar"
           git config user.email "actions@users.noreply.github.com"
-          git add daten.json paywall.json
+          git add daten.json paywall.json breaking.json breaking-protokoll.json
           git diff --cached --quiet || git commit -m "Schlagzeilen aktualisiert"
           git pull --rebase -X theirs origin main
           git push

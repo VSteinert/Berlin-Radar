@@ -4,7 +4,7 @@
 Braucht nur Python, keine Zusatzpakete.
 - Eine Quelle, die nicht antwortet, wird dreimal versucht. Klappt es nicht, bleiben
   ihre Meldungen vom letzten Lauf stehen und sie wird unter "fehler" vermerkt.
-- "Breaking" zeigt nur Primaerquellen (Behoerden, Parlamente, amtliche Warnungen).
+- "Breaking": nur Berlin, nur wenn genug unabhaengige Redaktionen berichten (siehe breaking_berechnen).
 - Bezahl-Artikel werden erkannt und mit "plus" markiert.
 """
 import html
@@ -17,6 +17,9 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
+
+BERLIN_ZEIT = ZoneInfo("Europe/Berlin")
 
 ORDNER = Path(__file__).resolve().parent
 QUELLEN = ORDNER / "quellen.json"
@@ -112,9 +115,35 @@ def lies_nina(url):
     return eintraege
 
 
+def lies_feuerwehr(url):
+    """Die Berliner Feuerwehr hat keinen Feed: ihre Einsatz-Seite wird direkt gelesen."""
+    seite = hole_roh(url).decode("utf-8", "replace")
+    eintraege, gesehen = [], set()
+    for t in re.finditer(r'href="((?:https://www\.berliner-feuerwehr\.de)?/aktuelles/einsaetze/[a-z0-9\-]+-\d+/)"[^>]*>(.*?)</a>',
+                         seite, re.S | re.I):
+        link = t.group(1)
+        if not link.startswith("http"):
+            link = "https://www.berliner-feuerwehr.de" + link
+        titel = sauber(t.group(2))
+        if len(titel) < 6 or link in gesehen:
+            continue
+        gesehen.add(link)
+        umfeld = seite[max(0, t.start() - 800): t.end() + 800]
+        zeit = None
+        d = re.search(r"(\d{2})\.(\d{2})\.(\d{4})(?:\D{1,25}?(\d{1,2}):(\d{2}))?", umfeld)
+        if d:
+            tag, mon, jahr, std, mi = d.groups()
+            zeit = datetime(int(jahr), int(mon), int(tag), int(std or 12), int(mi or 0),
+                            tzinfo=BERLIN_ZEIT).astimezone(timezone.utc)
+        eintraege.append({"titel": titel, "link": link, "zeit": zeit, "text": ""})
+    return eintraege
+
+
 def lies_feed(url, art="rss"):
     if art == "nina":
         return lies_nina(url)
+    if art == "feuerwehr":
+        return lies_feuerwehr(url)
     wurzel = ET.fromstring(hole_roh(url))
     eintraege = []
     for knoten in wurzel.iter():
@@ -181,6 +210,109 @@ def stichwort_pruefer(stichwoerter):
     return passt
 
 
+def breaking_berechnen(plan, pool, amtlich, jetzt):
+    """Breaking nur mit Berlin-Bezug. Ein Thema loest aus, wenn genug UNABHAENGIGE Redaktionen
+    darueber berichten (gleicher Eigentuemer = eine Redaktion, Agenturmeldungen zusammen = eine),
+    davon genug aus Berlin und genug bundesweite. Das Thema bleibt stehen, bis ein neues ausloest."""
+    cfg = plan.get("breaking", {})
+    red = plan.get("redaktionen", {})
+    agentur = cfg.get("agentur_muster", [])
+    min_ges, min_b, min_n = cfg.get("min_redaktionen", 4), cfg.get("min_berlin", 2), cfg.get("min_bund", 2)
+    fenster = jetzt - timedelta(hours=cfg.get("fenster_stunden", 12))
+    berlin_ort = stichwort_pruefer(cfg.get("berlin_orte", ["Berlin*"]))
+    sperre = stichwort_pruefer([w if w.endswith("*") else w + "*" for w in cfg.get("ohne_woerter", ["zzzz"])])
+
+    def redaktion(m):
+        if any(teil in m["link"] for teil in agentur):
+            return "Agentur", False
+        r = red[m["quelle"]]
+        return r["gruppe"], r.get("berlin", False)
+
+    def bewerte(meldungen):
+        themen = []
+        for t in themen_finden(meldungen):
+            gruppen = {}
+            for m in t["meldungen"]:
+                g, b = redaktion(m)
+                gruppen[g] = gruppen.get(g, False) or b
+            nb = sum(1 for v in gruppen.values() if v)
+            t.update(gruppen=gruppen, nb=nb, nn=len(gruppen) - nb,
+                     berlin=any(berlin_ort(m["titel"]) for m in t["meldungen"]),
+                     sport=any(sperre(m["titel"]) for m in t["meldungen"]))
+            themen.append(t)
+        return themen
+
+    presse = [m for m in pool.values() if m["quelle"] in red]
+    frisch = bewerte([m for m in presse if datetime.fromisoformat(m["zeit"]) >= fenster])
+    ausgeloest = [t for t in frisch if t["berlin"] and not t["sport"] and len(t["gruppen"]) >= min_ges
+                  and t["nb"] >= min_b and t["nn"] >= min_n]
+    ausgeloest.sort(key=lambda t: (len(t["gruppen"]), t["neueste"]["zeit"]), reverse=True)
+
+    berlin_amtlich = [m for m in amtlich if m.get("_berlin") and not m.get("warnung")]
+
+    def eintrag(t, art):
+        # Verlinkt wird die passende Primaerquelle, sonst eine oeffentlich-rechtliche (immer frei), sonst die erste
+        primaer = [m for m in berlin_amtlich
+                   if any(aehnlich(woerter(m["titel"]), w) for w in t["woerter"] if len(w) >= 2)]
+        bevorzugt = sorted(t["meldungen"], key=lambda m: (m["quelle"] not in ("rbb24", "Tagesschau",
+                           "Deutschlandfunk"), m["zeit"]))
+        haupt = primaer[0] if primaer else bevorzugt[0]
+        quellen = sorted({m["quelle"] for m in t["meldungen"]} - {haupt["quelle"]})
+        return {"titel": haupt["titel"], "quelle": haupt["quelle"], "link": haupt["link"], "zeit": haupt["zeit"],
+                art: True, "bestaetigt": quellen, "redaktionen": len(t["gruppen"]),
+                "_woerter": [sorted(w) for w in t["woerter"][:12]]}
+
+    datei = ORDNER / "breaking.json"
+    try:
+        stand = json.loads(datei.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        stand = {}
+    aktuell = stand.get("thema")
+
+    def gleiches_thema(t, gemerkt):
+        alte = [set(w) for w in gemerkt.get("_woerter", [])]
+        return any(aehnlich(w, a) for w in t["woerter"] for a in alte if len(w) >= 2 and len(a) >= 2)
+
+    protokoll_datei = ORDNER / "breaking-protokoll.json"
+    try:
+        protokoll = json.loads(protokoll_datei.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        protokoll = []
+
+    if ausgeloest:
+        best = ausgeloest[0]
+        if aktuell and aktuell.get("breaking") and gleiches_thema(best, aktuell):
+            neu = eintrag(best, "breaking")
+            neu["seit"] = aktuell.get("seit", jetzt.isoformat(timespec="seconds"))
+            neu["bestaetigt"] = sorted((set(neu["bestaetigt"]) | set(aktuell.get("bestaetigt", []))) - {neu["quelle"]})
+            neu["redaktionen"] = max(neu["redaktionen"], aktuell.get("redaktionen", 0))
+            aktuell = neu
+        else:
+            aktuell = eintrag(best, "breaking")
+            aktuell["seit"] = jetzt.isoformat(timespec="seconds")
+            protokoll.append({"zeit": aktuell["seit"], "titel": aktuell["titel"], "ausgeloest": True,
+                              "redaktionen": sorted(best["gruppen"])})
+            print("NEUES BREAKING:", aktuell["titel"], sorted(best["gruppen"]))
+    elif not aktuell or not aktuell.get("breaking"):
+        # Noch nie etwas ausgeloest: das groesste Berlin-Thema der letzten 48 Stunden, als Top-Thema gekennzeichnet
+        alle = [t for t in bewerte(presse) if t["berlin"] and not t["sport"] and t["nb"] >= 1]
+        alle.sort(key=lambda t: (len(t["gruppen"]), t["neueste"]["zeit"]), reverse=True)
+        aktuell = eintrag(alle[0], "top") if alle else None
+
+    # Knappe Faelle mitschreiben, um die Schwelle spaeter einzustellen
+    for t in frisch:
+        if t["berlin"] and not t["sport"] and len(t["gruppen"]) >= 3 and t not in ausgeloest:
+            titel = t["neueste"]["titel"]
+            if not any(e["titel"] == titel for e in protokoll[-80:]):
+                protokoll.append({"zeit": jetzt.isoformat(timespec="seconds"), "titel": titel, "ausgeloest": False,
+                                  "redaktionen": sorted(t["gruppen"]), "berlin": t["nb"], "bund": t["nn"]})
+    protokoll_datei.write_text(json.dumps(protokoll[-300:], ensure_ascii=False, indent=1), encoding="utf-8")
+    datei.write_text(json.dumps({"thema": aktuell}, ensure_ascii=False, indent=1), encoding="utf-8")
+
+    warnungen = [m for m in amtlich if m.get("warnung")]
+    return warnungen + ([aktuell] if aktuell else [])
+
+
 def ausgabe(m):
     """Nur die Felder, die auf die Seite sollen (ohne den Hilfstext)."""
     return {k: v for k, v in m.items() if not k.startswith("_")}
@@ -226,8 +358,8 @@ def main():
                  "zeit": zeit.isoformat(timespec="seconds"), "_text": e.get("text", "")}
             if quelle.get("warnung"):
                 m["warnung"] = True
-            if quelle.get("nicht_breaking"):
-                m["_nicht_breaking"] = True
+            if quelle.get("berlin"):
+                m["_berlin"] = True
             if nur_gesehen:
                 m["gesehen"] = True
             fertig.append(m)
@@ -295,42 +427,10 @@ def main():
         ziel["meldungen"] = treffer[:rubrik.get("max", maximal)]
         print(f"Thema {rubrik['name']:20} {len(treffer)} Treffer")
 
-    # 5. Breaking. Die Presse bestimmt, welches Thema gross ist (je mehr Quellen, desto weiter oben).
-    #    Verlinkt wird die Primaerquelle, wenn es zu dem Thema eine gibt, sonst eine frei lesbare Quelle.
-    #    Amtliche Warnungen stehen immer ganz oben.
-    b = plan.get("breaking", {})
-    anzahl = b.get("anzahl", 6)
-    try:
-        bekannt_bezahlt = {l for l, v in json.loads((ORDNER / "paywall.json").read_text(encoding="utf-8")).items() if v}
-    except (OSError, ValueError):
-        bekannt_bezahlt = set()
-    frei_zuerst = b.get("frei_zuerst", ["Tagesschau", "Deutschlandfunk", "rbb24", "Deutsche Welle"])
-    kandidaten = [m for m in pool.values()
-                  if not sperre(m["titel"]) and not any(teil in m["link"] for teil in ohne_adr)]
-    themen = [t for t in themen_finden(kandidaten) if len(t["quellen"]) >= b.get("min_quellen", 2)]
-    themen.sort(key=lambda t: (len(t["quellen"]), t["neueste"]["zeit"]), reverse=True)
-    amtlich_w = [(woerter(m["titel"]), m) for m in amtlich]
-
-    breaking = [dict(m) for m in amtlich if m.get("warnung")]
-    drin = {m["link"] for m in breaking}
-    for t in themen:
-        if len(breaking) >= anzahl:
-            break
-        original = next((m for w, m in amtlich_w if len(w) >= 2 and any(aehnlich(w, w2) for w2 in t["woerter"])), None)
-        if original:
-            wahl = dict(original, amtlich=True)
-        else:
-            lesbar = [m for m in t["meldungen"] if m["link"] not in bekannt_bezahlt] or t["meldungen"]
-            wahl = dict(next((m for m in lesbar if m["quelle"] in frei_zuerst), lesbar[0]))
-        if wahl["link"] in drin:
-            continue
-        drin.add(wahl["link"])
-        wahl["auch"] = [q for q in t["quellen"] if q != wahl["quelle"]]
-        wahl["anzahl"] = len(t["quellen"]) + (1 if original else 0)
-        breaking.append(wahl)
-    if not breaking:  # nichts gefunden: lieber den letzten Stand zeigen als eine leere Rubrik
-        breaking = alt_rubriken.get("breaking", [])
-    rubriken.insert(0, {"id": "amtlich", "name": "Amtlich", "meldungen": amtlich[:maximal]})
+    # 5. Breaking und Amtlich (Amtlich = Berliner Primaerquellen: Polizei, Feuerwehr, Senat, Warnungen)
+    breaking = breaking_berechnen(plan, pool, amtlich, jetzt)
+    amtlich_berlin = [m for m in amtlich if m.get("_berlin")]
+    rubriken.insert(0, {"id": "amtlich", "name": "Amtlich", "meldungen": amtlich_berlin[:maximal]})
     rubriken.insert(0, {"id": "breaking", "name": "Breaking", "meldungen": breaking})
 
     # 6. Bezahlschranken erkennen. Viele Verlage schreiben in ihre Seiten fuer Suchmaschinen,
@@ -380,7 +480,8 @@ def main():
     DATEN.write_text(json.dumps(ergebnis, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"Fertig: {gesamt} Meldungen, {len(fehler)} Quellen mit Fehler.")
     for m in breaking:
-        print("  BREAKING", "WARNUNG" if m.get("warnung") else m.get("anzahl", 1), m["quelle"], m["titel"][:80])
+        art = "WARNUNG" if m.get("warnung") else ("BREAKING" if m.get("breaking") else "TOP")
+        print(" ", art, m.get("redaktionen", ""), m["quelle"], m["titel"][:80], m.get("bestaetigt", ""))
 
 
 if __name__ == "__main__":
