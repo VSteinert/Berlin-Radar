@@ -14,5 +14,22 @@
   ],
   "berlin": 1,
   "bund": 6
+ },
+ {
+  "zeit": "2026-11-28T23:13:49+00:00",
+  "titel": "Jusos wollen Frau ohne Regierungsamt an SPD-Spitze",
+  "ausgeloest": true,
+  "redaktionen": [
+   "ARD",
+   "Berliner Verlag",
+   "Deutschlandradio",
+   "FAZ",
+   "Funke",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "taz"
+  ]
  }
 ]
