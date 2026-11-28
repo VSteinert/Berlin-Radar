@@ -222,9 +222,11 @@ def main():
             becken.extend(r["meldungen"])
     for quelle in b.get("zusatz", []):
         becken.extend(hole(quelle, "Breaking") or [])
+    ohne = b.get("ohne_adressen", [])  # z. B. Sport soll nicht in Breaking landen
     einmalig = {}
     for m in becken:
-        einmalig.setdefault(m["link"], m)
+        if not any(teil in m["link"] for teil in ohne):
+            einmalig.setdefault(m["link"], m)
     themen = [t for t in themen_finden(list(einmalig.values())) if len(t["quellen"]) >= 2]
     themen.sort(key=lambda t: (len(t["quellen"]), t["neueste"]["zeit"]), reverse=True)
     eil_woerter = [woerter(m["titel"]) for m in breaking]

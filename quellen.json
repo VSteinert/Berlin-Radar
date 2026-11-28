@@ -92,6 +92,11 @@
         "name": "Zeit",
         "url": "https://newsfeed.zeit.de/index"
       }
+    ],
+    "ohne_adressen": [
+      "/sport/",
+      "sportschau.de",
+      "kicker.de"
     ]
   }
 }
