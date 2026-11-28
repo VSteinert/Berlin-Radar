@@ -226,6 +226,8 @@ def main():
                  "zeit": zeit.isoformat(timespec="seconds"), "_text": e.get("text", "")}
             if quelle.get("warnung"):
                 m["warnung"] = True
+            if quelle.get("nicht_breaking"):
+                m["_nicht_breaking"] = True
             if nur_gesehen:
                 m["gesehen"] = True
             fertig.append(m)
@@ -304,7 +306,7 @@ def main():
         echo = sorted({q for w2, q in presse if len(w) >= 2 and aehnlich(w, w2)} - amtliche_namen)
         if echo:
             m["anzahl"], m["auch"] = len(echo) + 1, echo
-    breaking = sorted(amtlich, key=lambda m: (bool(m.get("warnung")), len(m.get("auch", [])), m["zeit"]),
+    breaking = sorted([m for m in amtlich if not m.get("_nicht_breaking")], key=lambda m: (bool(m.get("warnung")), len(m.get("auch", [])), m["zeit"]),
                       reverse=True)[:anzahl]
     if not breaking:  # nichts gefunden: lieber den letzten Stand zeigen als eine leere Rubrik
         breaking = alt_rubriken.get("breaking", [])
