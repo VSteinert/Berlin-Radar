@@ -116,25 +116,25 @@ def lies_nina(url):
 
 
 def lies_feuerwehr(url):
-    """Die Berliner Feuerwehr hat keinen Feed: ihre Einsatz-Seite wird direkt gelesen."""
+    """Die Berliner Feuerwehr hat keinen passenden Feed: ihre Einsatz-Seite wird direkt gelesen.
+    Jeder Einsatz hat einen Link "Mehr" mit dem Titel im title-Attribut und davor ein <time>-Feld."""
     seite = hole_roh(url).decode("utf-8", "replace")
     eintraege, gesehen = [], set()
-    for t in re.finditer(r'href="((?:https://www\.berliner-feuerwehr\.de)?/aktuelles/einsaetze/[a-z0-9\-]+-\d+/)"[^>]*>(.*?)</a>',
-                         seite, re.S | re.I):
-        link = t.group(1)
-        if not link.startswith("http"):
-            link = "https://www.berliner-feuerwehr.de" + link
-        titel = sauber(t.group(2))
+    for t in re.finditer(r'<a\s[^>]*?title="([^"]+)"[^>]*?href="(/aktuelles/einsaetze/[a-z0-9\-]+-\d+/)"', seite, re.I):
+        titel, link = sauber(t.group(1)), "https://www.berliner-feuerwehr.de" + t.group(2)
         if len(titel) < 6 or link in gesehen:
             continue
         gesehen.add(link)
-        umfeld = seite[max(0, t.start() - 800): t.end() + 800]
+        davor = seite[max(0, t.start() - 2500): t.start()]
+        zeiten = list(re.finditer(r'<time datetime="(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?', davor))
         zeit = None
-        d = re.search(r"(\d{2})\.(\d{2})\.(\d{4})(?:\D{1,25}?(\d{1,2}):(\d{2}))?", umfeld)
-        if d:
-            tag, mon, jahr, std, mi = d.groups()
-            zeit = datetime(int(jahr), int(mon), int(tag), int(std or 12), int(mi or 0),
-                            tzinfo=BERLIN_ZEIT).astimezone(timezone.utc)
+        if zeiten:
+            z = zeiten[-1]
+            jahr, mon, tag, std, mi = z.groups()
+            if std is None:  # Uhrzeit steht manchmal als Text hinter dem Datum
+                u = re.search(r"(\d{1,2}):(\d{2})\s*Uhr", davor[z.end():])
+                std, mi = (u.groups() if u else ("12", "00"))
+            zeit = datetime(int(jahr), int(mon), int(tag), int(std), int(mi), tzinfo=BERLIN_ZEIT).astimezone(timezone.utc)
         eintraege.append({"titel": titel, "link": link, "zeit": zeit, "text": ""})
     return eintraege
 

@@ -23,20 +23,12 @@
           "url": "https://www.morgenpost.de/berlin/rss"
         },
         {
-          "name": "B.Z.",
-          "url": "https://www.bz-berlin.de/feed"
-        },
-        {
           "name": "Berliner Kurier",
           "url": "https://www.berliner-kurier.de/feed.xml"
         },
         {
           "name": "taz",
           "url": "https://taz.de/Berlin/!p4649;rss/"
-        },
-        {
-          "name": "nd",
-          "url": "https://www.nd-aktuell.de/rss/berlin.php"
         }
       ]
     },
@@ -621,7 +613,7 @@
     },
     {
       "name": "Senat Berlin",
-      "url": "https://www.berlin.de/presse/pressemitteilungen/index/feed",
+      "url": "https://www.berlin.de/presse/pressemitteilungen/index/feed?institutions%5B%5D=Senatskanzlei",
       "berlin": true
     },
     {
