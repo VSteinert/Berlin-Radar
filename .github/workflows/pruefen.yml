@@ -6,11 +6,8 @@ jobs:
     steps:
       - run: |
           curl -sL -A "Mozilla/5.0" https://www.berliner-feuerwehr.de/aktuelles/einsaetze/ -o fw.html
-          wc -c fw.html
-          grep -o '.\{200\}einsaetze/[a-z0-9-]*-[0-9]*/.\{300\}' fw.html | head -3
-          echo ===== SENAT
-          curl -sL -A "Mozilla/5.0" "https://www.berlin.de/presse/pressemitteilungen/index/feed" | head -c 800
-          echo; echo ===== SENAT-SEITE
-          curl -sL -A "Mozilla/5.0" "https://www.berlin.de/presse/pressemitteilungen/" | grep -io '[^"]*rss[^"]*\|[^"]*feed[^"]*' | sort -u | head
-          echo ===== NINA
-          curl -sL "https://warnung.bund.de/api31/dashboard/110000000000.json" | head -c 300
+          echo ===== A; grep -o 'einsaetze[^"]\{0,120\}' fw.html | sort -u | head -15
+          echo ===== B; grep -o '.\{0,300\}Charlottenburg.\{0,300\}' fw.html | head -3
+          echo ===== C; grep -io '[^"]*\(json\|api\|rss\|feed\)[^"]*' fw.html | sort -u | head -15
+          echo ===== SENAT2; curl -sL -A "Mozilla/5.0" "https://www.berlin.de/presse/pressemitteilungen/index/feed?institutions%5B%5D=Senatskanzlei" | grep -c '<item>'
+          curl -sL -A "Mozilla/5.0" "https://www.berlin.de/presse/pressemitteilungen/index/search" | grep -io 'href="[^"]*\(feed\|rss\)[^"]*"' | sort -u | head
