@@ -409,7 +409,6 @@
     ],
     "berlin_orte": [
       "Berlin*",
-      "Mitte",
       "Friedrichshain*",
       "Kreuzberg*",
       "Pankow*",
@@ -429,9 +428,7 @@
       "Hellersdorf*",
       "Lichtenberg*",
       "Reinickendorf*",
-      "Wedding",
       "Moabit",
-      "Tiergarten",
       "Adlershof",
       "Gropiusstadt",
       "Hohenschönhausen",
@@ -441,15 +438,14 @@
       "Potsdamer Platz",
       "Brandenburger Tor",
       "Tegel",
-      "BER",
-      "Spree",
       "Wannsee",
       "Müggelsee",
-      "BVG",
-      "S-Bahn Berlin",
-      "Hauptstadt*",
       "Wegner",
-      "Abgeordnetenhaus"
+      "Abgeordnetenhaus",
+      "Berlin-Mitte",
+      "Großer Tiergarten",
+      "Flughafen BER",
+      "Berliner*"
     ],
     "ohne_woerter": [
       "1. FC Union",
@@ -786,5 +782,29 @@
       "gruppe": "RTL",
       "berlin": false
     }
-  }
+  },
+  "bvg_gruende": [
+    "Polizei*",
+    "Feuerwehr*",
+    "Notarzt*",
+    "Rettung*",
+    "Unfall*",
+    "Unwetter*",
+    "Sturm*",
+    "Brand*",
+    "Demonstration*",
+    "Versammlung*",
+    "Kampfmittel*",
+    "Bombe*",
+    "Personen im Gleis",
+    "Person im Gleis",
+    "Gleisbett",
+    "Stromausfall*",
+    "Sperrung*",
+    "Störung*",
+    "Signalstörung*",
+    "Weichenstörung*",
+    "Oberleitung*",
+    "Streik*"
+  ]
 }

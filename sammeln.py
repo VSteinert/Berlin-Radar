@@ -191,6 +191,8 @@ def lies_feed(url, art="rss"):
             continue
         titel = sauber(kind_text(knoten, "title"))
         link = link_von(knoten)
+        if link.startswith("http://"):
+            link = "https://" + link[7:]
         if not titel or not link.startswith("https://"):
             continue
         text = sauber(kind_text(knoten, "description") or kind_text(knoten, "summary"))[:400]
@@ -299,7 +301,8 @@ def breaking_berechnen(plan, pool, amtlich, jetzt):
         if any(teil in m["link"] for teil in agentur):
             return "Agentur", False
         r = red[m["quelle"]]
-        return r["gruppe"], r.get("berlin", False)
+        # Als Berliner Redaktion zaehlt ein Artikel nur, wenn er aus einem Berlin-Feed stammt
+        return r["gruppe"], bool(m.get("_berlinfeed"))
 
     def bewerte(meldungen):
         themen = []
@@ -492,6 +495,8 @@ def main():
             elif not neu:
                 fehler.append({"rubrik": rubrik["name"], "quelle": quelle["name"], "grund": "keine Eintraege gefunden"})
             for m in neu:
+                if rubrik["id"] == "berlin":
+                    m["_berlinfeed"] = True
                 if m["link"] not in vergeben:
                     vergeben.add(m["link"])
                     meldungen.append(m)
@@ -520,7 +525,10 @@ def main():
                    and datetime.fromisoformat(m["zeit"]) >= grenze]
         for m in neu:
             amtlich.setdefault(m["link"], m)
-    amtlich = sorted(amtlich.values(), key=lambda m: m["zeit"], reverse=True)
+    bvg_grund = stichwort_pruefer(plan.get("bvg_gruende", ["Polizei*"]))
+    amtlich = [m for m in amtlich.values()
+               if m["quelle"] != "BVG" or bvg_grund(m["titel"] + " " + m.get("_text", ""))]
+    amtlich = sorted(amtlich, key=lambda m: m["zeit"], reverse=True)
 
     # 4. Themen-Reiter: per Stichwort aus Presse-Pool und Primaerquellen
     sperre = stichwort_pruefer([w if w.endswith("*") else w + "*" for w in plan.get("themen_ohne_woerter", ["zzzz"])])
