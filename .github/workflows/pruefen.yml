@@ -4,9 +4,10 @@ jobs:
   pruefen:
     runs-on: ubuntu-latest
     steps:
-      - run: |
+      - shell: bash {0}
+        run: |
           UA="Mozilla/5.0 (compatible; Berlin-Radar/1.0)"
-          probe() { code=$(curl -sL -A "$UA" -o /tmp/p -w '%{http_code}' "$1"); n=$(grep -c '<item>\|<entry>' /tmp/p); echo "PROBE $code items=$n $1"; }
+          probe() { code=$(curl -sL -A "$UA" -o /tmp/p -w '%{http_code}' "$1"); n=$(grep -c '<item>\|<entry>' /tmp/p || true); echo "PROBE $code items=$n $1"; }
           probe "https://bundesnetzagentur.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/RSSNewsfeed_Pressemitteilungen.xml?nn=693926"
           probe "https://www.auswaertiges-amt.de/static/includes/rss_de/RSS_Pressemitteilungen_Reden.xml"
           probe "https://www.auswaertiges-amt.de/static/includes/rss_de/RSS_Aktuelle_Artikel.xml"
