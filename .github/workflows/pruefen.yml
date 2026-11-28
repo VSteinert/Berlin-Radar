@@ -7,27 +7,12 @@ jobs:
       - shell: bash {0}
         run: |
           UA="Mozilla/5.0 (compatible; Berlin-Radar/1.0)"
-          probe() { code=$(curl -sL -A "$UA" -o /tmp/p -w '%{http_code}' "$1"); n=$(grep -c '<item>\|<entry>' /tmp/p || true); echo "PROBE $code items=$n $1"; }
-          probe "https://bundesnetzagentur.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/RSSNewsfeed_Pressemitteilungen.xml?nn=693926"
-          probe "https://www.auswaertiges-amt.de/static/includes/rss_de/RSS_Pressemitteilungen_Reden.xml"
-          probe "https://www.auswaertiges-amt.de/static/includes/rss_de/RSS_Aktuelle_Artikel.xml"
-          probe "https://www.bundesverfassungsgericht.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/RSSNewsfeed.xml"
-          probe "https://www.bundesverfassungsgericht.de/SiteGlobals/Functions/RSSFeed/DE/Pressemitteilungen/RSSNewsfeed.xml"
-          probe "https://www.generalbundesanwalt.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/RSSNewsfeed.xml"
-          probe "https://www.bundeskartellamt.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/RSSNewsfeed_Meldungen.xml"
-          probe "https://www.bafin.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/Meldungen/RSSNewsfeed.xml"
-          probe "https://www.bundesfinanzministerium.de/SiteGlobals/Functions/RSSFeed/DE/Pressemitteilungen/RSSPressemitteilungen.xml"
-          for s in https://www.bundesverfassungsgericht.de/DE/Presse/Pressemitteilungen/pressemitteilungen_node.html https://www.generalbundesanwalt.de/DE/Presse/Pressemitteilungen/pressemitteilungen_node.html https://www.bundeskartellamt.de/DE/Service/RSS/rss_node.html https://www.bafin.de/DE/Service/TopNavigation/RSS/rss_node.html; do echo "SEITE $s"; curl -sL -A "$UA" "$s" | grep -io 'href="[^"]*RSS[^"]*"' | sort -u | head -6; done
-          echo ===== BVG; curl -sL -A "$UA" https://www.bvg.de/de/verbindungen/stoerungsmeldungen | grep -io '"[^"]*\(api\|disruption\|stoerung\|traffic\)[^"]*"' | sort -u | head -20
-          echo ===== SBAHN; curl -sL -A "$UA" https://sbahn.berlin/fahren/bauen-stoerung/ | grep -io '"[^"]*\(api\|rss\|json\|stoerung\|disruption\)[^"]*"' | sort -u | head -20
-          echo ===== TRANSPORTREST; curl -sL https://v6.bvg.transport.rest/.well-known/service-desc | grep -o '"/[a-z/{}]*":' | head -30
-          echo ===== GTFSRT; pip install -q gtfs-realtime-bindings >/dev/null 2>&1; python3 -c "
-          import urllib.request
-          from google.transit import gtfs_realtime_pb2
-          f=gtfs_realtime_pb2.FeedMessage(); f.ParseFromString(urllib.request.urlopen('https://production.gtfsrt.vbb.de/data',timeout=60).read())
-          a=[e for e in f.entity if e.HasField('alert')]; print('entities',len(f.entity),'alerts',len(a))
-          for e in a[:5]: print([t.text for t in e.alert.header_text.translation][:1], [t.text for t in e.alert.description_text.translation][:1])
-          " 2>&1 | head -12
-          echo ===== SPIEGEL; for u in https://www.spiegel.de/ausland/georgien-zehntausende-menschen-demonstrieren-fuer-annaeherung-an-eu-a-f3fd3c30-c4f0-44ef-a6fb-528af66ca089#ref=rss https://www.spiegel.de/ausland/russland-ukraine-krieg-russland-will-gar-nicht-ueber-die-ukraine-verhandeln-sondern-ueber-die-europaeische-sicherheitsordnung-a-125c335f-0380-478a-a9bf-7e57504655fe#ref=rss ; do curl -sL -A "$UA" "$u" -o /tmp/s.html; echo "URL $u"; grep -o '"isAccessibleForFree"[^,}]*' /tmp/s.html | sort | uniq -c; grep -o 'spiegelplus\|"paywall"[^,]\{0,40\}\|data-paywall[^ ]\{0,40\}' /tmp/s.html | sort | uniq -c | head -5; done
-          echo ===== ZEIT; code=$(curl -sL -A "$UA" -o /tmp/z.html -w '%{http_code} %{url_effective}' "https://www.zeit.de/politik/ausland/2026-11/proteste-georgien-tiflis-eu-georgischer-traum"); echo "$code"; grep -o '"isAccessibleForFree"[^,}]*' /tmp/z.html | sort | uniq -c
-          curl -sL -A "$UA" https://newsfeed.zeit.de/index | grep -o '<item>.\{0,900\}' | head -2
+          echo ===== BVG; curl -sL -A "$UA" -H "Accept: application/json" "https://www.bvg.de/disruption-reports-service/disruptions/v1/de" -o /tmp/b.json -w '%{http_code} %{content_type}\n'; head -c 1500 /tmp/b.json; echo
+          python3 -c "
+          import json; d=json.load(open('/tmp/b.json'))
+          print(type(d).__name__, list(d.keys())[:10] if isinstance(d,dict) else len(d))
+          " 2>&1 | head -5
+          echo ===== BAFIN; curl -sL -A "$UA" https://www.bafin.de/DE/service/rss/rss_node.html | grep -io 'href="[^"]*\(rss\|xml\)[^"]*"' | sort -u | head -8
+          echo ===== GBA; curl -sL -A "$UA" -o /dev/null -w '%{http_code}\n' https://www.generalbundesanwalt.de/DE/Home/home_node.html
+          echo ===== BVERFG; curl -sL -A "$UA" https://www.bundesverfassungsgericht.de/DE/Service/RSS/rss_node.html -o /tmp/v.html -w '%{http_code}\n'; grep -io 'href="[^"]*\(rss\|xml\)[^"]*"' /tmp/v.html | sort -u | head -6
+          echo ===== SPIEGEL; for u in https://www.spiegel.de/ausland/georgien-zehntausende-menschen-demonstrieren-fuer-annaeherung-an-eu-a-f3fd3c30-c4f0-44ef-a6fb-528af66ca089#ref=rss https://www.spiegel.de/ausland/russland-ukraine-krieg-russland-will-gar-nicht-ueber-die-ukraine-verhandeln-sondern-ueber-die-europaeische-sicherheitsordnung-a-125c335f-0380-478a-a9bf-7e57504655fe#ref=rss https://www.spiegel.de/wirtschaft/eu-gipfel-wie-der-milliarden-streit-ueber-das-budget-im-chaos-versank-a-2a5848d7-950e-4ab5-8faa-f2ea66bc9d62#ref=rss https://www.spiegel.de/wirtschaft/unternehmen/nvidia-auch-diese-beziehung-einer-fuehrungskraft-wirft-fragen-auf-womoeglich-verbindungen-nach-china-a-7f83f64a-dd44-44b2-abdb-b3ece72cd6fb#ref=rss https://www.spiegel.de/ausland/regierungsbildung-in-israel-benjamin-netanyahu-will-sich-mit-gadi-eisenkot-als-ministerpraesident-abwechseln-a-7c2eef40-4759-479b-808a-2a66d3bb2eed#ref=rss https://www.spiegel.de/ausland/russland-ukraine-krieg-russland-will-gar-nicht-ueber-die-ukraine-verhandeln-sondern-ueber-die-europaeische-sicherheitsordnung-a-125c335f-0380-478a-a9bf-7e57504655fe#ref=rss https://www.spiegel.de/politik/deutschland/ukraine-krieg-bundesregierung-befuerchtet-ausweitung-nach-drohnenangriffen-in-der-ostsee-a-ac8e89c4-798b-4d11-9f1a-6888d2ca92e6#ref=rss https://www.spiegel.de/ausland/israel-zwei-mitarbeiter-von-aerzte-ohne-grenzen-im-gazastreifen-getoetet-a-b7f92961-db16-4829-947d-77893f9d6ca5#ref=rss; do curl -sL -A "$UA" "$u" -o /tmp/s.html; t=$(grep -o '<title>[^<]*' /tmp/s.html | head -1 | cut -c8-70); f=$(grep -o '"isAccessibleForFree":[a-z]*' /tmp/s.html | head -1); p=$(grep -o 'decision_rule":"[^"]*' /tmp/s.html | head -1); plus=$(grep -c 'SPIEGEL+\|spiegelplus\|data-sara-click-el="paywall' /tmp/s.html || true); echo "$f | $p | plus=$plus | $t"; done
