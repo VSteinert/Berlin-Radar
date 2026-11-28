@@ -1,0 +1,32 @@
+name: Quellen pruefen (voruebergehend)
+on: workflow_dispatch
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA="Mozilla/5.0 (compatible; Berlin-Radar/1.0)"
+          probe() { code=$(curl -sL -A "$UA" -o /tmp/p -w '%{http_code}' "$1"); n=$(grep -c '<item>\|<entry>' /tmp/p); echo "PROBE $code items=$n $1"; }
+          probe "https://bundesnetzagentur.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/RSSNewsfeed_Pressemitteilungen.xml?nn=693926"
+          probe "https://www.auswaertiges-amt.de/static/includes/rss_de/RSS_Pressemitteilungen_Reden.xml"
+          probe "https://www.auswaertiges-amt.de/static/includes/rss_de/RSS_Aktuelle_Artikel.xml"
+          probe "https://www.bundesverfassungsgericht.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/RSSNewsfeed.xml"
+          probe "https://www.bundesverfassungsgericht.de/SiteGlobals/Functions/RSSFeed/DE/Pressemitteilungen/RSSNewsfeed.xml"
+          probe "https://www.generalbundesanwalt.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/RSSNewsfeed.xml"
+          probe "https://www.bundeskartellamt.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/RSSNewsfeed_Meldungen.xml"
+          probe "https://www.bafin.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/Meldungen/RSSNewsfeed.xml"
+          probe "https://www.bundesfinanzministerium.de/SiteGlobals/Functions/RSSFeed/DE/Pressemitteilungen/RSSPressemitteilungen.xml"
+          for s in https://www.bundesverfassungsgericht.de/DE/Presse/Pressemitteilungen/pressemitteilungen_node.html https://www.generalbundesanwalt.de/DE/Presse/Pressemitteilungen/pressemitteilungen_node.html https://www.bundeskartellamt.de/DE/Service/RSS/rss_node.html https://www.bafin.de/DE/Service/TopNavigation/RSS/rss_node.html; do echo "SEITE $s"; curl -sL -A "$UA" "$s" | grep -io 'href="[^"]*RSS[^"]*"' | sort -u | head -6; done
+          echo ===== BVG; curl -sL -A "$UA" https://www.bvg.de/de/verbindungen/stoerungsmeldungen | grep -io '"[^"]*\(api\|disruption\|stoerung\|traffic\)[^"]*"' | sort -u | head -20
+          echo ===== SBAHN; curl -sL -A "$UA" https://sbahn.berlin/fahren/bauen-stoerung/ | grep -io '"[^"]*\(api\|rss\|json\|stoerung\|disruption\)[^"]*"' | sort -u | head -20
+          echo ===== TRANSPORTREST; curl -sL https://v6.bvg.transport.rest/.well-known/service-desc | grep -o '"/[a-z/{}]*":' | head -30
+          echo ===== GTFSRT; pip install -q gtfs-realtime-bindings >/dev/null 2>&1; python3 -c "
+          import urllib.request
+          from google.transit import gtfs_realtime_pb2
+          f=gtfs_realtime_pb2.FeedMessage(); f.ParseFromString(urllib.request.urlopen('https://production.gtfsrt.vbb.de/data',timeout=60).read())
+          a=[e for e in f.entity if e.HasField('alert')]; print('entities',len(f.entity),'alerts',len(a))
+          for e in a[:5]: print([t.text for t in e.alert.header_text.translation][:1], [t.text for t in e.alert.description_text.translation][:1])
+          " 2>&1 | head -12
+          echo ===== SPIEGEL; for u in https://www.spiegel.de/ausland/georgien-zehntausende-menschen-demonstrieren-fuer-annaeherung-an-eu-a-f3fd3c30-c4f0-44ef-a6fb-528af66ca089#ref=rss https://www.spiegel.de/ausland/russland-ukraine-krieg-russland-will-gar-nicht-ueber-die-ukraine-verhandeln-sondern-ueber-die-europaeische-sicherheitsordnung-a-125c335f-0380-478a-a9bf-7e57504655fe#ref=rss ; do curl -sL -A "$UA" "$u" -o /tmp/s.html; echo "URL $u"; grep -o '"isAccessibleForFree"[^,}]*' /tmp/s.html | sort | uniq -c; grep -o 'spiegelplus\|"paywall"[^,]\{0,40\}\|data-paywall[^ ]\{0,40\}' /tmp/s.html | sort | uniq -c | head -5; done
+          echo ===== ZEIT; code=$(curl -sL -A "$UA" -o /tmp/z.html -w '%{http_code} %{url_effective}' "https://www.zeit.de/politik/ausland/2026-11/proteste-georgien-tiflis-eu-georgischer-traum"); echo "$code"; grep -o '"isAccessibleForFree"[^,}]*' /tmp/z.html | sort | uniq -c
+          curl -sL -A "$UA" https://newsfeed.zeit.de/index | grep -o '<item>.\{0,900\}' | head -2
