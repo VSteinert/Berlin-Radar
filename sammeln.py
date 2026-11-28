@@ -4,8 +4,8 @@
 Braucht nur Python, keine Zusatzpakete.
 - Eine Quelle, die nicht antwortet, wird dreimal versucht. Klappt es nicht, bleiben
   ihre Meldungen vom letzten Lauf stehen und sie wird unter "fehler" vermerkt.
-- "Breaking" wird berechnet: Eilmeldungen zuerst, danach die Themen, ueber die in
-  den letzten 48 Stunden die meisten Quellen berichtet haben.
+- "Breaking" zeigt nur Primaerquellen (Behoerden, Parlamente, amtliche Warnungen).
+- Bezahl-Artikel werden erkannt und mit "plus" markiert.
 """
 import html
 import json
@@ -80,20 +80,42 @@ def sauber(text):
     return re.sub(r"\s+", " ", html.unescape(text)).strip()
 
 
-def lies_feed(url, versuche=3):
+def hole_roh(url, versuche=3, wartezeit=25, hoechstens=None):
     letzter = None
     for nr in range(versuche):
         try:
             anfrage = urllib.request.Request(url, headers=KOPF)
-            with urllib.request.urlopen(anfrage, timeout=25) as antwort:
-                roh = antwort.read()
-            break
+            with urllib.request.urlopen(anfrage, timeout=wartezeit) as antwort:
+                return antwort.read(hoechstens) if hoechstens else antwort.read()
         except Exception as e:
             letzter = e
-            time.sleep(2 + 3 * nr)
-    else:
-        raise letzter
-    wurzel = ET.fromstring(roh)
+            if nr + 1 < versuche:
+                time.sleep(2 + 3 * nr)
+    raise letzter
+
+
+def lies_nina(url):
+    """Amtliche Warnungen fuer Berlin (Warn-App NINA des Bundes)."""
+    eintraege = []
+    for w in json.loads(hole_roh(url)):
+        daten = (w.get("payload") or {}).get("data") or {}
+        titel = sauber((w.get("i18nTitle") or {}).get("de") or daten.get("headline") or "")
+        if not titel or not w.get("id"):
+            continue
+        zeit = None
+        try:
+            zeit = datetime.fromisoformat(w.get("sent", "").replace("Z", "+00:00")).astimezone(timezone.utc)
+        except ValueError:
+            pass
+        eintraege.append({"titel": titel, "link": "https://warnung.bund.de/meldungen#" + str(w["id"]),
+                          "zeit": zeit, "text": ""})
+    return eintraege
+
+
+def lies_feed(url, art="rss"):
+    if art == "nina":
+        return lies_nina(url)
+    wurzel = ET.fromstring(hole_roh(url))
     eintraege = []
     for knoten in wurzel.iter():
         if lokal(knoten.tag) not in ("item", "entry"):
@@ -184,7 +206,7 @@ def main():
     def hole(quelle, rubrik_name):
         """Liest einen Feed. Gibt None zurueck, wenn die Quelle nicht antwortet."""
         try:
-            eintraege = lies_feed(quelle["url"])
+            eintraege = lies_feed(quelle["url"], quelle.get("art", "rss"))
         except Exception as e:
             fehler.append({"rubrik": rubrik_name, "quelle": quelle["name"], "adresse": quelle["url"], "grund": str(e)[:200]})
             print("FEHLER", quelle["name"], quelle["url"], e, file=sys.stderr)
@@ -202,6 +224,8 @@ def main():
                 continue
             m = {"titel": e["titel"], "quelle": quelle["name"], "link": e["link"],
                  "zeit": zeit.isoformat(timespec="seconds"), "_text": e.get("text", "")}
+            if quelle.get("warnung"):
+                m["warnung"] = True
             if nur_gesehen:
                 m["gesehen"] = True
             fertig.append(m)
@@ -231,64 +255,97 @@ def main():
             vergeben.discard(m["link"])
         rubriken.append({"id": rubrik["id"], "name": rubrik["name"], "meldungen": meldungen[:grenze_anzahl]})
 
-    # 2. Breaking: Eilmeldungen, dann die Themen mit den meisten Quellen
-    b = plan.get("breaking", {})
-    anzahl = b.get("anzahl", 6)
-    breaking, drin = [], set()
-    for quelle in b.get("eil", []):
-        for m in hole(quelle, "Eil") or []:
-            if m["link"] not in drin:
-                drin.add(m["link"])
-                breaking.append(dict(m, eil=True))
-    breaking.sort(key=lambda m: m["zeit"], reverse=True)
-
-    becken = []
-    for r in rubriken:
-        if r["id"] in b.get("aus_rubriken", []):
-            becken.extend(r["meldungen"])
-    # Der Pool: breite Quellen, aus denen die Themen-Rubriken per Stichwort gefuellt werden
+    # 2. Der Presse-Pool: breite Quellen fuer die Themen-Reiter
     pool = {}
     for quelle in plan.get("pool", []):
         for m in hole(quelle, "Pool") or []:
             pool.setdefault(m["link"], m)
-    becken.extend(pool.values())
     for r in rubriken:
         if r["id"] not in ("sport", "kultur"):
             for m in r["meldungen"]:
                 pool.setdefault(m["link"], m)
+
+    # 3. Primaerquellen: Behoerden, Parlamente, Gerichte, amtliche Warnungen
+    amtlich = {}
+    for quelle in plan.get("primaer", []):
+        neu = hole(quelle, "Amtlich")
+        if neu is None:  # ausgefallen: Meldungen vom letzten Lauf behalten
+            neu = [m for m in alt_rubriken.get("amtlich", []) if m["quelle"] == quelle["name"]
+                   and datetime.fromisoformat(m["zeit"]) >= grenze]
+        for m in neu:
+            amtlich.setdefault(m["link"], m)
+    amtlich = sorted(amtlich.values(), key=lambda m: m["zeit"], reverse=True)
+
+    # 4. Themen-Reiter: per Stichwort aus Presse-Pool und Primaerquellen
     sperre = stichwort_pruefer([w if w.endswith("*") else w + "*" for w in plan.get("themen_ohne_woerter", ["zzzz"])])
     ohne_adr = plan.get("breaking", {}).get("ohne_adressen", [])
+    alle = dict(pool)
+    for m in amtlich:
+        alle.setdefault(m["link"], m)
     for rubrik, ziel in zip(plan["rubriken"], rubriken):
         if "stichwoerter" not in rubrik:
             continue
         passt = stichwort_pruefer(rubrik["stichwoerter"])
         # Nur die Schlagzeile zaehlt: Treffer im Vorspann brachten zu viele Fehltreffer
-        treffer = [m for m in pool.values() if passt(m["titel"]) and not sperre(m["titel"])
+        treffer = [m for m in alle.values() if passt(m["titel"]) and not sperre(m["titel"])
                    and not any(teil in m["link"] for teil in ohne_adr)]
         treffer.sort(key=lambda m: m["zeit"], reverse=True)
         ziel["meldungen"] = treffer[:rubrik.get("max", maximal)]
         print(f"Thema {rubrik['name']:20} {len(treffer)} Treffer")
-    ohne = b.get("ohne_adressen", [])  # z. B. Sport soll nicht in Breaking landen
-    einmalig = {}
-    for m in becken:
-        if any(teil in m["link"] for teil in ohne):
-            continue
-        if not any(wort in m["titel"].lower() for wort in b.get("ohne_woerter", [])):
-            einmalig.setdefault(m["link"], m)
-    themen = [t for t in themen_finden(list(einmalig.values())) if len(t["quellen"]) >= 2]
-    themen.sort(key=lambda t: (len(t["quellen"]), t["neueste"]["zeit"]), reverse=True)
-    eil_woerter = [woerter(m["titel"]) for m in breaking]
-    for t in themen:
-        if len(breaking) >= anzahl:
-            break
-        m = t["neueste"]
-        if m["link"] in drin or any(aehnlich(woerter(m["titel"]), w) for w in eil_woerter if len(w) >= 2):
-            continue
-        drin.add(m["link"])
-        breaking.append(dict(m, anzahl=len(t["quellen"]), auch=[q for q in t["quellen"] if q != m["quelle"]]))
+
+    # 5. Breaking: nur Primaerquellen. Reihenfolge: amtliche Warnungen zuerst, dann Meldungen,
+    #    die auch die Presse aufgegriffen hat (je mehr Quellen, desto weiter oben), dann die neuesten.
+    anzahl = plan.get("breaking", {}).get("anzahl", 6)
+    presse = [(woerter(m["titel"]), m["quelle"]) for m in pool.values()]
+    presse = [(w, q) for w, q in presse if len(w) >= 2]
+    amtliche_namen = {q["name"] for q in plan.get("primaer", [])}
+    for m in amtlich:
+        w = woerter(m["titel"])
+        echo = sorted({q for w2, q in presse if len(w) >= 2 and aehnlich(w, w2)} - amtliche_namen)
+        if echo:
+            m["anzahl"], m["auch"] = len(echo) + 1, echo
+    breaking = sorted(amtlich, key=lambda m: (bool(m.get("warnung")), len(m.get("auch", [])), m["zeit"]),
+                      reverse=True)[:anzahl]
     if not breaking:  # nichts gefunden: lieber den letzten Stand zeigen als eine leere Rubrik
-        breaking = [m for m in alt_rubriken.get("breaking", []) if datetime.fromisoformat(m["zeit"]) >= grenze]
-    rubriken.insert(0, {"id": "breaking", "name": "Breaking", "meldungen": breaking[:anzahl]})
+        breaking = alt_rubriken.get("breaking", [])
+    rubriken.insert(0, {"id": "amtlich", "name": "Amtlich", "meldungen": amtlich[:maximal]})
+    rubriken.insert(0, {"id": "breaking", "name": "Breaking", "meldungen": breaking})
+
+    # 6. Bezahlschranken erkennen. Viele Verlage schreiben in ihre Seiten fuer Suchmaschinen,
+    #    ob ein Artikel frei lesbar ist ("isAccessibleForFree"). Das Ergebnis wird gemerkt,
+    #    damit jeder Artikel nur einmal geprueft wird.
+    merker_datei = ORDNER / "paywall.json"
+    try:
+        merker = json.loads(merker_datei.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        merker = {}
+    verlage = set(plan.get("paywall_quellen", []))
+    sichtbar = {m["link"]: m for r in rubriken for m in r["meldungen"] if m["quelle"] in verlage}
+    offen = [l for l in sichtbar if l not in merker][:plan.get("paywall_pruefungen_pro_lauf", 120)]
+
+    def pruefe(link):
+        try:
+            seite = hole_roh(link, versuche=1, wartezeit=12, hoechstens=600000).decode("utf-8", "replace")
+        except Exception:
+            return link, None  # nicht erreichbar: beim naechsten Lauf noch einmal
+        return link, bool(re.search(r'isAccessibleForFree"?\s*:\s*"?false', seite, re.IGNORECASE))
+
+    if offen:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=8) as helfer:
+            for link, ergebnis in helfer.map(pruefe, offen):
+                if ergebnis is not None:
+                    merker[link] = ergebnis
+    merker = {l: v for l, v in merker.items() if l in sichtbar}
+    merker_datei.write_text(json.dumps(merker, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    bezahlt = 0
+    for r in rubriken:
+        for m in r["meldungen"]:
+            if merker.get(m["link"]):
+                m["plus"] = True
+                bezahlt += 1
+    print(f"Bezahlschranke: {len(offen)} neu geprueft, {sum(1 for v in merker.values() if v)} von {len(merker)} Artikeln sind Bezahl-Artikel")
+
     for r in rubriken:
         r["meldungen"] = [ausgabe(m) for m in r["meldungen"]]
 
@@ -300,8 +357,8 @@ def main():
     ergebnis = {"stand": jetzt.isoformat(timespec="seconds"), "rubriken": rubriken, "fehler": fehler}
     DATEN.write_text(json.dumps(ergebnis, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"Fertig: {gesamt} Meldungen, {len(fehler)} Quellen mit Fehler.")
-    for m in breaking[:anzahl]:
-        print("  BREAKING", "EIL" if m.get("eil") else m.get("anzahl"), m["quelle"], m["titel"][:80])
+    for m in breaking:
+        print("  BREAKING", "WARNUNG" if m.get("warnung") else m.get("anzahl", 1), m["quelle"], m["titel"][:80])
 
 
 if __name__ == "__main__":

@@ -61,6 +61,8 @@
   li a { color: inherit; text-decoration: none; font-weight: 600; display: block; }
   li a:hover { text-decoration: underline; }
   .meta { font-size: 13px; color: var(--dim); margin-top: 1px; }
+  .plus { border: 1px solid var(--line); color: var(--dim); font-size: 11px; padding: 0 5px; border-radius: 4px; margin-right: 6px; }
+  .schalter { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
   .eil { background: var(--accent); color: #fff; font-weight: 700; font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-right: 6px; letter-spacing: .05em; }
   section.breaking li a { font-size: 18px; }
   .mehr { display: inline-block; margin-top: 6px; color: var(--dim); font-size: 14px; padding: 6px 8px; text-decoration: none; }
@@ -88,7 +90,8 @@
   <footer>
     Schlagzeilen und Links aus den öffentlichen Nachrichten-Feeds der genannten Quellen. Die Texte stehen bei den Quellen.
     Privates Lernprojekt, keine Einnahmen. Die Schlagzeilen werden etwa alle 10 Minuten neu eingesammelt.
-    Breaking zeigt Eilmeldungen und die Themen, über die in den letzten 48 Stunden die meisten Quellen berichtet haben.
+    Breaking zeigt nur Primärquellen: amtliche Warnungen, Behörden, Parlamente. Steht „auch bei“ dabei, hat die Presse die Meldung aufgegriffen.
+    Artikel hinter einer Bezahlschranke sind ausgeblendet, soweit sie erkannt werden. <button class="schalter" id="plus-schalter" type="button">Bezahl-Artikel einblenden</button>
     Die Themen-Reiter werden per Stichwort aus allen Quellen gefüllt, einzelne Fehltreffer sind möglich.
   </footer>
 </main>
@@ -97,7 +100,8 @@
 (function () {
   var VORSCHAU = 4;        // so viele Meldungen je Rubrik auf der Startseite
   var ABSTAND = 60000;     // alle 60 Sekunden nach neuen Daten schauen
-  var daten = null, bekannt = null;
+  var daten = null, bekannt = null, mitPlus = false;
+  try { mitPlus = localStorage.getItem("radar-plus") === "1"; } catch (e) {}
   var el = function (id) { return document.getElementById(id); };
 
   function vor(ms) {
@@ -136,7 +140,8 @@
     link.textContent = m.titel;
     var meta = document.createElement("div"); meta.className = "meta";
     var d = new Date(m.zeit);
-    if (m.eil) { var e = document.createElement("span"); e.className = "eil"; e.textContent = "EIL"; meta.appendChild(e); }
+    if (m.warnung) { var e = document.createElement("span"); e.className = "eil"; e.textContent = "WARNUNG"; meta.appendChild(e); }
+    if (m.plus) { var pl = document.createElement("span"); pl.className = "plus"; pl.textContent = "Bezahl-Artikel"; meta.appendChild(pl); }
     var text = m.quelle + " · " + (m.gesehen ? "gesehen " : "") + vor(jetzt - d.getTime()) + " · " + uhr(d) + " Uhr";
     if (m.anzahl > 1 && Array.isArray(m.auch)) text += " · auch bei " + m.auch.join(", ");
     meta.appendChild(document.createTextNode(text));
@@ -167,7 +172,7 @@
 
     (daten.rubriken || []).forEach(function (r) {
       if (tab !== "start" && tab !== r.id) return;
-      var liste = r.meldungen || [];
+      var liste = (r.meldungen || []).filter(function (m) { return mitPlus || !m.plus; });
       var sec = document.createElement("section"); sec.className = r.id === "breaking" ? "breaking" : "";
       var h = document.createElement("h2");
       h.textContent = r.name + (tab === "start" ? "" : " · " + liste.length + " Meldungen");
@@ -187,6 +192,10 @@
       }
       inhalt.appendChild(sec);
     });
+    var versteckt = 0;
+    (daten.rubriken || []).forEach(function (r) { (r.meldungen || []).forEach(function (m) { if (m.plus) versteckt++; }); });
+    var sch = el("plus-schalter");
+    sch.textContent = mitPlus ? "Bezahl-Artikel ausblenden" : "Bezahl-Artikel einblenden (" + versteckt + ")";
     zeigeStand();
     if (frisch) setTimeout(function () {
       document.querySelectorAll("li.frisch").forEach(function (li) { li.className = ""; });
@@ -223,6 +232,11 @@
   }
 
   el("neu-laden").addEventListener("click", function () { lade(true); });
+  el("plus-schalter").addEventListener("click", function () {
+    mitPlus = !mitPlus;
+    try { localStorage.setItem("radar-plus", mitPlus ? "1" : "0"); } catch (e) {}
+    if (daten) zeichne(null);
+  });
   window.addEventListener("hashchange", function () { if (daten) { zeichne(null); window.scrollTo(0, 0); } });
   document.addEventListener("visibilitychange", function () { if (!document.hidden) lade(false); });
   setInterval(function () { if (!document.hidden) lade(false); }, ABSTAND);

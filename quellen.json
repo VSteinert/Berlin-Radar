@@ -389,21 +389,6 @@
   ],
   "breaking": {
     "anzahl": 6,
-    "aus_rubriken": [
-      "berlin",
-      "politik"
-    ],
-    "eil": [
-      {
-        "name": "Spiegel",
-        "url": "https://www.spiegel.de/schlagzeilen/eilmeldungen/index.rss"
-      }
-    ],
-    "ohne_adressen": [
-      "/sport/",
-      "sportschau.de",
-      "kicker.de"
-    ],
     "ohne_woerter": [
       "bundesliga",
       "fußball",
@@ -417,6 +402,11 @@
       "tennis",
       "biathlon",
       "skispringen"
+    ],
+    "ohne_adressen": [
+      "/sport/",
+      "sportschau.de",
+      "kicker.de"
     ]
   },
   "pool": [
@@ -535,5 +525,102 @@
     "nationalmannschaft",
     "black friday",
     "black-friday*"
-  ]
+  ],
+  "primaer": [
+    {
+      "name": "Warnung (NINA)",
+      "art": "nina",
+      "url": "https://warnung.bund.de/api31/dashboard/110000000000.json",
+      "warnung": true
+    },
+    {
+      "name": "Polizei Berlin",
+      "url": "https://www.berlin.de/polizei/polizeimeldungen/index.php/rss"
+    },
+    {
+      "name": "Senat Berlin",
+      "url": "https://www.berlin.de/presse/pressemitteilungen/index/feed"
+    },
+    {
+      "name": "Bundespolizei Berlin",
+      "url": "https://www.presseportal.de/rss/dienststelle_70238.rss"
+    },
+    {
+      "name": "Bundesregierung",
+      "url": "https://www.bundesregierung.de/service/rss/breg-de/1151242/feed.xml"
+    },
+    {
+      "name": "Bundestag",
+      "url": "https://www.bundestag.de/static/appdata/includes/rss/hib.rss"
+    },
+    {
+      "name": "Bundestag",
+      "url": "https://www.bundestag.de/static/appdata/includes/rss/pressemitteilungen.rss"
+    },
+    {
+      "name": "Bundesrat",
+      "url": "https://www.bundesrat.de/SiteGlobals/Functions/RSSFeed/RSSGenerator_Announcement.xml"
+    },
+    {
+      "name": "Bundesverfassungsgericht",
+      "url": "https://www.bundesverfassungsgericht.de/SiteGlobals/Functions/RSSFeed/DE/Pressemitteilungen/RSSPressemitteilungen.xml"
+    },
+    {
+      "name": "Generalbundesanwalt",
+      "url": "https://www.generalbundesanwalt.de/SiteGlobals/Functions/RSSFeed/Pressemitteilungen/RSSPressemitteilungen.xml"
+    },
+    {
+      "name": "Statistisches Bundesamt",
+      "url": "https://www.destatis.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/Aktuell.xml"
+    },
+    {
+      "name": "Bundesbank",
+      "url": "https://www.bundesbank.de/service/rss/de/633286/feed.rss"
+    },
+    {
+      "name": "EU-Kommission",
+      "url": "https://ec.europa.eu/commission/presscorner/api/rss?language=de"
+    },
+    {
+      "name": "EZB",
+      "url": "https://www.ecb.europa.eu/rss/press.html"
+    },
+    {
+      "name": "Auswärtiges Amt",
+      "url": "https://www.auswaertiges-amt.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/RSS_Presse.xml"
+    },
+    {
+      "name": "BSI",
+      "url": "https://wid.cert-bund.de/content/public/securityAdvisory/rss"
+    },
+    {
+      "name": "BaFin",
+      "url": "https://www.bafin.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/RSSNewsfeed.xml"
+    },
+    {
+      "name": "Bundeskartellamt",
+      "url": "https://www.bundeskartellamt.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/RSSNewsfeed.xml"
+    },
+    {
+      "name": "Bundesnetzagentur",
+      "url": "https://www.bundesnetzagentur.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/RSSNewsfeed_Presse.xml"
+    },
+    {
+      "name": "Deutscher Wetterdienst",
+      "url": "https://www.dwd.de/DWD/presse/rss/dwd_presse_rss.xml"
+    }
+  ],
+  "paywall_quellen": [
+    "Tagesspiegel",
+    "Spiegel",
+    "FAZ",
+    "Zeit",
+    "Süddeutsche",
+    "Handelsblatt",
+    "Berliner Zeitung",
+    "heise",
+    "taz",
+    "n-tv"
+  ],
+  "paywall_pruefungen_pro_lauf": 120
 }
