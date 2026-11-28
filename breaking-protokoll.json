@@ -1,1 +1,18 @@
-[]
+[
+ {
+  "zeit": "2026-11-28T22:07:47+00:00",
+  "titel": "Ukraine-Krieg - Selenskyj: Angriff auf russisches Kriegsschiff bei libyschem Hafen ohne Absprache mit europäischen Partnern erfolgt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutschlandradio",
+   "Holtzbrinck/DvH",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 6
+ }
+]
