@@ -134,7 +134,9 @@ def main():
                     m["gesehen"] = True
                 meldungen.append(m)
         meldungen.sort(key=lambda m: m["zeit"], reverse=True)
-        rubriken.append({"id": rubrik["id"], "name": rubrik["name"], "meldungen": meldungen[:maximal]})
+        for m in meldungen[rubrik.get("max", maximal):]:
+            vergeben.discard(m["link"])
+        rubriken.append({"id": rubrik["id"], "name": rubrik["name"], "meldungen": meldungen[:rubrik.get("max", maximal)]})
 
     gesamt = sum(len(r["meldungen"]) for r in rubriken)
     if gesamt == 0 and DATEN.exists():
