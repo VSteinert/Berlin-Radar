@@ -45,16 +45,20 @@
         "EU",
         "EU-*",
         "Brüssel*",
-        "Europa*",
-        "europäisch*",
-        "Kommission",
+        "Europäische Union",
+        "europäische*",
+        "EU-Kommission",
         "von der Leyen",
         "Europaparlament*",
+        "Europawahl*",
+        "Europarat*",
         "Eurozone",
         "EZB",
         "Binnenmarkt*",
         "Schengen*",
-        "Mercosur"
+        "Mercosur",
+        "Euro-Länder*",
+        "Europol"
       ]
     },
     {
@@ -167,24 +171,36 @@
         "Börse*",
         "Konjunktur*",
         "Insolvenz*",
-        "Übernahme*",
-        "Quartal*",
-        "Gewinn*",
         "Umsatz*",
         "Stellenabbau*",
         "Industrie*",
         "Zölle*",
-        "Zoll*",
         "Inflation*",
         "Leitzins*",
         "Start-up*",
         "Startup*",
         "Mittelstand*",
-        "Export*",
         "Rezession*",
         "Wirtschaftswachstum*",
         "Autobauer*",
-        "Chiphersteller*"
+        "Chiphersteller*",
+        "Gewinnwarnung*",
+        "Gewinneinbruch*",
+        "Milliardengewinn*",
+        "Quartalszahl*",
+        "Zollstreit*",
+        "Exporte",
+        "Exportüberschuss*",
+        "Übernahme",
+        "Übernahmeangebot*",
+        "Arbeitsmarkt*",
+        "Arbeitslos*",
+        "Bundesbank*",
+        "Tarifverhandlung*",
+        "Streik*",
+        "Lieferengpass*",
+        "Aktie*",
+        "Kurssturz*"
       ]
     },
     {
@@ -206,12 +222,18 @@
         "Bafög*",
         "BAföG",
         "Kultusminister*",
-        "Ausbildung*",
         "Azubi*",
         "Berufsschule*",
         "Ganztag*",
         "Lehrermangel*",
-        "Startchancen*"
+        "Startchancen*",
+        "Ausbildungsplatz*",
+        "Ausbildungsmarkt*",
+        "Schulpolitik*",
+        "Grundschule*",
+        "Gymnasi*",
+        "Bildungsminister*",
+        "Unterricht*"
       ]
     },
     {
@@ -283,8 +305,6 @@
         "Äthiopien*",
         "Sudan*",
         "Kongo*",
-        "Mali",
-        "Niger",
         "Ghana*",
         "Senegal*",
         "Ruanda*",
@@ -299,7 +319,11 @@
         "Simbabwe*",
         "Mosambik*",
         "Namibia*",
-        "Burkina Faso"
+        "Burkina Faso",
+        "Niger",
+        "Mali",
+        "Malis",
+        "Nigers"
       ]
     },
     {
@@ -308,7 +332,6 @@
       "stichwoerter": [
         "Raumfahrt*",
         "Weltraum*",
-        "Rakete",
         "Raketenstart*",
         "Satellit*",
         "ESA",
@@ -317,16 +340,22 @@
         "SpaceX",
         "Starship",
         "Starlink",
-        "ISS",
         "Raumstation*",
-        "Mond*",
-        "Mars",
         "Astronaut*",
         "Ariane*",
         "Isar Aerospace",
         "Asteroid*",
         "Teleskop*",
-        "Raumsonde*"
+        "Raumsonde*",
+        "Mondmission*",
+        "Mondlandung*",
+        "Mars-Mission*",
+        "Marsmission*",
+        "Trägerrakete*",
+        "Raumfahrzeug*",
+        "Raumkapsel*",
+        "Artemis*",
+        "Weltall*"
       ]
     },
     {
@@ -476,10 +505,6 @@
       "url": "https://www.euractiv.de/feed/"
     },
     {
-      "name": "Klimareporter",
-      "url": "https://www.klimareporter.de/rss"
-    },
-    {
       "name": "heise",
       "url": "https://www.heise.de/rss/heise-atom.xml"
     },
@@ -488,12 +513,31 @@
       "url": "https://www.agrarheute.com/rss.xml"
     },
     {
-      "name": "Bildungsklick",
-      "url": "https://bildungsklick.de/rss.xml"
-    },
-    {
       "name": "idw",
       "url": "https://idw-online.de/de/pressreleasesrss"
     }
+  ],
+  "themen_ohne_woerter": [
+    "bundesliga",
+    "fußball",
+    "fussball",
+    "dfb-pokal",
+    "champions league",
+    "formel 1",
+    "handball",
+    "basketball",
+    "eishockey",
+    "tennis",
+    "biathlon",
+    "skispringen",
+    "spieltag",
+    "eiskunstlauf*",
+    "grand prix",
+    "liveticker",
+    "heimsieg",
+    "trainer",
+    "nationalmannschaft",
+    "black friday",
+    "black-friday*"
   ]
 }

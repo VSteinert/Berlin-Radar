@@ -186,7 +186,7 @@ def main():
         try:
             eintraege = lies_feed(quelle["url"])
         except Exception as e:
-            fehler.append({"rubrik": rubrik_name, "quelle": quelle["name"], "grund": str(e)[:200]})
+            fehler.append({"rubrik": rubrik_name, "quelle": quelle["name"], "adresse": quelle["url"], "grund": str(e)[:200]})
             print("FEHLER", quelle["name"], quelle["url"], e, file=sys.stderr)
             return None
         print(f"{rubrik_name:10} {quelle['name']:18} {len(eintraege)} Eintraege")
@@ -256,12 +256,15 @@ def main():
         if r["id"] not in ("sport", "kultur"):
             for m in r["meldungen"]:
                 pool.setdefault(m["link"], m)
+    sperre = stichwort_pruefer([w if w.endswith("*") else w + "*" for w in plan.get("themen_ohne_woerter", ["zzzz"])])
+    ohne_adr = plan.get("breaking", {}).get("ohne_adressen", [])
     for rubrik, ziel in zip(plan["rubriken"], rubriken):
         if "stichwoerter" not in rubrik:
             continue
         passt = stichwort_pruefer(rubrik["stichwoerter"])
-        treffer = [m for m in pool.values() if passt(m["titel"]) or passt(m.get("_text", ""))]
-        # Titel-Treffer sind verlaesslicher als Treffer nur im Vorspann: die kommen zuerst dran
+        # Nur die Schlagzeile zaehlt: Treffer im Vorspann brachten zu viele Fehltreffer
+        treffer = [m for m in pool.values() if passt(m["titel"]) and not sperre(m["titel"])
+                   and not any(teil in m["link"] for teil in ohne_adr)]
         treffer.sort(key=lambda m: m["zeit"], reverse=True)
         ziel["meldungen"] = treffer[:rubrik.get("max", maximal)]
         print(f"Thema {rubrik['name']:20} {len(treffer)} Treffer")
