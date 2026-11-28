@@ -225,7 +225,9 @@ def main():
     ohne = b.get("ohne_adressen", [])  # z. B. Sport soll nicht in Breaking landen
     einmalig = {}
     for m in becken:
-        if not any(teil in m["link"] for teil in ohne):
+        if any(teil in m["link"] for teil in ohne):
+            continue
+        if not any(wort in m["titel"].lower() for wort in b.get("ohne_woerter", [])):
             einmalig.setdefault(m["link"], m)
     themen = [t for t in themen_finden(list(einmalig.values())) if len(t["quellen"]) >= 2]
     themen.sort(key=lambda t: (len(t["quellen"]), t["neueste"]["zeit"]), reverse=True)

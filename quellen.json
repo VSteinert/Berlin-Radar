@@ -97,6 +97,20 @@
       "/sport/",
       "sportschau.de",
       "kicker.de"
+    ],
+    "ohne_woerter": [
+      "bundesliga",
+      "fußball",
+      "fussball",
+      "dfb-pokal",
+      "champions league",
+      "formel 1",
+      "handball",
+      "basketball",
+      "eishockey",
+      "tennis",
+      "biathlon",
+      "skispringen"
     ]
   }
 }
