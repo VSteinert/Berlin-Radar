@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>BERLIN-RADAR</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#131416">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Radar">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
   :root {
     --bg: #f4f2ee; --card: #ffffff; --ink: #1b1d21; --dim: #6a6f78; --line: #e2dfd8;
@@ -61,6 +69,7 @@
   li a { color: inherit; text-decoration: none; font-weight: 600; display: block; }
   li a:hover { text-decoration: underline; }
   .meta { font-size: 13px; color: var(--dim); margin-top: 1px; }
+  .fw { background: #b07a00; color: #fff; font-weight: 700; font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-right: 6px; letter-spacing: .03em; }
   .plus { border: 1px solid var(--line); color: var(--dim); font-size: 11px; padding: 0 5px; border-radius: 4px; margin-right: 6px; }
   .schalter { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
   .eil { background: var(--accent); color: #fff; font-weight: 700; font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-right: 6px; letter-spacing: .05em; }
@@ -99,6 +108,7 @@
 
 <script>
 (function () {
+  var WORKER = "";         // Adresse des Cloudflare-Workers, z. B. "https://berlin-radar.<name>.workers.dev". Leer = Knopf laedt nur neu.
   var VORSCHAU = 4;        // so viele Meldungen je Rubrik auf der Startseite
   var ABSTAND = 60000;     // alle 60 Sekunden nach neuen Daten schauen
   var daten = null, bekannt = null, mitPlus = false;
@@ -143,6 +153,7 @@
     var d = new Date(m.zeit);
     if (m.warnung) { var e = document.createElement("span"); e.className = "eil"; e.textContent = "WARNUNG"; meta.appendChild(e); }
     if (m.breaking) { var bk = document.createElement("span"); bk.className = "eil"; bk.textContent = "BREAKING"; meta.appendChild(bk); }
+    if (m.fruehwarnung) { var fw = document.createElement("span"); fw.className = "fw"; fw.textContent = "FRÜHWARNUNG · " + m.redaktionen + " Redaktionen in " + m.minuten + " Min"; meta.appendChild(fw); }
     if (m.top) { var tp = document.createElement("span"); tp.className = "plus"; tp.textContent = "Top-Thema, keine Eilmeldung"; meta.appendChild(tp); }
     if (m.plus) { var pl = document.createElement("span"); pl.className = "plus"; pl.textContent = "Bezahl-Artikel"; meta.appendChild(pl); }
     var text = m.quelle + " · " + (m.gesehen ? "gesehen " : "") + vor(jetzt - d.getTime()) + " · " + uhr(d) + " Uhr";
@@ -150,6 +161,7 @@
     if (Array.isArray(m.bestaetigt) && m.bestaetigt.length) {
       var bs = document.createElement("div");
       bs.textContent = "Bestätigt von " + m.bestaetigt.join(", ") + (m.redaktionen ? " (" + m.redaktionen + " unabhängige Redaktionen)" : "");
+      if (m.fruehwarnung) bs.textContent = "Bisher bei " + m.bestaetigt.join(", ") + ", noch unter der Breaking-Schwelle";
       if (m.seit) { var s = new Date(m.seit); bs.textContent += " · Breaking seit " + s.toLocaleString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); }
       meta.appendChild(bs);
     }
@@ -239,7 +251,27 @@
       });
   }
 
-  el("neu-laden").addEventListener("click", function () { lade(true); });
+  function sammleNeu() {
+    var knopf = el("neu-laden"), alt = daten && daten.stand, start = Date.now();
+    knopf.disabled = true; knopf.textContent = "Sammle neu …";
+    fetch(WORKER.replace(/\/$/, "") + "/sammeln", { method: "POST" })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (antwort) {
+        if (antwort && antwort.hinweis) knopf.textContent = antwort.hinweis;
+        if (antwort && antwort.gestartet === false) { lade(false); setTimeout(fertig, 2000); return; }
+        (function warte() {
+          lade(false).then(function () {
+            if (daten && daten.stand !== alt) { knopf.textContent = "Neuer Stand"; setTimeout(fertig, 1800); return; }
+            if (Date.now() - start > 180000) { knopf.textContent = "Dauert länger"; setTimeout(fertig, 2500); return; }
+            knopf.textContent = "Sammle neu … " + Math.round((Date.now() - start) / 1000) + " s";
+            setTimeout(warte, 8000);
+          });
+        })();
+      })
+      .catch(function () { knopf.textContent = "Nicht erreichbar"; setTimeout(fertig, 2500); lade(false); });
+    function fertig() { knopf.disabled = false; knopf.textContent = "Aktualisieren"; }
+  }
+  el("neu-laden").addEventListener("click", function () { if (WORKER) sammleNeu(); else lade(true); });
   el("plus-schalter").addEventListener("click", function () {
     mitPlus = !mitPlus;
     try { localStorage.setItem("radar-plus", mitPlus ? "1" : "0"); } catch (e) {}

@@ -452,24 +452,40 @@
       "Abgeordnetenhaus"
     ],
     "ohne_woerter": [
-      "bundesliga",
-      "fußball",
-      "fussball",
-      "dfb-pokal",
-      "champions league",
-      "formel 1",
-      "handball",
+      "1. FC Union",
+      "Alba",
+      "Bundesliga",
+      "Eisbären",
+      "Füchse",
+      "Hertha",
+      "Pokal",
+      "Spieltag",
+      "Trainer",
+      "Union Berlin",
+      "Volleys",
       "basketball",
-      "eishockey",
-      "tennis",
       "biathlon",
-      "skispringen"
+      "bundesliga",
+      "champions league",
+      "dfb-pokal",
+      "eishockey",
+      "formel 1",
+      "fussball",
+      "fußball",
+      "handball",
+      "skispringen",
+      "tennis"
     ],
     "ohne_adressen": [
       "/sport/",
-      "sportschau.de",
-      "kicker.de"
-    ]
+      "kicker.de",
+      "sportschau.de"
+    ],
+    "fruehwarnung": {
+      "min_redaktionen": 3,
+      "min_berlin": 1,
+      "stunden": 2
+    }
   },
   "pool": [
     {
@@ -612,6 +628,12 @@
       "berlin": true
     },
     {
+      "name": "BVG",
+      "art": "bvg",
+      "url": "https://www.bvg.de/disruption-reports-service/disruptions/v1/de",
+      "berlin": true
+    },
+    {
       "name": "Senat Berlin",
       "url": "https://www.berlin.de/presse/pressemitteilungen/index/feed?institutions%5B%5D=Senatskanzlei",
       "berlin": true
@@ -661,6 +683,22 @@
       "name": "BSI",
       "url": "https://wid.cert-bund.de/content/public/securityAdvisory/rss",
       "nicht_breaking": true
+    },
+    {
+      "name": "Bundesnetzagentur",
+      "url": "https://bundesnetzagentur.de/SiteGlobals/Functions/RSSFeed/DE/RSSNewsfeed/RSSNewsfeed_Pressemitteilungen.xml?nn=693926"
+    },
+    {
+      "name": "Bundesfinanzministerium",
+      "url": "https://www.bundesfinanzministerium.de/SiteGlobals/Functions/RSSFeed/DE/Pressemitteilungen/RSSPressemitteilungen.xml"
+    },
+    {
+      "name": "Bundeskartellamt",
+      "url": "https://www.bundeskartellamt.de/DE/Service/RSS/_documents/rssnewsfeed.xml?nn=52038"
+    },
+    {
+      "name": "BaFin",
+      "url": "https://www.bafin.de/DE/service/rss/_function/RSS_Presse.xml?nn=150166"
     }
   ],
   "paywall_quellen": [

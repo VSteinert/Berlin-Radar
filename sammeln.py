@@ -115,6 +115,44 @@ def lies_nina(url):
     return eintraege
 
 
+def lies_bvg(url):
+    """Stoerungsmeldungen der BVG (dieselbe Schnittstelle, die bvg.de selbst nutzt).
+    Nur Verkehrsstoerungen, keine Aufzuege. Lange Baustellen fallen ueber die 48-Stunden-Grenze heraus."""
+    eintraege, gesehen = [], set()
+    seiten = 1
+    nr = 0
+    while nr < min(seiten, 6):
+        adresse = url if nr == 0 else f"{url}?page={nr}"
+        daten = json.loads(hole_roh(adresse))
+        seiten = int(daten.get("numPages") or 1)
+        for e in daten.get("elements", []):
+            if e.get("messageType") != "TRAFFIC" or e.get("id") in gesehen:
+                continue
+            gesehen.add(e.get("id"))
+            inhalt = (e.get("content") or [{}])[0]
+            kopf = sauber(inhalt.get("headline") or "")
+            if not kopf:
+                continue
+            linien = []
+            for gruppe in e.get("lines") or []:
+                for liste in gruppe.values():
+                    for linie in liste or []:
+                        if linie.get("name") and linie["name"] not in linien:
+                            linien.append(linie["name"])
+            titel = (", ".join(linien[:4]) + ": " if linien else "") + kopf
+            zeit = None
+            for feld in ("startDate", "modDate"):
+                try:
+                    zeit = datetime.fromisoformat(e[feld]).astimezone(timezone.utc)
+                    break
+                except (KeyError, TypeError, ValueError):
+                    continue
+            eintraege.append({"titel": titel, "link": "https://www.bvg.de/de/verbindungen/stoerungsmeldungen#" + str(e.get("id")),
+                              "zeit": zeit, "text": sauber(inhalt.get("content") or "")[:300]})
+        nr += 1
+    return eintraege
+
+
 def lies_feuerwehr(url):
     """Die Berliner Feuerwehr hat keinen passenden Feed: ihre Einsatz-Seite wird direkt gelesen.
     Jeder Einsatz hat einen Link "Mehr" mit dem Titel im title-Attribut und davor ein <time>-Feld."""
@@ -144,6 +182,8 @@ def lies_feed(url, art="rss"):
         return lies_nina(url)
     if art == "feuerwehr":
         return lies_feuerwehr(url)
+    if art == "bvg":
+        return lies_bvg(url)
     wurzel = ET.fromstring(hole_roh(url))
     eintraege = []
     for knoten in wurzel.iter():
@@ -158,26 +198,59 @@ def lies_feed(url, art="rss"):
     return eintraege
 
 
-def woerter(titel):
-    t = titel.lower()
+import math
+
+# Gewichte fuer den Themenvergleich: seltene Woerter (Namen, Orte, Fachbegriffe) zaehlen mehr
+# als haeufige. Wird in main() aus allen Schlagzeilen des Laufs berechnet.
+GEWICHT = {}
+GEWICHT_STANDARD = 3.0
+
+
+def stamm(w):
+    """Grobe Wortstamm-Bildung, damit 'Linke' und 'Linken' oder 'Brand' und 'Brandes' zusammenpassen."""
+    for endung in ("ungen", "ung", "en", "er", "es", "em", "e", "n", "s"):
+        if w.endswith(endung) and len(w) - len(endung) >= 4:
+            return w[: -len(endung)]
+    return w
+
+
+def woerter(titel, vorspann=""):
+    t = (titel + " " + vorspann[:160]).lower()
     for a, b in (("ä", "ae"), ("ö", "oe"), ("ü", "ue"), ("ß", "ss")):
         t = t.replace(a, b)
-    return {w for w in re.findall(r"[a-z0-9]{4,}", t) if w not in FUELLWOERTER}
+    return {stamm(w) for w in re.findall(r"[a-z0-9]{4,}", t) if w not in FUELLWOERTER}
+
+
+def gewichte_berechnen(meldungen):
+    """Je seltener ein Wort in allen Schlagzeilen vorkommt, desto mehr Gewicht bekommt es."""
+    global GEWICHT
+    zaehler = {}
+    for m in meldungen:
+        for w in woerter(m["titel"]):
+            zaehler[w] = zaehler.get(w, 0) + 1
+    n = max(len(meldungen), 1)
+    GEWICHT = {w: math.log(n / (1 + z)) + 1 for w, z in zaehler.items()}
 
 
 def aehnlich(a, b):
-    """Zwei Schlagzeilen meinen dasselbe Thema, wenn sie genug wichtige Woerter teilen."""
+    """Zwei Meldungen meinen dasselbe Thema, wenn sie genug gewichtige Woerter teilen."""
     gemeinsam = a & b
     if len(gemeinsam) < 2:
         return False
-    return len(gemeinsam) / len(a | b) >= 0.25 or len(gemeinsam) >= 4
+    g = lambda menge: sum(GEWICHT.get(w, GEWICHT_STANDARD) for w in menge)
+    kleiner = min(g(a), g(b)) or 1
+    return g(gemeinsam) / kleiner >= 0.38 or len(gemeinsam) >= 5
+
+
+def woerter_von(m):
+    return woerter(m["titel"], m.get("_text", ""))
 
 
 def themen_finden(meldungen):
     """Fasst Meldungen zum selben Thema zusammen. Jede Meldung: titel, quelle, link, zeit."""
     themen = []
     for m in sorted(meldungen, key=lambda m: m["zeit"], reverse=True):
-        w = woerter(m["titel"])
+        w = woerter_von(m)
         if len(w) < 2:
             continue
         for t in themen:
@@ -242,7 +315,8 @@ def breaking_berechnen(plan, pool, amtlich, jetzt):
             themen.append(t)
         return themen
 
-    presse = [m for m in pool.values() if m["quelle"] in red]
+    ohne_adr = cfg.get("ohne_adressen", [])
+    presse = [m for m in pool.values() if m["quelle"] in red and not any(teil in m["link"] for teil in ohne_adr)]
     frisch = bewerte([m for m in presse if datetime.fromisoformat(m["zeit"]) >= fenster])
     ausgeloest = [t for t in frisch if t["berlin"] and not t["sport"] and len(t["gruppen"]) >= min_ges
                   and t["nb"] >= min_b and t["nn"] >= min_n]
@@ -253,7 +327,7 @@ def breaking_berechnen(plan, pool, amtlich, jetzt):
     def eintrag(t, art):
         # Verlinkt wird die passende Primaerquelle, sonst eine oeffentlich-rechtliche (immer frei), sonst die erste
         primaer = [m for m in berlin_amtlich
-                   if any(aehnlich(woerter(m["titel"]), w) for w in t["woerter"] if len(w) >= 2)]
+                   if any(aehnlich(woerter_von(m), w) for w in t["woerter"] if len(w) >= 2)]
         bevorzugt = sorted(t["meldungen"], key=lambda m: (m["quelle"] not in ("rbb24", "Tagesschau",
                            "Deutschlandfunk"), m["zeit"]))
         haupt = primaer[0] if primaer else bevorzugt[0]
@@ -309,8 +383,46 @@ def breaking_berechnen(plan, pool, amtlich, jetzt):
     protokoll_datei.write_text(json.dumps(protokoll[-300:], ensure_ascii=False, indent=1), encoding="utf-8")
     datei.write_text(json.dumps({"thema": aktuell}, ensure_ascii=False, indent=1), encoding="utf-8")
 
+    # Fruehwarnung: ein Berlin-Thema, das in kurzer Zeit bei mehreren Redaktionen auftaucht,
+    # aber die Breaking-Schwelle noch nicht erreicht hat
+    fw = cfg.get("fruehwarnung", {})
+    seit_fw = jetzt - timedelta(hours=fw.get("stunden", 2))
+    frueh = []
+    for t in frisch:
+        if t in ausgeloest or not t["berlin"] or t["sport"]:
+            continue
+        erste = min(datetime.fromisoformat(m["zeit"]) for m in t["meldungen"])
+        if erste >= seit_fw and len(t["gruppen"]) >= fw.get("min_redaktionen", 3) and t["nb"] >= fw.get("min_berlin", 1):
+            if aktuell and gleiches_thema(t, aktuell):
+                continue
+            e = eintrag(t, "fruehwarnung")
+            e["minuten"] = max(1, round((datetime.fromisoformat(t["neueste"]["zeit"]) - erste).total_seconds() / 60))
+            frueh.append(e)
+    frueh.sort(key=lambda e: (e["redaktionen"], e["zeit"]), reverse=True)
+
     warnungen = [m for m in amtlich if m.get("warnung")]
-    return warnungen + ([aktuell] if aktuell else [])
+    return warnungen + ([aktuell] if aktuell else []) + frueh[:2]
+
+
+def bezahl_artikel(seite):
+    """Liest aus den Artikel-Daten fuer Suchmaschinen (JSON-LD), ob der Haupt-Artikel frei lesbar ist."""
+    artikel_typen = {"newsarticle", "article", "reportagenewsarticle", "analysisnewsarticle", "opinionnewsarticle"}
+    for block in re.findall(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', seite, re.S | re.I):
+        try:
+            daten = json.loads(block.strip())
+        except ValueError:
+            continue
+        stapel = daten if isinstance(daten, list) else [daten]
+        stapel = stapel + [x for d in stapel if isinstance(d, dict) for x in d.get("@graph", [])]
+        for d in stapel:
+            if not isinstance(d, dict):
+                continue
+            typ = d.get("@type")
+            typen = {str(x).lower() for x in (typ if isinstance(typ, list) else [typ])}
+            if typen & artikel_typen and "isAccessibleForFree" in d:
+                wert = d["isAccessibleForFree"]
+                return str(wert).lower() in ("false", "0", "no")
+    return bool(re.search(r'isAccessibleForFree"?\s*:\s*"?false', seite, re.IGNORECASE))
 
 
 def ausgabe(m):
@@ -416,6 +528,7 @@ def main():
     alle = dict(pool)
     for m in amtlich:
         alle.setdefault(m["link"], m)
+    gewichte_berechnen(list(alle.values()))
     for rubrik, ziel in zip(plan["rubriken"], rubriken):
         if "stichwoerter" not in rubrik:
             continue
@@ -450,7 +563,7 @@ def main():
             seite = hole_roh(link, versuche=1, wartezeit=12, hoechstens=600000).decode("utf-8", "replace")
         except Exception:
             return link, None  # nicht erreichbar: beim naechsten Lauf noch einmal
-        return link, bool(re.search(r'isAccessibleForFree"?\s*:\s*"?false', seite, re.IGNORECASE))
+        return link, bezahl_artikel(seite)
 
     if offen:
         from concurrent.futures import ThreadPoolExecutor
