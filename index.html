@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>BERLIN-RADAR</title>
+<style>
+  :root {
+    --bg: #f4f2ee; --card: #ffffff; --ink: #1b1d21; --dim: #6a6f78; --line: #e2dfd8;
+    --accent: #c2371d; --chip: #ebe8e1; --neu: #fff3d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #131416; --card: #1c1e22; --ink: #ecedef; --dim: #9197a1; --line: #2c2f35;
+      --accent: #ff6a4d; --chip: #26292e; --neu: #3a3115;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .kopf {
+    position: sticky; top: 0; z-index: 5; background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .kopf-innen, main { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+  .zeile1 { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; }
+  h1 { font-size: 20px; letter-spacing: .08em; margin: 0; }
+  h1 span { color: var(--accent); }
+  .rechts { display: flex; align-items: center; gap: 10px; }
+  #stand { color: var(--dim); font-size: 13px; text-align: right; }
+  .punkt { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #2fa84f; margin-right: 5px; }
+  .punkt.alt { background: #b07a00; }
+  #neu-laden {
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    border-radius: 8px; padding: 6px 10px; font: inherit; font-size: 14px; cursor: pointer;
+  }
+  #neu-laden:disabled { opacity: .5; cursor: default; }
+  nav { display: flex; gap: 8px; overflow-x: auto; padding: 10px 0; }
+  nav a {
+    flex: none; text-decoration: none; color: var(--ink); background: var(--chip);
+    padding: 5px 12px; border-radius: 999px; font-size: 14px;
+  }
+  main { padding-bottom: 60px; }
+  #hinweis { display: none; margin: 14px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--chip); font-size: 14px; }
+  section { scroll-margin-top: 110px; }
+  h2 {
+    font-size: 15px; text-transform: uppercase; letter-spacing: .1em;
+    margin: 26px 0 8px; padding-bottom: 6px; border-bottom: 2px solid var(--ink);
+  }
+  section#breaking h2 { color: var(--accent); border-color: var(--accent); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { padding: 9px 8px; border-bottom: 1px solid var(--line); border-radius: 6px; transition: background 2s; }
+  li.frisch { background: var(--neu); }
+  li a { color: inherit; text-decoration: none; font-weight: 600; display: block; }
+  li a:hover { text-decoration: underline; }
+  .meta { font-size: 13px; color: var(--dim); margin-top: 1px; }
+  .mehr {
+    margin-top: 8px; border: 0; background: none; color: var(--dim);
+    font: inherit; font-size: 14px; cursor: pointer; padding: 6px 8px;
+  }
+  .leer { color: var(--dim); font-size: 14px; padding: 8px; }
+  footer { margin-top: 30px; color: var(--dim); font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="kopf">
+  <div class="kopf-innen">
+    <div class="zeile1">
+      <h1>BERLIN<span>-RADAR</span></h1>
+      <div class="rechts">
+        <div id="stand">Lade …</div>
+        <button id="neu-laden" type="button">Aktualisieren</button>
+      </div>
+    </div>
+    <nav id="nav" aria-label="Rubriken"></nav>
+  </div>
+</div>
+<main>
+  <div id="hinweis"></div>
+  <div id="inhalt"></div>
+  <footer>
+    Schlagzeilen und Links aus den öffentlichen Nachrichten-Feeds der genannten Quellen. Die Texte stehen bei den Quellen.
+    Privates Lernprojekt, keine Einnahmen. Die Schlagzeilen werden etwa alle 10 Minuten neu eingesammelt.
+  </footer>
+</main>
+
+<script>
+(function () {
+  var ANFANG = 8;          // so viele Meldungen je Rubrik zeigen, der Rest hinter "mehr"
+  var ABSTAND = 60000;     // alle 60 Sekunden nach neuen Daten schauen
+  var daten = null, bekannt = null, offen = {};
+  var el = function (id) { return document.getElementById(id); };
+
+  function vor(ms) {
+    var min = Math.round(ms / 60000);
+    if (min < 1) return "gerade eben";
+    if (min < 60) return "vor " + min + " Min";
+    var std = Math.round(min / 60);
+    if (std < 24) return "vor " + std + " Std";
+    return "vor " + Math.round(std / 24) + " Tg";
+  }
+  function uhr(d) { return d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }); }
+
+  function hinweis(text) {
+    var h = el("hinweis");
+    h.textContent = text || "";
+    h.style.display = text ? "block" : "none";
+  }
+
+  function zeigeStand() {
+    if (!daten || !daten.stand) return;
+    var s = new Date(daten.stand), alter = Date.now() - s.getTime();
+    var st = el("stand");
+    st.textContent = "";
+    var p = document.createElement("span");
+    p.className = "punkt" + (alter > 45 * 60000 ? " alt" : "");
+    st.appendChild(p);
+    st.appendChild(document.createTextNode("Stand " + uhr(s)));
+    hinweis(alter > 45 * 60000 ? "Der letzte Sammellauf ist länger als 45 Minuten her (" + vor(alter) + "). GitHub ist gerade im Verzug." : "");
+  }
+
+  function zeichne(frisch) {
+    var jetzt = Date.now();
+    var nav = el("nav"), inhalt = el("inhalt");
+    nav.textContent = ""; inhalt.textContent = "";
+    (daten.rubriken || []).forEach(function (r) {
+      var a = document.createElement("a");
+      a.href = "#" + r.id; a.textContent = r.name; nav.appendChild(a);
+
+      var sec = document.createElement("section"); sec.id = r.id;
+      var h = document.createElement("h2"); h.textContent = r.name; sec.appendChild(h);
+      var liste = r.meldungen || [];
+      if (!liste.length) {
+        var leer = document.createElement("div"); leer.className = "leer";
+        leer.textContent = "Gerade keine Meldungen."; sec.appendChild(leer);
+      }
+      var ul = document.createElement("ul");
+      var grenze = offen[r.id] ? liste.length : ANFANG;
+      liste.slice(0, grenze).forEach(function (m) {
+        var li = document.createElement("li");
+        if (frisch && frisch[m.link]) li.className = "frisch";
+        var link = document.createElement("a");
+        if (typeof m.link === "string" && m.link.indexOf("https://") === 0) { link.href = m.link; link.target = "_blank"; link.rel = "noopener"; }
+        link.textContent = m.titel;
+        var meta = document.createElement("div"); meta.className = "meta";
+        var d = new Date(m.zeit);
+        meta.textContent = m.quelle + " · " + (m.gesehen ? "gesehen " : "") + vor(jetzt - d.getTime()) + " · " + uhr(d) + " Uhr";
+        li.appendChild(link); li.appendChild(meta); ul.appendChild(li);
+      });
+      sec.appendChild(ul);
+      if (liste.length > ANFANG && !offen[r.id]) {
+        var b = document.createElement("button"); b.className = "mehr"; b.type = "button";
+        b.textContent = "Weitere " + (liste.length - ANFANG) + " anzeigen";
+        b.addEventListener("click", function () { offen[r.id] = true; zeichne(null); });
+        sec.appendChild(b);
+      }
+      inhalt.appendChild(sec);
+    });
+    zeigeStand();
+    if (frisch) setTimeout(function () {
+      document.querySelectorAll("li.frisch").forEach(function (li) { li.className = ""; });
+    }, 4000);
+  }
+
+  function lade(vonHand) {
+    var knopf = el("neu-laden");
+    if (vonHand) { knopf.disabled = true; knopf.textContent = "Lädt …"; }
+    return fetch("daten.json?t=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (neu) {
+        var geaendert = !daten || neu.stand !== daten.stand;
+        var frisch = null;
+        if (bekannt) {
+          frisch = {};
+          (neu.rubriken || []).forEach(function (r) { (r.meldungen || []).forEach(function (m) { if (!bekannt[m.link]) frisch[m.link] = true; }); });
+        }
+        bekannt = {};
+        (neu.rubriken || []).forEach(function (r) { (r.meldungen || []).forEach(function (m) { bekannt[m.link] = true; }); });
+        daten = neu;
+        if (geaendert) zeichne(frisch); else zeichne(null);
+      })
+      .catch(function () {
+        if (!daten) { el("stand").textContent = "Keine Daten"; hinweis("Die Schlagzeilen konnten nicht geladen werden. Der erste Sammellauf ist vielleicht noch nicht durch."); }
+      })
+      .then(function () { knopf.disabled = false; knopf.textContent = "Aktualisieren"; });
+  }
+
+  el("neu-laden").addEventListener("click", function () { lade(true); });
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) lade(false); });
+  setInterval(function () { if (!document.hidden) lade(false); }, ABSTAND);
+  lade(false);
+})();
+</script>
+</body>
+</html>

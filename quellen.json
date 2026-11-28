@@ -1,0 +1,28 @@
+{
+  "max_alter_stunden": 48,
+  "max_pro_rubrik": 40,
+  "rubriken": [
+    {"id": "breaking", "name": "Breaking", "quellen": [
+      {"name": "Spiegel Eil", "url": "https://www.spiegel.de/schlagzeilen/eilmeldungen/index.rss"},
+      {"name": "Tagesschau", "url": "https://www.tagesschau.de/index~rss2.xml"}
+    ]},
+    {"id": "berlin", "name": "Berlin", "quellen": [
+      {"name": "rbb24", "url": "https://www.rbb24.de/aktuell/index.xml/feed=rss.xml"},
+      {"name": "Tagesspiegel", "url": "https://www.tagesspiegel.de/contentexport/feed/berlin"},
+      {"name": "Berliner Zeitung", "url": "https://www.berliner-zeitung.de/feed.xml"},
+      {"name": "Polizei Berlin", "url": "https://www.berlin.de/polizei/polizeimeldungen/index.php/rss"}
+    ]},
+    {"id": "politik", "name": "Politik", "quellen": [
+      {"name": "Tagesschau", "url": "https://www.tagesschau.de/inland/index~rss2.xml"},
+      {"name": "Zeit", "url": "https://newsfeed.zeit.de/politik/index"}
+    ]},
+    {"id": "sport", "name": "Sport", "quellen": [
+      {"name": "Sportschau", "url": "https://www.sportschau.de/index~rss2.xml"},
+      {"name": "Kicker", "url": "https://newsfeed.kicker.de/news/aktuell"}
+    ]},
+    {"id": "kultur", "name": "Kultur", "quellen": [
+      {"name": "Zeit", "url": "https://newsfeed.zeit.de/kultur/index"},
+      {"name": "Tagesspiegel", "url": "https://www.tagesspiegel.de/contentexport/feed/kultur"}
+    ]}
+  ]
+}
