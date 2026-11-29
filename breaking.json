@@ -1,46 +1,48 @@
 {
  "thema": {
-  "titel": "Minusgrade und dichte Wolken: Dauerfrost zum ersten Advent in Berlin und Brandenburg",
-  "quelle": "Tagesspiegel",
-  "link": "https://www.tagesspiegel.de/berlin/dpa-dauerfrost-zum-ersten-advent-in-berlin-und-brandenburg-16341840.html",
-  "zeit": "2026-11-29T07:09:17+00:00",
+  "titel": "Schussabgaben auf Tür eines Pflegedienstes",
+  "quelle": "Polizei Berlin",
+  "link": "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1745124.php",
+  "zeit": "2026-11-29T10:55:39+00:00",
   "top": true,
   "bestaetigt": [
-   "Berliner Morgenpost"
+   "Berliner Morgenpost",
+   "Tagesspiegel",
+   "rbb24"
   ],
-  "redaktionen": 2,
+  "redaktionen": 3,
   "_woerter": [
    [
-    "advent",
-    "beweg",
-    "brandenburg",
-    "dauerfrost",
-    "fest",
-    "griff",
-    "herrscht",
-    "kaum",
-    "plusbereich",
-    "sonnenschei",
-    "temperatur",
-    "trotz",
-    "vielerort"
+    "anschlag",
+    "einschuechter",
+    "ermittelt",
+    "hint",
+    "pflegedienst",
+    "polizei",
+    "schuess",
+    "steckt",
+    "tuer",
+    "unklar",
+    "wilmersdorf",
+    "zugenomm"
    ],
    [
-    "advent",
-    "beweg",
-    "brandenburg",
-    "dauerfrost",
-    "dicht",
-    "herrscht",
-    "kaum",
-    "kommend",
-    "minusgrad",
-    "plusbereich",
-    "steig",
-    "tage",
-    "temperatur",
-    "vielerort",
-    "wolk"
+    "pflegedienst",
+    "schuess",
+    "tuer",
+    "wilmersdorf"
+   ],
+   [
+    "dahint",
+    "einschuechter",
+    "fall",
+    "pflegedienst",
+    "polizeieinsatz",
+    "schuess",
+    "steckt",
+    "tuer",
+    "wohnhau",
+    "zugenomm"
    ]
   ]
  }

@@ -68,5 +68,17 @@
   ],
   "berlin": 1,
   "bund": 3
+ },
+ {
+  "zeit": "2026-11-29T12:30:34+00:00",
+  "titel": "Schüsse in Wilmersdorf: Polizei ermittelt nach Anschlag auf Pflegedienst",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
