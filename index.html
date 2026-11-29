@@ -69,6 +69,9 @@
   li a { color: inherit; text-decoration: none; font-weight: 600; display: block; }
   li a:hover { text-decoration: underline; }
   .meta { font-size: 13px; color: var(--dim); margin-top: 1px; }
+  .sortierung { display: flex; align-items: center; gap: 6px; margin: 14px 0 0; font-size: 13px; color: var(--dim); }
+  .sortierung button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 4px 10px; font: inherit; cursor: pointer; }
+  .sortierung button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
   .fw { background: #b07a00; color: #fff; font-weight: 700; font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-right: 6px; letter-spacing: .03em; }
   .plus { border: 1px solid var(--line); color: var(--dim); font-size: 11px; padding: 0 5px; border-radius: 4px; margin-right: 6px; }
   .schalter { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
@@ -95,6 +98,11 @@
 </div>
 <main>
   <div id="hinweis"></div>
+  <div class="sortierung" role="group" aria-label="Sortierung">
+    <span>Sortieren:</span>
+    <button type="button" data-sort="neu">Neueste zuerst</button>
+    <button type="button" data-sort="alt">Älteste zuerst</button>
+  </div>
   <div id="inhalt"></div>
   <footer>
     Schlagzeilen und Links aus den öffentlichen Nachrichten-Feeds der genannten Quellen. Die Texte stehen bei den Quellen.
@@ -111,7 +119,8 @@
   var WORKER = "https://berlin-radar.vincinator412.workers.dev";         // Adresse des Cloudflare-Workers, z. B. "https://berlin-radar.<name>.workers.dev". Leer = Knopf laedt nur neu.
   var VORSCHAU = 4;        // so viele Meldungen je Rubrik auf der Startseite
   var ABSTAND = 60000;     // alle 60 Sekunden nach neuen Daten schauen
-  var daten = null, bekannt = null, mitPlus = false;
+  var daten = null, bekannt = null, mitPlus = false, sortierung = "neu";
+  try { if (localStorage.getItem("radar-sortierung") === "alt") sortierung = "alt"; } catch (e) {}
   try { mitPlus = localStorage.getItem("radar-plus") === "1"; } catch (e) {}
   var el = function (id) { return document.getElementById(id); };
 
@@ -193,6 +202,12 @@
     (daten.rubriken || []).forEach(function (r) {
       if (tab !== "start" && tab !== r.id) return;
       var liste = (r.meldungen || []).filter(function (m) { return mitPlus || !m.plus; });
+      if (r.id !== "breaking") {  // Breaking hat eine feste Reihenfolge: Warnung, Breaking, Fruehwarnung
+        liste = liste.slice().sort(function (a, b) {
+          var d = new Date(b.zeit).getTime() - new Date(a.zeit).getTime();
+          return sortierung === "alt" ? -d : d;
+        });
+      }
       var sec = document.createElement("section"); sec.className = r.id === "breaking" ? "breaking" : "";
       var h = document.createElement("h2");
       h.textContent = r.name + (tab === "start" ? "" : " · " + liste.length + " Meldungen");
@@ -212,6 +227,7 @@
       }
       inhalt.appendChild(sec);
     });
+    document.querySelectorAll(".sortierung button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.sort === sortierung); });
     var versteckt = 0;
     (daten.rubriken || []).forEach(function (r) { (r.meldungen || []).forEach(function (m) { if (m.plus) versteckt++; }); });
     var sch = el("plus-schalter");
@@ -272,6 +288,13 @@
     function fertig() { knopf.disabled = false; knopf.textContent = "Aktualisieren"; }
   }
   el("neu-laden").addEventListener("click", function () { if (WORKER) sammleNeu(); else lade(true); });
+  document.querySelectorAll(".sortierung button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      sortierung = b.dataset.sort;
+      try { localStorage.setItem("radar-sortierung", sortierung); } catch (e) {}
+      if (daten) zeichne(null);
+    });
+  });
   el("plus-schalter").addEventListener("click", function () {
     mitPlus = !mitPlus;
     try { localStorage.setItem("radar-plus", mitPlus ? "1" : "0"); } catch (e) {}
