@@ -1,51 +1,52 @@
 {
  "thema": {
-  "titel": "Schussabgaben auf Tür eines Pflegedienstes",
-  "quelle": "Polizei Berlin",
-  "link": "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1745124.php",
-  "zeit": "2026-11-29T10:55:39+00:00",
+  "titel": "Ausverkaufte Weihnachtsshow: Berliner Musiklehrer will mit Schülern zu Konzert von Sido – Rapper reagiert prompt",
+  "quelle": "Tagesspiegel",
+  "link": "https://www.tagesspiegel.de/berlin/dpa-berliner-musiklehrer-will-mit-schulern-zu-konzert-von-sido--rapper-reagiert-prompt-16343192.html",
+  "zeit": "2026-11-29T14:58:16+00:00",
   "top": true,
   "bestaetigt": [
-   "Berliner Morgenpost",
-   "Tagesspiegel",
-   "rbb24"
+   "Berliner Morgenpost"
   ],
-  "redaktionen": 3,
+  "redaktionen": 2,
   "_woerter": [
    [
-    "anschlag",
-    "einschuechter",
-    "ermittelt",
-    "hint",
-    "pflegedienst",
-    "polizei",
-    "schuess",
-    "steckt",
-    "tuer",
-    "unklar",
-    "wilmersdorf",
-    "zugenomm"
+    "ausverkauft",
+    "begehrt",
+    "dank",
+    "duerf",
+    "erfuellt",
+    "gross",
+    "jugendlich",
+    "klass",
+    "konzert",
+    "lehr",
+    "media",
+    "musiklehr",
+    "sichert",
+    "sido",
+    "social",
+    "ticket",
+    "trotz",
+    "wunsch"
    ],
    [
-    "pflegedienst",
-    "schuess",
-    "tuer",
-    "wilmersdorf"
-   ],
-   [
-    "anwohn",
-    "einschuechter",
-    "fall",
-    "fast",
-    "freitagabend",
-    "geschoss",
-    "hoert",
-    "knallgeraeusch",
-    "pflegedienst",
-    "schuess",
-    "taeglich",
-    "tuer",
-    "wilmersdorf"
+    "abschlussgeschenk",
+    "ausverkauft",
+    "besonder",
+    "bittet",
+    "hake",
+    "klass",
+    "konzert",
+    "lehr",
+    "musiker",
+    "musiklehr",
+    "prompt",
+    "rapp",
+    "reagiert",
+    "schueler",
+    "sido",
+    "weihnachtsshow"
    ]
   ]
  }
