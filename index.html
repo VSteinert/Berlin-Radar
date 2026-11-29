@@ -72,6 +72,8 @@
   .sortierung { display: flex; align-items: center; gap: 6px; margin: 14px 0 0; font-size: 13px; color: var(--dim); }
   .sortierung button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 4px 10px; font: inherit; cursor: pointer; }
   .sortierung button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .thema { background: var(--chip); color: var(--ink); font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-right: 6px; }
+  #auswahl-hinweis { font-size: 12px; color: var(--dim); padding: 0 0 8px; }
   .fw { background: #b07a00; color: #fff; font-weight: 700; font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-right: 6px; letter-spacing: .03em; }
   .plus { border: 1px solid var(--line); color: var(--dim); font-size: 11px; padding: 0 5px; border-radius: 4px; margin-right: 6px; }
   .schalter { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
@@ -94,6 +96,7 @@
       </div>
     </div>
     <nav id="nav" aria-label="Rubriken"></nav>
+    <div id="auswahl-hinweis"></div>
   </div>
 </div>
 <main>
@@ -152,7 +155,7 @@
     hinweis(alter > 45 * 60000 ? "Der letzte Sammellauf ist länger als 45 Minuten her (" + vor(alter) + "). GitHub ist gerade im Verzug." : "");
   }
 
-  function meldungZeile(m, jetzt, frisch) {
+  function meldungZeile(m, jetzt, frisch, themen) {
     var li = document.createElement("li");
     if (frisch && frisch[m.link]) li.className = "frisch";
     var link = document.createElement("a");
@@ -160,6 +163,7 @@
     link.textContent = m.titel;
     var meta = document.createElement("div"); meta.className = "meta";
     var d = new Date(m.zeit);
+    (themen || []).forEach(function (t) { var th = document.createElement("span"); th.className = "thema"; th.textContent = t; meta.appendChild(th); });
     if (m.warnung) { var e = document.createElement("span"); e.className = "eil"; e.textContent = "WARNUNG"; meta.appendChild(e); }
     if (m.breaking) { var bk = document.createElement("span"); bk.className = "eil"; bk.textContent = "BREAKING"; meta.appendChild(bk); }
     if (m.fruehwarnung) { var fw = document.createElement("span"); fw.className = "fw"; fw.textContent = "FRÜHWARNUNG · " + m.redaktionen + " Redaktionen in " + m.minuten + " Min"; meta.appendChild(fw); }
@@ -178,55 +182,96 @@
     return li;
   }
 
-  function aktiverTab() {
-    var h = (location.hash || "").replace("#", "");
-    var gibtEs = daten && (daten.rubriken || []).some(function (r) { return r.id === h; });
-    return gibtEs ? h : "start";
+  // Auswahl aus der Adresse lesen: "#berlin" = ein Thema, "#berlin+europa" = mehrere zusammen, leer = Start
+  function auswahl() {
+    var ids = (daten && daten.rubriken || []).map(function (r) { return r.id; });
+    return (location.hash || "").replace("#", "").split("+").filter(function (x, i, alle) {
+      return ids.indexOf(x) !== -1 && alle.indexOf(x) === i;
+    });
+  }
+
+  function sortiere(liste) {
+    return liste.slice().sort(function (a, b) {
+      var d = new Date(b.zeit).getTime() - new Date(a.zeit).getTime();
+      return sortierung === "alt" ? -d : d;
+    });
+  }
+
+  function sichtbar(r) {
+    return (r.meldungen || []).filter(function (m) { return mitPlus || !m.plus; });
+  }
+
+  function leerHinweis(sec, text) {
+    var leer = document.createElement("div"); leer.className = "leer";
+    leer.textContent = text; sec.appendChild(leer);
   }
 
   function zeichne(frisch) {
-    var jetzt = Date.now(), tab = aktiverTab();
+    var jetzt = Date.now(), gewaehlt = auswahl();
     var nav = el("nav"), inhalt = el("inhalt");
     nav.textContent = ""; inhalt.textContent = "";
 
+    // Reiter: "Start" setzt zurueck, jedes Thema wird beim Antippen hinzugefuegt oder entfernt
     var reiter = [{ id: "start", name: "Start" }].concat(daten.rubriken || []);
     reiter.forEach(function (r) {
       var a = document.createElement("a");
-      a.href = "#" + r.id; a.textContent = r.name;
-      if (r.id === tab) { a.className = "aktiv"; a.setAttribute("aria-current", "page"); }
+      var an = r.id === "start" ? !gewaehlt.length : gewaehlt.indexOf(r.id) !== -1;
+      var neu = r.id === "start" ? [] : (an ? gewaehlt.filter(function (x) { return x !== r.id; }) : gewaehlt.concat([r.id]));
+      a.href = neu.length ? "#" + neu.join("+") : "#start";
+      a.textContent = r.name;
+      if (an) { a.className = "aktiv"; a.setAttribute("aria-pressed", "true"); }
       nav.appendChild(a);
     });
     var aktiv = nav.querySelector(".aktiv");
     if (aktiv && aktiv.scrollIntoView) aktiv.scrollIntoView({ block: "nearest", inline: "center" });
+    el("auswahl-hinweis").textContent = gewaehlt.length
+      ? "Ausgewählt: " + gewaehlt.length + ". Weitere Themen antippen, um sie dazuzunehmen, oder ein gewähltes zum Abwählen."
+      : "Tipp: Mehrere Themen antippen, um sie zusammen in einer Liste zu sehen.";
 
-    (daten.rubriken || []).forEach(function (r) {
-      if (tab !== "start" && tab !== r.id) return;
-      var liste = (r.meldungen || []).filter(function (m) { return mitPlus || !m.plus; });
-      if (r.id !== "breaking") {  // Breaking hat eine feste Reihenfolge: Warnung, Breaking, Fruehwarnung
-        liste = liste.slice().sort(function (a, b) {
-          var d = new Date(b.zeit).getTime() - new Date(a.zeit).getTime();
-          return sortierung === "alt" ? -d : d;
+    if (gewaehlt.length > 1) {
+      // Mehrere Themen: eine gemeinsame Liste, nach Zeit sortiert, jede Meldung mit ihrem Thema markiert
+      var namen = {}, gesammelt = {}, reihe = [];
+      (daten.rubriken || []).forEach(function (r) {
+        if (gewaehlt.indexOf(r.id) === -1) return;
+        namen[r.id] = r.name;
+        sichtbar(r).forEach(function (m) {
+          if (!gesammelt[m.link]) { gesammelt[m.link] = { m: m, themen: [] }; reihe.push(gesammelt[m.link]); }
+          if (gesammelt[m.link].themen.indexOf(r.name) === -1) gesammelt[m.link].themen.push(r.name);
         });
-      }
-      var sec = document.createElement("section"); sec.className = r.id === "breaking" ? "breaking" : "";
+      });
+      var sortiert = sortiere(reihe.map(function (e) { return e.m; }));
+      var sec = document.createElement("section");
       var h = document.createElement("h2");
-      h.textContent = r.name + (tab === "start" ? "" : " · " + liste.length + " Meldungen");
+      h.textContent = gewaehlt.map(function (id) { return namen[id]; }).join(" + ") + " · " + sortiert.length + " Meldungen";
       sec.appendChild(h);
-      if (!liste.length) {
-        var leer = document.createElement("div"); leer.className = "leer";
-        leer.textContent = "Gerade keine Meldungen zu diesem Thema."; sec.appendChild(leer);
-      }
+      if (!sortiert.length) leerHinweis(sec, "Gerade keine Meldungen zu diesen Themen.");
       var ul = document.createElement("ul");
-      var grenze = (tab === "start" && r.id !== "breaking") ? VORSCHAU : liste.length;
-      liste.slice(0, grenze).forEach(function (m) { ul.appendChild(meldungZeile(m, jetzt, frisch)); });
+      sortiert.forEach(function (m) { ul.appendChild(meldungZeile(m, jetzt, frisch, gesammelt[m.link].themen)); });
       sec.appendChild(ul);
-      if (tab === "start" && liste.length > grenze) {
-        var mehr = document.createElement("a"); mehr.className = "mehr"; mehr.href = "#" + r.id;
-        mehr.textContent = "Alle " + liste.length + " in " + r.name + " →";
-        sec.appendChild(mehr);
-      }
       inhalt.appendChild(sec);
-    });
+    } else {
+      var tab = gewaehlt[0] || "start";
+      (daten.rubriken || []).forEach(function (r) {
+        if (tab !== "start" && tab !== r.id) return;
+        var liste = sichtbar(r);
+        if (r.id !== "breaking") liste = sortiere(liste);  // Breaking hat eine feste Reihenfolge
+        var sec = document.createElement("section"); sec.className = r.id === "breaking" ? "breaking" : "";
+        var h = document.createElement("h2");
+        h.textContent = r.name + (tab === "start" ? "" : " · " + liste.length + " Meldungen");
+        sec.appendChild(h);
+        if (!liste.length) leerHinweis(sec, "Gerade keine Meldungen zu diesem Thema.");
+        var ul = document.createElement("ul");
+        var grenze = (tab === "start" && r.id !== "breaking") ? VORSCHAU : liste.length;
+        liste.slice(0, grenze).forEach(function (m) { ul.appendChild(meldungZeile(m, jetzt, frisch)); });
+        sec.appendChild(ul);
+        if (tab === "start" && liste.length > grenze) {
+          var mehr = document.createElement("a"); mehr.className = "mehr"; mehr.href = "#" + r.id;
+          mehr.textContent = "Alle " + liste.length + " in " + r.name + " →";
+          sec.appendChild(mehr);
+        }
+        inhalt.appendChild(sec);
+      });
+    }
     document.querySelectorAll(".sortierung button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.sort === sortierung); });
     var versteckt = 0;
     (daten.rubriken || []).forEach(function (r) { (r.meldungen || []).forEach(function (m) { if (m.plus) versteckt++; }); });
