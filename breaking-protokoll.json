@@ -80,5 +80,17 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-11-29T16:40:32+00:00",
+  "titel": "Berliner Musiklehrer organisiert Sido-Konzert für seine Schüler",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]

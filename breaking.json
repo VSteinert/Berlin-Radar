@@ -1,15 +1,23 @@
 {
  "thema": {
-  "titel": "Ausverkaufte Weihnachtsshow: Berliner Musiklehrer will mit Schülern zu Konzert von Sido – Rapper reagiert prompt",
-  "quelle": "Tagesspiegel",
-  "link": "https://www.tagesspiegel.de/berlin/dpa-berliner-musiklehrer-will-mit-schulern-zu-konzert-von-sido--rapper-reagiert-prompt-16343192.html",
-  "zeit": "2026-11-29T14:58:16+00:00",
+  "titel": "Berliner Musiklehrer organisiert Sido-Konzert für seine Schüler",
+  "quelle": "rbb24",
+  "link": "https://www.rbb24.de/panorama/beitrag/2026/11/berlin-musiklehrer-sido-konzert-schueler-klasse.html",
+  "zeit": "2026-11-29T16:36:05+00:00",
   "top": true,
   "bestaetigt": [
-   "Berliner Morgenpost"
+   "Berliner Morgenpost",
+   "Tagesspiegel"
   ],
-  "redaktionen": 2,
+  "redaktionen": 3,
   "_woerter": [
+   [
+    "konzert",
+    "musiklehr",
+    "organisiert",
+    "schuel",
+    "sido"
+   ],
    [
     "ausverkauft",
     "begehrt",
