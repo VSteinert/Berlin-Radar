@@ -43,5 +43,17 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-11-29T09:20:33+00:00",
+  "titel": "Laut Robert Koch-Institut: Rund 13.000 Menschen in Berlin leben mit HIV und Aids",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "FAZ",
+   "Funke"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]

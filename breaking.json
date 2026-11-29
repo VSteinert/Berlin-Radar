@@ -1,3 +1,65 @@
 {
- "thema": null
+ "thema": {
+  "titel": "HIV in Deutschland: Erstmals leben mehr als 100.000 Menschen in Deutschland mit HIV",
+  "quelle": "FAZ",
+  "link": "https://www.faz.net/aktuell/gesellschaft/gesundheit/erstmals-leben-mehr-als-100-000-menschen-in-deutschland-mit-hiv-accg-201726834.html",
+  "zeit": "2026-11-29T04:30:09+00:00",
+  "top": true,
+  "bestaetigt": [
+   "Berliner Morgenpost",
+   "Tagesspiegel"
+  ],
+  "redaktionen": 3,
+  "_woerter": [
+   [
+    "aids",
+    "aidshilf",
+    "besonder",
+    "ihrer",
+    "infektio",
+    "institut",
+    "koch",
+    "lebe",
+    "mensch",
+    "nicht",
+    "praeventio",
+    "robert",
+    "rund",
+    "wichtig",
+    "wiss",
+    "zahl"
+   ],
+   [
+    "aids",
+    "aidshilf",
+    "ansicht",
+    "besonder",
+    "ihrer",
+    "infektio",
+    "mensch",
+    "neuinfektion",
+    "nicht",
+    "praeventio",
+    "wichtig",
+    "wiss",
+    "zahl"
+   ],
+   [
+    "2025",
+    "besonder",
+    "erstmal",
+    "fordert",
+    "gestieg",
+    "heterosexuell",
+    "kontakt",
+    "lebe",
+    "leicht",
+    "mensch",
+    "neuinfektion",
+    "praeventio",
+    "waechst",
+    "zahl"
+   ]
+  ]
+ }
 }
