@@ -55,5 +55,18 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-11-29T10:30:33+00:00",
+  "titel": "Welt-Aids-Tag - HIV-Neuinfektionen in Deutschland leicht gestiegen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Deutschlandradio",
+   "FAZ",
+   "Funke"
+  ],
+  "berlin": 1,
+  "bund": 3
  }
 ]
