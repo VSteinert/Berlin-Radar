@@ -301,8 +301,10 @@ def breaking_berechnen(plan, pool, amtlich, jetzt):
         if any(teil in m["link"] for teil in agentur):
             return "Agentur", False
         r = red[m["quelle"]]
-        # Als Berliner Redaktion zaehlt ein Artikel nur, wenn er aus einem Berlin-Feed stammt
-        return r["gruppe"], bool(m.get("_berlinfeed"))
+        # Als Berliner Redaktion zaehlt ein Artikel nur aus einem reinen Berlin-Feed,
+        # oder aus einem gemischten Feed einer Berliner Zeitung, wenn die Schlagzeile einen Berliner Ort nennt
+        berliner = bool(m.get("_nur_berlin")) or (bool(m.get("_berlinfeed")) and berlin_ort(m["titel"]))
+        return r["gruppe"], berliner
 
     def bewerte(meldungen):
         themen = []
@@ -313,7 +315,9 @@ def breaking_berechnen(plan, pool, amtlich, jetzt):
                 gruppen[g] = gruppen.get(g, False) or b
             nb = sum(1 for v in gruppen.values() if v)
             t.update(gruppen=gruppen, nb=nb, nn=len(gruppen) - nb,
-                     berlin=any(berlin_ort(m["titel"]) for m in t["meldungen"]),
+                     # Berlin-Bezug: mindestens zwei Redaktionen nennen Berlin oder einen Berliner Ort in der Schlagzeile
+                     berlin=len({redaktion(m)[0] for m in t["meldungen"] if berlin_ort(m["titel"])})
+                     >= cfg.get("min_berlin_titel", 2),
                      sport=any(sperre(m["titel"]) for m in t["meldungen"]))
             themen.append(t)
         return themen
@@ -497,6 +501,8 @@ def main():
             for m in neu:
                 if rubrik["id"] == "berlin":
                     m["_berlinfeed"] = True
+                    if quelle.get("nur_berlin"):
+                        m["_nur_berlin"] = True
                 if m["link"] not in vergeben:
                     vergeben.add(m["link"])
                     meldungen.append(m)
