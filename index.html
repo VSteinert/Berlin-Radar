@@ -72,6 +72,10 @@
   .sortierung { display: flex; align-items: center; gap: 6px; margin: 14px 0 0; font-size: 13px; color: var(--dim); }
   .sortierung button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 4px 10px; font: inherit; cursor: pointer; }
   .sortierung button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  li.gelesen > a { color: var(--dim); font-weight: 500; }
+  .neu { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); margin-right: 7px; vertical-align: 2px; }
+  .auch a { color: var(--dim); text-decoration: underline; font-weight: 400; display: inline; }
+  #suche { width: 100%; margin: 12px 0 0; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 15px; }
   .thema { background: var(--chip); color: var(--ink); font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-right: 6px; }
   #auswahl-hinweis { font-size: 12px; color: var(--dim); padding: 0 0 8px; }
   .fw { background: #b07a00; color: #fff; font-weight: 700; font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-right: 6px; letter-spacing: .03em; }
@@ -101,6 +105,7 @@
 </div>
 <main>
   <div id="hinweis"></div>
+  <input id="suche" type="search" placeholder="Schlagzeilen durchsuchen, z. B. Neukölln oder BVG" aria-label="Schlagzeilen durchsuchen">
   <div class="sortierung" role="group" aria-label="Sortierung">
     <span>Sortieren:</span>
     <button type="button" data-sort="neu">Neueste zuerst</button>
@@ -122,7 +127,22 @@
   var WORKER = "https://berlin-radar.vincinator412.workers.dev";         // Adresse des Cloudflare-Workers, z. B. "https://berlin-radar.<name>.workers.dev". Leer = Knopf laedt nur neu.
   var VORSCHAU = 4;        // so viele Meldungen je Rubrik auf der Startseite
   var ABSTAND = 60000;     // alle 60 Sekunden nach neuen Daten schauen
-  var daten = null, bekannt = null, mitPlus = false, sortierung = "neu";
+  var daten = null, bekannt = null, mitPlus = false, sortierung = "neu", suche = "";
+  var letzterBesuch = 0, gelesen = {};
+  try {
+    letzterBesuch = parseInt(localStorage.getItem("radar-letzter-besuch") || "0", 10) || 0;
+    JSON.parse(localStorage.getItem("radar-gelesen") || "[]").forEach(function (l) { gelesen[l] = true; });
+  } catch (e) {}
+  function besuchMerken() { try { localStorage.setItem("radar-letzter-besuch", String(Date.now())); } catch (e) {} }
+  document.addEventListener("visibilitychange", function () { if (document.hidden) besuchMerken(); });
+  window.addEventListener("pagehide", besuchMerken);
+  function alsGelesen(link) {
+    gelesen[link] = true;
+    try {
+      var liste = Object.keys(gelesen).slice(-500);
+      localStorage.setItem("radar-gelesen", JSON.stringify(liste));
+    } catch (e) {}
+  }
   try { if (localStorage.getItem("radar-sortierung") === "alt") sortierung = "alt"; } catch (e) {}
   try { mitPlus = localStorage.getItem("radar-plus") === "1"; } catch (e) {}
   var el = function (id) { return document.getElementById(id); };
@@ -157,10 +177,18 @@
 
   function meldungZeile(m, jetzt, frisch, themen) {
     var li = document.createElement("li");
-    if (frisch && frisch[m.link]) li.className = "frisch";
+    var klassen = [];
+    if (frisch && frisch[m.link]) klassen.push("frisch");
+    if (gelesen[m.link]) klassen.push("gelesen");
+    li.className = klassen.join(" ");
     var link = document.createElement("a");
     if (typeof m.link === "string" && m.link.indexOf("https://") === 0) { link.href = m.link; link.target = "_blank"; link.rel = "noopener"; }
     link.textContent = m.titel;
+    if (letzterBesuch && new Date(m.zeit).getTime() > letzterBesuch && !gelesen[m.link]) {
+      var punkt = document.createElement("span"); punkt.className = "neu"; punkt.title = "Neu seit deinem letzten Besuch";
+      link.insertBefore(punkt, link.firstChild);
+    }
+    link.addEventListener("click", function () { alsGelesen(m.link); li.classList.add("gelesen"); });
     var meta = document.createElement("div"); meta.className = "meta";
     var d = new Date(m.zeit);
     (themen || []).forEach(function (t) { var th = document.createElement("span"); th.className = "thema"; th.textContent = t; meta.appendChild(th); });
@@ -179,6 +207,21 @@
       meta.appendChild(bs);
     }
     li.appendChild(link); li.appendChild(meta);
+    var auch = (m.auch || []).filter(function (a) { return mitPlus || !a.plus; });
+    if (auch.length) {
+      var ab = document.createElement("div"); ab.className = "meta auch";
+      ab.appendChild(document.createTextNode("Auch bei "));
+      var schon = {};
+      auch.forEach(function (a) {
+        if (schon[a.quelle] || typeof a.link !== "string" || a.link.indexOf("https://") !== 0) return;
+        schon[a.quelle] = true;
+        if (Object.keys(schon).length > 1) ab.appendChild(document.createTextNode(", "));
+        var x = document.createElement("a"); x.href = a.link; x.target = "_blank"; x.rel = "noopener"; x.textContent = a.quelle;
+        x.addEventListener("click", function () { alsGelesen(a.link); });
+        ab.appendChild(x);
+      });
+      li.appendChild(ab);
+    }
     return li;
   }
 
@@ -228,13 +271,20 @@
       ? "Ausgewählt: " + gewaehlt.length + ". Weitere Themen antippen, um sie dazuzunehmen, oder ein gewähltes zum Abwählen."
       : "Tipp: Mehrere Themen antippen, um sie zusammen in einer Liste zu sehen.";
 
-    if (gewaehlt.length > 1) {
+    var begriffe = suche.toLowerCase().split(/\s+/).filter(Boolean);
+    function trifft(m) {
+      var text = (m.titel + " " + m.quelle).toLowerCase();
+      return begriffe.every(function (b) { return text.indexOf(b) !== -1; });
+    }
+    if (begriffe.length || gewaehlt.length > 1) {
+      var bereich = gewaehlt.length ? gewaehlt : (daten.rubriken || []).map(function (r) { return r.id; });
       // Mehrere Themen: eine gemeinsame Liste, nach Zeit sortiert, jede Meldung mit ihrem Thema markiert
       var namen = {}, gesammelt = {}, reihe = [];
       (daten.rubriken || []).forEach(function (r) {
-        if (gewaehlt.indexOf(r.id) === -1) return;
+        if (bereich.indexOf(r.id) === -1) return;
         namen[r.id] = r.name;
         sichtbar(r).forEach(function (m) {
+          if (begriffe.length && !trifft(m)) return;
           if (!gesammelt[m.link]) { gesammelt[m.link] = { m: m, themen: [] }; reihe.push(gesammelt[m.link]); }
           if (gesammelt[m.link].themen.indexOf(r.name) === -1) gesammelt[m.link].themen.push(r.name);
         });
@@ -242,9 +292,10 @@
       var sortiert = sortiere(reihe.map(function (e) { return e.m; }));
       var sec = document.createElement("section");
       var h = document.createElement("h2");
-      h.textContent = gewaehlt.map(function (id) { return namen[id]; }).join(" + ") + " · " + sortiert.length + " Meldungen";
+      h.textContent = (begriffe.length ? "Suche „" + suche + "“" + (gewaehlt.length ? " in " : "") : "")
+        + gewaehlt.map(function (id) { return namen[id]; }).join(" + ") + " · " + sortiert.length + (begriffe.length ? " Treffer" : " Meldungen");
       sec.appendChild(h);
-      if (!sortiert.length) leerHinweis(sec, "Gerade keine Meldungen zu diesen Themen.");
+      if (!sortiert.length) leerHinweis(sec, begriffe.length ? "Keine Schlagzeile passt zu dieser Suche." : "Gerade keine Meldungen zu diesen Themen.");
       var ul = document.createElement("ul");
       sortiert.forEach(function (m) { ul.appendChild(meldungZeile(m, jetzt, frisch, gesammelt[m.link].themen)); });
       sec.appendChild(ul);
@@ -333,6 +384,11 @@
     function fertig() { knopf.disabled = false; knopf.textContent = "Aktualisieren"; }
   }
   el("neu-laden").addEventListener("click", function () { if (WORKER) sammleNeu(); else lade(true); });
+  var suchTimer = null;
+  el("suche").addEventListener("input", function (e) {
+    clearTimeout(suchTimer);
+    suchTimer = setTimeout(function () { suche = e.target.value.trim(); if (daten) zeichne(null); }, 150);
+  });
   document.querySelectorAll(".sortierung button").forEach(function (b) {
     b.addEventListener("click", function () {
       sortierung = b.dataset.sort;

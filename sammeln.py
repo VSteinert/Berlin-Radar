@@ -234,14 +234,14 @@ def gewichte_berechnen(meldungen):
     GEWICHT = {w: math.log(n / (1 + z)) + 1 for w, z in zaehler.items()}
 
 
-def aehnlich(a, b):
+def aehnlich(a, b, schwelle=0.38):
     """Zwei Meldungen meinen dasselbe Thema, wenn sie genug gewichtige Woerter teilen."""
     gemeinsam = a & b
     if len(gemeinsam) < 2:
         return False
     g = lambda menge: sum(GEWICHT.get(w, GEWICHT_STANDARD) for w in menge)
     kleiner = min(g(a), g(b)) or 1
-    return g(gemeinsam) / kleiner >= 0.38 or len(gemeinsam) >= 5
+    return g(gemeinsam) / kleiner >= schwelle or len(gemeinsam) >= 5
 
 
 def woerter_von(m):
@@ -432,6 +432,34 @@ def bezahl_artikel(seite):
     return bool(re.search(r'isAccessibleForFree"?\s*:\s*"?false', seite, re.IGNORECASE))
 
 
+def buendeln(meldungen, schwelle, stunden=24):
+    """Fasst Meldungen zur selben Geschichte zu einem Eintrag zusammen. Vorne steht die neueste frei
+    lesbare Meldung, die anderen kommen unter "auch". Verglichen wird nur mit dem ersten Eintrag
+    jeder Gruppe, damit sich keine langen Ketten bilden, die verschiedene Geschichten verbinden."""
+    gruppen = []
+    for m in sorted(meldungen, key=lambda m: m["zeit"], reverse=True):
+        w = woerter_von(m)
+        zeit = datetime.fromisoformat(m["zeit"])
+        for g in gruppen:
+            if (abs((g["zeit"] - zeit).total_seconds()) <= stunden * 3600 and len(w) >= 2
+                    and aehnlich(w, g["woerter"], schwelle)):
+                g["alle"].append(m)
+                break
+        else:
+            gruppen.append({"woerter": w, "zeit": zeit, "alle": [m]})
+    ergebnis = []
+    for g in gruppen:
+        frei = [m for m in g["alle"] if not m.get("plus")]
+        kopf = frei[0] if frei else g["alle"][0]
+        rest = [x for x in g["alle"] if x is not kopf]
+        neu = dict(kopf)
+        if rest:
+            neu["auch"] = [{"quelle": x["quelle"], "link": x["link"], **({"plus": True} if x.get("plus") else {})}
+                           for x in rest]
+        ergebnis.append(neu)
+    return ergebnis
+
+
 def ausgabe(m):
     """Nur die Felder, die auf die Seite sollen (ohne den Hilfstext)."""
     return {k: v for k, v in m.items() if not k.startswith("_")}
@@ -486,6 +514,9 @@ def main():
 
     # 1. Die normalen Rubriken
     rubriken, vergeben = [], set()
+    bs = plan.get("berlin_sport", {})
+    ist_sport = stichwort_pruefer(bs.get("woerter", ["zzzz"]))
+    berlin_sport = []
     for rubrik in plan["rubriken"]:
         if "stichwoerter" in rubrik:  # Themen-Rubrik, wird weiter unten aus dem Pool gefuellt
             rubriken.append({"id": rubrik["id"], "name": rubrik["name"], "meldungen": []})
@@ -503,14 +534,25 @@ def main():
                     m["_berlinfeed"] = True
                     if quelle.get("nur_berlin"):
                         m["_nur_berlin"] = True
-                if m["link"] not in vergeben:
+                if m["link"] in vergeben:
+                    continue
+                if rubrik["id"] == "berlin" and (any(t in m["link"] for t in bs.get("adressen", []))
+                                                 or ist_sport(m["titel"])):
+                    berlin_sport.append(m)  # kommt spaeter in den Reiter Sport
                     vergeben.add(m["link"])
-                    meldungen.append(m)
+                    continue
+                vergeben.add(m["link"])
+                meldungen.append(m)
         meldungen.sort(key=lambda m: m["zeit"], reverse=True)
         grenze_anzahl = rubrik.get("max", maximal)
         for m in meldungen[grenze_anzahl:]:
             vergeben.discard(m["link"])
         rubriken.append({"id": rubrik["id"], "name": rubrik["name"], "meldungen": meldungen[:grenze_anzahl]})
+
+    for r in rubriken:
+        if r["id"] == "sport" and berlin_sport:
+            r["meldungen"] = sorted(r["meldungen"] + berlin_sport, key=lambda m: m["zeit"], reverse=True)[:maximal + 10]
+            print(f"Berliner Sport in den Reiter Sport verschoben: {len(berlin_sport)}")
 
     # 2. Der Presse-Pool: breite Quellen fuer die Themen-Reiter
     pool = {}
@@ -547,9 +589,10 @@ def main():
         if "stichwoerter" not in rubrik:
             continue
         passt = stichwort_pruefer(rubrik["stichwoerter"])
+        eigene_sperre = stichwort_pruefer(rubrik.get("ohne_stichwoerter", ["zzzz"]))
         # Nur die Schlagzeile zaehlt: Treffer im Vorspann brachten zu viele Fehltreffer
         treffer = [m for m in alle.values() if passt(m["titel"]) and not sperre(m["titel"])
-                   and not any(teil in m["link"] for teil in ohne_adr)]
+                   and not eigene_sperre(m["titel"]) and not any(teil in m["link"] for teil in ohne_adr)]
         treffer.sort(key=lambda m: m["zeit"], reverse=True)
         ziel["meldungen"] = treffer[:rubrik.get("max", maximal)]
         print(f"Thema {rubrik['name']:20} {len(treffer)} Treffer")
@@ -594,6 +637,14 @@ def main():
                 m["plus"] = True
                 bezahlt += 1
     print(f"Bezahlschranke: {len(offen)} neu geprueft, {sum(1 for v in merker.values() if v)} von {len(merker)} Artikeln sind Bezahl-Artikel")
+
+    # 7. Gleiche Geschichten in einer Liste zu einem Eintrag buendeln (nicht in Breaking und Amtlich)
+    for r in rubriken:
+        if r["id"] not in ("breaking", "amtlich"):
+            vorher = len(r["meldungen"])
+            r["meldungen"] = buendeln(r["meldungen"], plan.get("buendeln_schwelle", 0.5))
+            if vorher != len(r["meldungen"]):
+                print(f"Buendeln {r['name']:20} {vorher} -> {len(r['meldungen'])}")
 
     for r in rubriken:
         r["meldungen"] = [ausgabe(m) for m in r["meldungen"]]

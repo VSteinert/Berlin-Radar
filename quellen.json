@@ -92,6 +92,9 @@
         "Shenzhen",
         "TikTok",
         "Seidenstraße*"
+      ],
+      "ohne_stichwoerter": [
+        "Dortmund"
       ]
     },
     {
@@ -248,6 +251,14 @@
         "Gymnasi*",
         "Bildungsminister*",
         "Unterricht*"
+      ],
+      "ohne_stichwoerter": [
+        "Explosion*",
+        "Anschlag*",
+        "Schüsse",
+        "Schießerei*",
+        "Amoklauf*",
+        "Bombe*"
       ]
     },
     {
@@ -275,6 +286,10 @@
         "Halbleiter*",
         "Supercomputer*",
         "Kernfusion*"
+      ],
+      "ohne_stichwoerter": [
+        "Workshop*",
+        "Webinar*"
       ]
     },
     {
@@ -338,6 +353,13 @@
         "Mali",
         "Malis",
         "Nigers"
+      ],
+      "ohne_stichwoerter": [
+        "Ukrain*",
+        "Selenskyj",
+        "Selenskij",
+        "Kolumbien",
+        "Kalifornien"
       ]
     },
     {
@@ -370,6 +392,15 @@
         "Raumkapsel*",
         "Artemis*",
         "Weltall*"
+      ],
+      "ohne_stichwoerter": [
+        "Iran*",
+        "Krieg*",
+        "Angriff*",
+        "Truppen",
+        "Red Hat",
+        "Schwachstelle*",
+        "Militär*"
       ]
     },
     {
@@ -589,27 +620,33 @@
     }
   ],
   "themen_ohne_woerter": [
-    "bundesliga",
-    "fußball",
-    "fussball",
-    "dfb-pokal",
-    "champions league",
-    "formel 1",
-    "handball",
+    "Anzeige",
+    "Gewinnspiel*",
+    "Gutschein*",
+    "Rabatt*",
     "basketball",
-    "eishockey",
-    "tennis",
     "biathlon",
+    "black friday",
+    "black-friday*",
+    "bundesliga",
+    "champions league",
+    "dfb-pokal",
+    "eishockey",
+    "eiskunstlauf*",
+    "formel 1",
+    "fussball",
+    "fußball",
+    "grand prix",
+    "handball",
+    "heimsieg",
+    "heise+",
+    "heise-Angebot",
+    "liveticker",
+    "nationalmannschaft",
     "skispringen",
     "spieltag",
-    "eiskunstlauf*",
-    "grand prix",
-    "liveticker",
-    "heimsieg",
-    "trainer",
-    "nationalmannschaft",
-    "black friday",
-    "black-friday*"
+    "tennis",
+    "trainer"
   ],
   "primaer": [
     {
@@ -680,11 +717,6 @@
     {
       "name": "EZB",
       "url": "https://www.ecb.europa.eu/rss/press.html",
-      "nicht_breaking": true
-    },
-    {
-      "name": "BSI",
-      "url": "https://wid.cert-bund.de/content/public/securityAdvisory/rss",
       "nicht_breaking": true
     },
     {
@@ -813,5 +845,44 @@
     "Weichenstörung*",
     "Oberleitung*",
     "Streik*"
-  ]
+  ],
+  "berlin_sport": {
+    "adressen": [
+      "/sport/",
+      "/sport-",
+      "sportschau.de",
+      "kicker.de"
+    ],
+    "woerter": [
+      "Union Berlin",
+      "1. FC Union",
+      "Unioner*",
+      "Hertha*",
+      "Alba Berlin",
+      "Alba",
+      "Eisbären*",
+      "Füchse*",
+      "Volleys",
+      "BR Volleys",
+      "Bundesliga*",
+      "Zweitliga*",
+      "Trainer*",
+      "Spieltag*",
+      "Pokal*",
+      "Fußball*",
+      "Handball*",
+      "Basketball*",
+      "Eishockey*",
+      "Volleyball*",
+      "Torwart*",
+      "Stürmer*",
+      "Derby*",
+      "Lustrinelli",
+      "Heldt",
+      "Marathon*",
+      "Boxen",
+      "Boxer*"
+    ]
+  },
+  "buendeln_schwelle": 0.5
 }
