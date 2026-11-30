@@ -7,11 +7,10 @@
   "top": true,
   "bestaetigt": [
    "Berliner Morgenpost",
-   "Berliner Zeitung",
    "Tagesspiegel",
    "taz"
   ],
-  "redaktionen": 5,
+  "redaktionen": 4,
   "_woerter": [
    [
     "aufzueg",
@@ -78,21 +77,6 @@
     "zentral",
     "zukunft",
     "zustaend"
-   ],
-   [
-    "abgeordnetenhau",
-    "entscheid",
-    "ihne",
-    "landesbibliothek",
-    "mittwoch",
-    "naechst",
-    "protest",
-    "schliesst",
-    "stadtbibliothek",
-    "team",
-    "vors",
-    "zentral",
-    "zieh"
    ]
   ]
  }
