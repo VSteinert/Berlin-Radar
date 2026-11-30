@@ -1,3 +1,58 @@
 {
- "thema": null
+ "thema": {
+  "titel": "Protest: Zentral- und Landesbibliothek Berlin schließt am Mittwoch",
+  "quelle": "Berliner Zeitung",
+  "link": "https://www.berliner-zeitung.de/article/protest-zentral-und-landesbibliothek-berlin-schliesst-am-mittwoch-10649693",
+  "zeit": "2026-11-30T09:40:59+00:00",
+  "top": true,
+  "bestaetigt": [
+   "Tagesspiegel",
+   "Zeit"
+  ],
+  "redaktionen": 2,
+  "_woerter": [
+   [
+    "alexanderplatz",
+    "bibliothek",
+    "bleibt",
+    "demonstrier",
+    "geschloss",
+    "ihrer",
+    "landesbibliothek",
+    "loes",
+    "mitarbeit",
+    "mittwoch",
+    "protest",
+    "rathau",
+    "rote",
+    "schlecht",
+    "sprech",
+    "zentral",
+    "zukunft",
+    "zustaend"
+   ],
+   [
+    "demo",
+    "geschloss",
+    "landesbibliothek",
+    "mittwoch",
+    "zentral"
+   ],
+   [
+    "abgeordnetenhau",
+    "entscheid",
+    "ihne",
+    "landesbibliothek",
+    "mittwoch",
+    "naechst",
+    "protest",
+    "schliesst",
+    "stadtbibliothek",
+    "team",
+    "vors",
+    "zentral",
+    "zieh"
+   ]
+  ]
+ }
 }
