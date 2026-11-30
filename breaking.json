@@ -7,8 +7,7 @@
   "top": true,
   "bestaetigt": [
    "Berliner Zeitung",
-   "Tagesspiegel",
-   "Zeit"
+   "Tagesspiegel"
   ],
   "redaktionen": 3,
   "_woerter": [
@@ -37,13 +36,6 @@
     "zentral",
     "zukunft",
     "zustaend"
-   ],
-   [
-    "demo",
-    "geschloss",
-    "landesbibliothek",
-    "mittwoch",
-    "zentral"
    ],
    [
     "abgeordnetenhau",
