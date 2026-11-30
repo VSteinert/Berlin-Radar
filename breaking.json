@@ -1,3 +1,52 @@
 {
- "thema": null
+ "thema": {
+  "titel": "Estrel-Tower: Berlins erster Wolkenkratzer wird teileröffnet",
+  "quelle": "rbb24",
+  "link": "https://www.rbb24.de/wirtschaft/beitrag/2026/11/berlin-estrel-tower-wolkenkratzer-teil-eroeffnung-hotel.html",
+  "zeit": "2026-11-30T17:40:52+00:00",
+  "top": true,
+  "bestaetigt": [
+   "Berliner Kurier"
+  ],
+  "redaktionen": 2,
+  "_woerter": [
+   [
+    "berlin",
+    "betrieb",
+    "erst",
+    "estrel",
+    "hauptstadt",
+    "hohe",
+    "meter",
+    "neukoell",
+    "startet",
+    "suedost",
+    "teileroeffnet",
+    "tower",
+    "ueberragt",
+    "wolkenkratz",
+    "wolkenkratzer"
+   ],
+   [
+    "berlin",
+    "dezemb",
+    "dinn",
+    "empfaengt",
+    "eroeffnet",
+    "erst",
+    "estrel",
+    "euro",
+    "hotel",
+    "hotelgaest",
+    "lockt",
+    "neukoell",
+    "paket",
+    "sauna",
+    "terrac",
+    "tower",
+    "wint",
+    "wolkenkratz"
+   ]
+  ]
+ }
 }
