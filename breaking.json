@@ -1,16 +1,23 @@
 {
  "thema": {
-  "titel": "Protest: Zentral- und Landesbibliothek Berlin schließt am Mittwoch",
-  "quelle": "Berliner Zeitung",
-  "link": "https://www.berliner-zeitung.de/article/protest-zentral-und-landesbibliothek-berlin-schliesst-am-mittwoch-10649693",
-  "zeit": "2026-11-30T09:40:59+00:00",
+  "titel": "Berlin: Zentrale Landesbibliothek am Mittwoch geschlossen",
+  "quelle": "rbb24",
+  "link": "https://www.rbb24.de/kultur/beitrag/2026/11/zentrale-landesbibliothek-geschlossen-demo.html",
+  "zeit": "2026-11-30T10:09:36+00:00",
   "top": true,
   "bestaetigt": [
+   "Berliner Zeitung",
    "Tagesspiegel",
    "Zeit"
   ],
-  "redaktionen": 2,
+  "redaktionen": 3,
   "_woerter": [
+   [
+    "geschloss",
+    "landesbibliothek",
+    "mittwoch",
+    "zentral"
+   ],
    [
     "alexanderplatz",
     "bibliothek",

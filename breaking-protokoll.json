@@ -92,5 +92,17 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-11-30T10:13:15+00:00",
+  "titel": "Berlin: Zentrale Landesbibliothek am Mittwoch geschlossen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Berliner Verlag"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
