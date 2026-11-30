@@ -3,7 +3,7 @@
   "titel": "Berlin: Zentrale Landesbibliothek am Mittwoch geschlossen",
   "quelle": "rbb24",
   "link": "https://www.rbb24.de/kultur/beitrag/2026/11/zentrale-landesbibliothek-geschlossen-demo.html",
-  "zeit": "2026-11-30T10:09:36+00:00",
+  "zeit": "2026-11-30T10:56:46+00:00",
   "top": true,
   "bestaetigt": [
    "Berliner Morgenpost",
@@ -12,6 +12,12 @@
   ],
   "redaktionen": 4,
   "_woerter": [
+   [
+    "geschloss",
+    "landesbibliothek",
+    "mittwoch",
+    "zentral"
+   ],
    [
     "alarm",
     "beschaeftigt",
@@ -30,12 +36,6 @@
     "spitzt",
     "woll",
     "zeich",
-    "zentral"
-   ],
-   [
-    "geschloss",
-    "landesbibliothek",
-    "mittwoch",
     "zentral"
    ],
    [
