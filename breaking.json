@@ -8,10 +8,31 @@
   "bestaetigt": [
    "Berliner Morgenpost",
    "Berliner Zeitung",
-   "Tagesspiegel"
+   "Tagesspiegel",
+   "taz"
   ],
-  "redaktionen": 4,
+  "redaktionen": 5,
   "_woerter": [
+   [
+    "aufzueg",
+    "bedroht",
+    "beid",
+    "bibliothek",
+    "bleib",
+    "demonstrier",
+    "kaputt",
+    "klimatechnik",
+    "landesbibliothek",
+    "lese",
+    "marod",
+    "mitarbeit",
+    "mittwoch",
+    "rohrbruech",
+    "standort",
+    "veraltet",
+    "zentral",
+    "zustand"
+   ],
    [
     "geschloss",
     "landesbibliothek",
