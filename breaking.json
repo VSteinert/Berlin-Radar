@@ -6,10 +6,9 @@
   "zeit": "2026-11-29T16:36:05+00:00",
   "top": true,
   "bestaetigt": [
-   "Berliner Morgenpost",
-   "Tagesspiegel"
+   "Berliner Morgenpost"
   ],
-  "redaktionen": 3,
+  "redaktionen": 2,
   "_woerter": [
    [
     "konzert",
@@ -37,24 +36,6 @@
     "ticket",
     "trotz",
     "wunsch"
-   ],
-   [
-    "abschlussgeschenk",
-    "ausverkauft",
-    "besonder",
-    "bittet",
-    "hake",
-    "klass",
-    "konzert",
-    "lehr",
-    "musiker",
-    "musiklehr",
-    "prompt",
-    "rapp",
-    "reagiert",
-    "schueler",
-    "sido",
-    "weihnachtsshow"
    ]
   ]
  }
