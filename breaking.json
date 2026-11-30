@@ -1,3 +1,53 @@
 {
- "thema": null
+ "thema": {
+  "titel": "Estrel Tower: Berlins erster Wolkenkratzer eröffnet schrittweise",
+  "quelle": "Tagesspiegel",
+  "link": "https://www.tagesspiegel.de/berlin/dpa-estrel-tower-berlins-erster-wolkenkratzer-eroffnet-schrittweise-16344296.html",
+  "zeit": "2026-11-30T04:02:08+00:00",
+  "top": true,
+  "bestaetigt": [
+   "Berliner Morgenpost"
+  ],
+  "redaktionen": 2,
+  "_woerter": [
+   [
+    "betrieb",
+    "deutschland",
+    "dezemb",
+    "eroeffnet",
+    "estrel",
+    "gaest",
+    "hoechst",
+    "hotel",
+    "hotelgebaeud",
+    "morg",
+    "muess",
+    "neukoell",
+    "nimmt",
+    "schrittweis",
+    "tower",
+    "wiss",
+    "wolkenkratz"
+   ],
+   [
+    "bekannt",
+    "bereich",
+    "berlin",
+    "buchbar",
+    "eroeffnet",
+    "erst",
+    "erweitert",
+    "estrel",
+    "etag",
+    "hoch",
+    "meter",
+    "schrittweis",
+    "suit",
+    "tower",
+    "wart",
+    "wolkenkratz",
+    "zimm"
+   ]
+  ]
+ }
 }
