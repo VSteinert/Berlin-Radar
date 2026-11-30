@@ -131,5 +131,17 @@
   ],
   "berlin": 4,
   "bund": 1
+ },
+ {
+  "zeit": "2026-11-30T12:20:33+00:00",
+  "titel": "Auszeichnungen: Lehrerinnen aus Berlin und Potsdam bekommen Lehrkräftepreis",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Funke",
+   "Springer"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
