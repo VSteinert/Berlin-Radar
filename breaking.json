@@ -6,11 +6,32 @@
   "zeit": "2026-11-30T10:09:36+00:00",
   "top": true,
   "bestaetigt": [
+   "Berliner Morgenpost",
    "Berliner Zeitung",
    "Tagesspiegel"
   ],
-  "redaktionen": 3,
+  "redaktionen": 4,
   "_woerter": [
+   [
+    "alarm",
+    "beschaeftigt",
+    "bibliothek",
+    "dauerbaustell",
+    "deutlich",
+    "forder",
+    "klar",
+    "lage",
+    "landesbibliothek",
+    "politik",
+    "richt",
+    "rohrbruech",
+    "schlaegt",
+    "setz",
+    "spitzt",
+    "woll",
+    "zeich",
+    "zentral"
+   ],
    [
     "geschloss",
     "landesbibliothek",
