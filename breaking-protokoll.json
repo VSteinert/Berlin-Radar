@@ -343,5 +343,17 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-01T15:30:35+00:00",
+  "titel": "Schüsse: Waffengewalt in Berlin: 19-Jährige als Zufallsopfer verletzt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Springer"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
