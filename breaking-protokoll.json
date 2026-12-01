@@ -355,5 +355,17 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-01T16:50:36+00:00",
+  "titel": "\"Intelligent, tief, furchtlos\": Willem Dafoe wird Jury-Präsident der Berlinale",
+  "ausgeloest": false,
+  "redaktionen": [
+   "RTL",
+   "Spiegel",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 3
  }
 ]
