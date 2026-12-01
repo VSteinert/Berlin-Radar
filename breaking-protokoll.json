@@ -217,5 +217,17 @@
   ],
   "berlin": 3,
   "bund": 0
+ },
+ {
+  "zeit": "2026-12-01T08:40:34+00:00",
+  "titel": "Großbrand in Tischlerei in Alt-Treptow: 115 Feuerwehrleute im Einsatz",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 3,
+  "bund": 0
  }
 ]
