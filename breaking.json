@@ -1,12 +1,13 @@
 {
  "thema": {
-  "titel": "\"Gegenargumente aufgebauscht\" - Berliner SPD-Mitglieder werben für Rot-Grün-Rot",
-  "quelle": "Deutschlandfunk",
-  "link": "https://www.deutschlandfunk.de/berliner-spd-mitglieder-werben-fuer-rot-gruen-rot-102.html",
-  "zeit": "2026-12-01T09:54:14+00:00",
+  "titel": "Berlin: SPD-Mitglieder werben in offenem Brief für Rot-Grün-Rot",
+  "quelle": "rbb24",
+  "link": "https://www.rbb24.de/politik/beitrag/2026/12/spd-mitglieder-offener-brief-rot-gruen-rot-regierung.html",
+  "zeit": "2026-12-01T10:09:42+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Morgenpost",
+   "Deutschlandfunk",
    "FAZ",
    "Spiegel",
    "Tagesspiegel",
@@ -28,6 +29,46 @@
     "werb"
    ],
    [
+    "brief",
+    "grue",
+    "mitglied",
+    "offen",
+    "werb"
+   ],
+   [
+    "brief",
+    "deutet",
+    "feinarbeit",
+    "gebe",
+    "gegenkandidat",
+    "grue",
+    "gruen",
+    "klos",
+    "kompromis",
+    "kuendig",
+    "offen",
+    "politik",
+    "politikeri",
+    "regierungskreis",
+    "rentenreform",
+    "werb"
+   ],
+   [
+    "befuerwort",
+    "brief",
+    "grue",
+    "innerhalb",
+    "meld",
+    "offen",
+    "parteiintern",
+    "regierungsbild",
+    "regierungskoalitio",
+    "rote",
+    "rufe",
+    "umstritt",
+    "unterstuetz"
+   ],
+   [
     "blog",
     "brief",
     "buendni",
@@ -40,28 +81,6 @@
     "skeptik",
     "stell",
     "werb"
-   ],
-   [
-    "brief",
-    "buendni",
-    "gegeb",
-    "grue",
-    "gruen",
-    "inhaltlich",
-    "koalitio",
-    "kritik",
-    "link",
-    "mitglied",
-    "offen",
-    "reih",
-    "riesig",
-    "rote",
-    "schnittmeng",
-    "sozialdemokrat",
-    "viel",
-    "werb",
-    "wirbt",
-    "zuletzt"
    ],
    [
     "aufruf",
