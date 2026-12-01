@@ -241,5 +241,17 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-01T10:30:33+00:00",
+  "titel": "Großbrand in Tischlerei: Feuerwehr in Alt-Treptow im Einsatz",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
