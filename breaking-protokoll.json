@@ -156,5 +156,17 @@
   ],
   "berlin": 1,
   "bund": 3
+ },
+ {
+  "zeit": "2026-12-01T05:40:33+00:00",
+  "titel": "Ticketverkauf für Wiedereröffnung des Pergamonmuseums beginnt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]

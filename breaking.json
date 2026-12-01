@@ -1,3 +1,55 @@
 {
- "thema": null
+ "thema": {
+  "titel": "Berlin - Seit heute Tickets für ersten Teil von saniertem Pergamonmuseum erhältlich",
+  "quelle": "Deutschlandfunk",
+  "link": "https://www.deutschlandfunk.de/seit-heute-tickets-fuer-ersten-teil-von-saniertem-pergamonmuseum-erhaeltlich-100.html",
+  "zeit": "2026-12-01T05:15:53+00:00",
+  "top": true,
+  "bestaetigt": [
+   "Tagesspiegel",
+   "rbb24"
+  ],
+  "redaktionen": 3,
+  "_woerter": [
+   [
+    "2027",
+    "beginnt",
+    "beruehmt",
+    "dienstag",
+    "jahrelang",
+    "oeffn",
+    "pergamonmuseum",
+    "sanier",
+    "somm",
+    "teil",
+    "ticket",
+    "ticketverkauf",
+    "verkauft",
+    "wiedereroeffn"
+   ],
+   [
+    "erhaeltlich",
+    "gebucht",
+    "pergamonmuseum",
+    "saniert",
+    "teil",
+    "ticket"
+   ],
+   [
+    "2027",
+    "besuch",
+    "besucherinn",
+    "buch",
+    "jahrelang",
+    "museumsinsel",
+    "oeffn",
+    "pergamonmuseum",
+    "sanier",
+    "somm",
+    "teil",
+    "ticket",
+    "zeitfenst"
+   ]
+  ]
+ }
 }
