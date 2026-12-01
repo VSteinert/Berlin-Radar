@@ -179,5 +179,18 @@
    "Deutschlandradio",
    "Funke"
   ]
+ },
+ {
+  "zeit": "2026-12-01T07:30:33+00:00",
+  "titel": "„Riesige“ Schnittmengen: SPD-Mitglieder werben für rot-grün-rote Koalition in Berlin",
+  "ausgeloest": false,
+  "redaktionen": [
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel"
+  ],
+  "berlin": 1,
+  "bund": 3
  }
 ]
