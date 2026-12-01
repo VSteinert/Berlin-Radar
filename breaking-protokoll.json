@@ -306,5 +306,30 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-01T14:20:35+00:00",
+  "titel": "Schüsse in Schöneberg: Auch unbeteiligte 19-Jährige verletzt",
+  "ausgeloest": true,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Holtzbrinck/DvH",
+   "Springer"
+  ]
+ },
+ {
+  "zeit": "2026-12-01T14:20:35+00:00",
+  "titel": "Berlinale-Jurypräsident Willem Defoe: Er kann so schön fies lächeln",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Deutschlandradio",
+   "Holtzbrinck/DvH",
+   "Spiegel",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 5
  }
 ]
