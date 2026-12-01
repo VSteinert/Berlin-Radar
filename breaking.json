@@ -1,17 +1,25 @@
 {
  "thema": {
-  "titel": "Berlin - Seit heute Tickets für ersten Teil von saniertem Pergamonmuseum erhältlich",
-  "quelle": "Deutschlandfunk",
-  "link": "https://www.deutschlandfunk.de/seit-heute-tickets-fuer-ersten-teil-von-saniertem-pergamonmuseum-erhaeltlich-100.html",
-  "zeit": "2026-12-01T05:15:53+00:00",
+  "titel": "Ticketverkauf für Wiedereröffnung des Pergamonmuseums beginnt",
+  "quelle": "rbb24",
+  "link": "https://www.rbb24.de/kultur/beitrag/2026/11/berlin-pergamonmuseum-ticketverkauf.html",
+  "zeit": "2026-12-01T05:38:00+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Morgenpost",
-   "Tagesspiegel",
-   "rbb24"
+   "Deutschlandfunk",
+   "Tagesspiegel"
   ],
   "redaktionen": 4,
   "_woerter": [
+   [
+    "erhaeltlich",
+    "gebucht",
+    "pergamonmuseum",
+    "saniert",
+    "teil",
+    "ticket"
+   ],
    [
     "2027",
     "altarraum",
@@ -44,14 +52,6 @@
     "ticketverkauf",
     "verkauft",
     "wiedereroeffn"
-   ],
-   [
-    "erhaeltlich",
-    "gebucht",
-    "pergamonmuseum",
-    "saniert",
-    "teil",
-    "ticket"
    ],
    [
     "2027",
