@@ -229,5 +229,17 @@
   ],
   "berlin": 3,
   "bund": 0
+ },
+ {
+  "zeit": "2026-12-01T09:50:34+00:00",
+  "titel": "Musik: Lollapalooza Festival in Berlin gibt weitere Stars bekannt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Berliner Verlag",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
