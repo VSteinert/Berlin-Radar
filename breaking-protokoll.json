@@ -294,5 +294,17 @@
   ],
   "berlin": 1,
   "bund": 3
+ },
+ {
+  "zeit": "2026-12-01T13:00:43+00:00",
+  "titel": "Kino - Schauspieler Willem Dafoe wird Jurypräsident bei der Berlinale 2027",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Berliner Verlag",
+   "Deutschlandradio"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
