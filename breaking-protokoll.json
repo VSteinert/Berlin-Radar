@@ -331,5 +331,17 @@
   ],
   "berlin": 0,
   "bund": 5
+ },
+ {
+  "zeit": "2026-12-01T15:20:36+00:00",
+  "titel": "Böllern an Silvester: Auch Elif Eralp wünscht sich mehr Verbote in Berlin",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Funke",
+   "Spiegel"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
