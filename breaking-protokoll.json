@@ -168,5 +168,16 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-01T05:50:33+00:00",
+  "titel": "Berlin - Seit heute Tickets für ersten Teil von saniertem Pergamonmuseum erhältlich",
+  "ausgeloest": true,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "Funke"
+  ]
  }
 ]

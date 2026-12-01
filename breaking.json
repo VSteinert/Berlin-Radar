@@ -4,13 +4,31 @@
   "quelle": "Deutschlandfunk",
   "link": "https://www.deutschlandfunk.de/seit-heute-tickets-fuer-ersten-teil-von-saniertem-pergamonmuseum-erhaeltlich-100.html",
   "zeit": "2026-12-01T05:15:53+00:00",
-  "top": true,
+  "breaking": true,
   "bestaetigt": [
+   "Berliner Morgenpost",
    "Tagesspiegel",
    "rbb24"
   ],
-  "redaktionen": 3,
+  "redaktionen": 4,
   "_woerter": [
+   [
+    "2027",
+    "altarraum",
+    "besuchbar",
+    "bleibt",
+    "geschloss",
+    "haus",
+    "ischtar",
+    "jahrzehnt",
+    "kehrt",
+    "pergamonmuseum",
+    "somm",
+    "suedfluegel",
+    "teil",
+    "ticket",
+    "zurueck"
+   ],
    [
     "2027",
     "beginnt",
@@ -50,6 +68,7 @@
     "ticket",
     "zeitfenst"
    ]
-  ]
+  ],
+  "seit": "2026-12-01T05:50:33+00:00"
  }
 }
