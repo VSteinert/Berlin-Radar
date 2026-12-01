@@ -253,5 +253,21 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-01T11:00:37+00:00",
+  "titel": "„Riesige“ Schnittmengen – Berliner SPD-Mitglieder werben mit offenem Brief für Rot-Grün-Rot",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "FAZ",
+   "RTL",
+   "Spiegel",
+   "Springer"
+  ],
+  "berlin": 1,
+  "bund": 6
  }
 ]
