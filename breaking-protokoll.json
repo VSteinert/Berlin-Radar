@@ -269,5 +269,30 @@
   ],
   "berlin": 1,
   "bund": 6
+ },
+ {
+  "zeit": "2026-12-01T11:50:34+00:00",
+  "titel": "„Es bleibt nicht mehr die Zeit“ – 112 Forscher fordern die Verbrenner-Wende",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "RTL",
+   "Springer"
+  ],
+  "berlin": 1,
+  "bund": 2
+ },
+ {
+  "zeit": "2026-12-01T11:50:34+00:00",
+  "titel": "Offener Brief für Rot-Grün-Rot: Der Riss durch die SPD wird offensichtlich",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Deutschlandradio",
+   "FAZ",
+   "Funke",
+   "Springer"
+  ],
+  "berlin": 1,
+  "bund": 3
  }
 ]
