@@ -205,5 +205,17 @@
    "RTL",
    "Spiegel"
   ]
+ },
+ {
+  "zeit": "2026-12-01T08:20:35+00:00",
+  "titel": "Feuerwehr im Einsatz bei Großbrand in Tischlerei",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 3,
+  "bund": 0
  }
 ]
