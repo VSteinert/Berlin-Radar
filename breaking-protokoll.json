@@ -192,5 +192,18 @@
   ],
   "berlin": 1,
   "bund": 3
+ },
+ {
+  "zeit": "2026-12-01T08:10:34+00:00",
+  "titel": "\"Gegenargumente aufgebauscht\" - Berliner SPD-Mitglieder werben für Rot-Grün-Rot",
+  "ausgeloest": true,
+  "redaktionen": [
+   "Deutschlandradio",
+   "FAZ",
+   "Funke",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel"
+  ]
  }
 ]
