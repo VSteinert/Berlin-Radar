@@ -437,5 +437,17 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-02T14:48:21+00:00",
+  "titel": "Bluttat in Berlin-Spandau: Jetzt gibt es neue Erkenntnisse zum Balkon-Mann",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Berliner Verlag",
+   "Funke",
+   "RTL"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
