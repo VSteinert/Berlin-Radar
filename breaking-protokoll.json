@@ -390,5 +390,17 @@
    "Funke",
    "Springer"
   ]
+ },
+ {
+  "zeit": "2026-12-02T10:10:34+00:00",
+  "titel": "Polizei ermittelt: Zwei Tote in Spandauer Wohnung - Verdächtiger auf Balkon",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Berliner Verlag",
+   "Funke",
+   "RTL"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
