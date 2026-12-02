@@ -8,10 +8,31 @@
   "bestaetigt": [
    "Berliner Kurier",
    "Berliner Morgenpost",
-   "Welt"
+   "Welt",
+   "n-tv"
   ],
-  "redaktionen": 4,
+  "redaktionen": 5,
   "_woerter": [
+   [
+    "balko",
+    "bietet",
+    "bild",
+    "ermittelt",
+    "frau",
+    "grauenhaft",
+    "lieg",
+    "mann",
+    "mitt",
+    "nacht",
+    "plattenb",
+    "polizei",
+    "polizist",
+    "schwerstverletzt",
+    "spandau",
+    "tote",
+    "verdaechtig",
+    "wohn"
+   ],
    [
     "angegriff",
     "balko",
