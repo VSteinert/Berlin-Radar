@@ -425,5 +425,17 @@
    "Berliner Verlag",
    "Spiegel"
   ]
+ },
+ {
+  "zeit": "2026-12-02T14:20:37+00:00",
+  "titel": "Serienvergewaltiger: Marvin S. zu zwölf Jahren Haft verurteilt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Berliner Verlag",
+   "FAZ",
+   "Spiegel"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
