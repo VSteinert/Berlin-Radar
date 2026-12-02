@@ -449,5 +449,16 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-02T15:20:37+00:00",
+  "titel": "Zwei Menschen in Wohnung verstorben - Mordkommission ermittelt",
+  "ausgeloest": true,
+  "redaktionen": [
+   "Berliner Verlag",
+   "Funke",
+   "RTL",
+   "Spiegel"
+  ]
  }
 ]
