@@ -1,13 +1,13 @@
 {
  "thema": {
-  "titel": "Zwei Tote in Wohnung in Berlin-Spandau aufgefunden",
-  "quelle": "Welt",
-  "link": "https://www.welt.de/vermischtes/video6b0fb86139eb86163fa32cf9/polizei-schiesst-auf-mann-zwei-tote-in-wohnung-in-berlin-spandau-aufgefunden.html",
-  "zeit": "2026-12-02T06:28:02+00:00",
+  "titel": "Nachbarn hörten Hilferufe! Frau und Mann in Wohnung in Haselhorst getötet",
+  "quelle": "Berliner Morgenpost",
+  "link": "https://www.morgenpost.de/berlin/article413834142/nachbarn-hoerten-hilferuf-frau-und-mann-in-wohnung-in-haselhorst-getoetet.html",
+  "zeit": "2026-12-02T06:55:18+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Kurier",
-   "Berliner Morgenpost",
+   "Welt",
    "n-tv"
   ],
   "redaktionen": 5,
@@ -83,18 +83,6 @@
     "schos",
     "spandau",
     "toetungsdelikt",
-    "wohn"
-   ],
-   [
-    "aufgefund",
-    "einsatzkraeft",
-    "find",
-    "fuehr",
-    "hilferuf",
-    "jaehrig",
-    "reanimiert",
-    "spandau",
-    "tote",
     "wohn"
    ]
   ],
