@@ -379,5 +379,16 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-02T07:00:35+00:00",
+  "titel": "Polizei schießt und verletzt Mann auf Balkon: Zwei Tote in Wohnung in Berlin-Spandau aufgefunden",
+  "ausgeloest": true,
+  "redaktionen": [
+   "Agentur",
+   "Berliner Verlag",
+   "Funke",
+   "Springer"
+  ]
  }
 ]
