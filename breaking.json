@@ -1,14 +1,13 @@
 {
  "thema": {
-  "titel": "Polizei schießt und verletzt Mann auf Balkon: Zwei Tote in Wohnung in Berlin-Spandau aufgefunden",
-  "quelle": "Tagesspiegel",
-  "link": "https://www.tagesspiegel.de/berlin/dpa-zwei-tote-in-wohnung-in-berlin-spandau-aufgefunden-16354666.html",
-  "zeit": "2026-12-02T04:18:24+00:00",
+  "titel": "Zwei Tote in Wohnung in Berlin-Spandau aufgefunden",
+  "quelle": "Welt",
+  "link": "https://www.welt.de/vermischtes/video6b0fb86139eb86163fa32cf9/polizei-schiesst-auf-mann-zwei-tote-in-wohnung-in-berlin-spandau-aufgefunden.html",
+  "zeit": "2026-12-02T06:28:02+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Kurier",
    "Berliner Morgenpost",
-   "Welt",
    "n-tv"
   ],
   "redaktionen": 5,
@@ -96,25 +95,6 @@
     "reanimiert",
     "spandau",
     "tote",
-    "wohn"
-   ],
-   [
-    "alarmier",
-    "aufgefund",
-    "balko",
-    "find",
-    "frau",
-    "geschoss",
-    "hilferuf",
-    "mann",
-    "nachbar",
-    "polizei",
-    "polizist",
-    "reanimiert",
-    "schiesst",
-    "spandau",
-    "tote",
-    "verletzt",
     "wohn"
    ]
   ],
