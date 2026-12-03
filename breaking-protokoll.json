@@ -887,5 +887,17 @@
   ],
   "berlin": 0,
   "bund": 7
+ },
+ {
+  "zeit": "2026-12-03T19:30:35+00:00",
+  "titel": "Berlin-Hermsdorf: Mensch bei Unfall mit Bus lebensgefährlich verletzt",
+  "ausgeloest": true,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke",
+   "Holtzbrinck/DvH",
+   "taz"
+  ]
  }
 ]
