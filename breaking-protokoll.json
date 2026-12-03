@@ -755,5 +755,24 @@
   ],
   "berlin": 3,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-03T15:00:37+00:00",
+  "titel": "„Potenzial für Eskalation“ – Putins Drohnenschlag setzt Berlin unter Zugzwang",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Berliner Verlag",
+   "Deutsche Welle",
+   "Deutschlandradio",
+   "FAZ",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 10
  }
 ]
