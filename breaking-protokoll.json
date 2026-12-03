@@ -694,5 +694,19 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-03T14:10:37+00:00",
+  "titel": "Gericht: Berlin muss Radverkehr auf zwei Straßen besser schützen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Berliner Verlag",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 4,
+  "bund": 1
  }
 ]
