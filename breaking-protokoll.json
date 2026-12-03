@@ -497,5 +497,17 @@
   ],
   "berlin": 1,
   "bund": 3
+ },
+ {
+  "zeit": "2026-12-03T08:30:35+00:00",
+  "titel": "20-Jähriger mit schusssicherer Weste in Berlin-Tegel angeschossen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Spiegel"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
