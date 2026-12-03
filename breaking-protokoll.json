@@ -528,5 +528,17 @@
   ],
   "berlin": 0,
   "bund": 10
+ },
+ {
+  "zeit": "2026-12-03T10:00:35+00:00",
+  "titel": "Schießerei in Berlin-Tegel – mindestens zwei Verletzte",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Funke",
+   "taz"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
