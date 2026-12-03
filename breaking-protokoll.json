@@ -670,5 +670,17 @@
   ],
   "berlin": 0,
   "bund": 9
+ },
+ {
+  "zeit": "2026-12-03T13:40:43+00:00",
+  "titel": "Urteil: Mehr Schutz für Radfahrer auf zwei Straßen in Berlin nötig",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Berliner Verlag",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
