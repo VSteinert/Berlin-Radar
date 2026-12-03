@@ -708,5 +708,22 @@
   ],
   "berlin": 4,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-03T14:20:42+00:00",
+  "titel": "Philipp Jahn, ARD Berlin, zur Reaktion von Außenminister Wadephul nach dem russischen Angriff nahe der deutschen Botschaft in Kiew",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutsche Welle",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 8
  }
 ]
