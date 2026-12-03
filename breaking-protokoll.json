@@ -843,5 +843,20 @@
   ],
   "berlin": 0,
   "bund": 9
+ },
+ {
+  "zeit": "2026-12-03T19:10:35+00:00",
+  "titel": "Wadephul: Russland hat Beschädigung Botschaft bewusst in Kauf genommen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutsche Welle",
+   "FAZ",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche"
+  ],
+  "berlin": 0,
+  "bund": 6
  }
 ]
