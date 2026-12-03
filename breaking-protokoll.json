@@ -725,5 +725,35 @@
   ],
   "berlin": 0,
   "bund": 8
+ },
+ {
+  "zeit": "2026-12-03T14:30:38+00:00",
+  "titel": "Boris Pistorius: Pistorius kritisiert auf Russisch Vorfall nahe deutscher Botschaft",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutsche Welle",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 8
+ },
+ {
+  "zeit": "2026-12-03T14:30:38+00:00",
+  "titel": "Berlin muss Radfahrer auf zwei Straßen besser schützen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Berliner Verlag",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 3,
+  "bund": 1
  }
 ]
