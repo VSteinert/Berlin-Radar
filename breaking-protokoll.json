@@ -682,5 +682,17 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-03T13:50:38+00:00",
+  "titel": "Urteil: Berlin muss Radfahrer auf zwei Straßen besser schützen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Berliner Verlag",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
