@@ -540,5 +540,24 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-03T10:40:36+00:00",
+  "titel": "+++ Ukraine-Krieg +++: Nach Angriffen auf Botschaft in Kiew: Bundesregierung bestellt russischen Botschafter ein",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutsche Welle",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 10
  }
 ]
