@@ -825,5 +825,23 @@
   ],
   "berlin": 0,
   "bund": 9
+ },
+ {
+  "zeit": "2026-12-03T18:50:45+00:00",
+  "titel": "Ukraine-Krieg: Deutschland liefert Ukraine weitere Flugabwehrraketen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutsche Welle",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 9
  }
 ]
