@@ -774,5 +774,21 @@
   ],
   "berlin": 0,
   "bund": 10
+ },
+ {
+  "zeit": "2026-12-03T16:40:36+00:00",
+  "titel": "„Die Russen erleiden immer wieder Niederlagen“",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutsche Welle",
+   "FAZ",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 7
  }
 ]
