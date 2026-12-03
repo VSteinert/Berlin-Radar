@@ -790,5 +790,22 @@
   ],
   "berlin": 0,
   "bund": 7
+ },
+ {
+  "zeit": "2026-12-03T17:00:39+00:00",
+  "titel": "Ukraine: Pistorius warnt Putin nach Drohnenangriff auf Kyjiw auf Russisch",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutsche Welle",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 8
  }
 ]
