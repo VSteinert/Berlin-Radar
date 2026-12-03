@@ -484,5 +484,18 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-03T06:20:36+00:00",
+  "titel": "Wetter - Nachts gebietsweise Regen, örtlich Glatteis - +6 bis -8 Grad",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Berliner Verlag",
+   "Deutschlandradio",
+   "Funke"
+  ],
+  "berlin": 1,
+  "bund": 3
  }
 ]
