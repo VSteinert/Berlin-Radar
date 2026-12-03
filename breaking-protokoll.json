@@ -858,5 +858,34 @@
   ],
   "berlin": 0,
   "bund": 6
+ },
+ {
+  "zeit": "2026-12-03T19:20:34+00:00",
+  "titel": "Berlin-Hermsdorf: Mensch bei Unfall mit Bus lebensgefährlich verletzt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 3,
+  "bund": 1
+ },
+ {
+  "zeit": "2026-12-03T19:20:34+00:00",
+  "titel": "Drohneneinschlag bei deutscher Botschaft - Wadephul: Russland nimmt bei Angriffen Schäden an ausländischen Botschaften bewusst in Kauf",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutsche Welle",
+   "Deutschlandradio",
+   "FAZ",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche"
+  ],
+  "berlin": 0,
+  "bund": 7
  }
 ]
