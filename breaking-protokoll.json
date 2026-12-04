@@ -899,5 +899,18 @@
    "Holtzbrinck/DvH",
    "taz"
   ]
+ },
+ {
+  "zeit": "2026-12-04T00:10:53+00:00",
+  "titel": "Straßenverkehr: 17-Jähriger bei Unfall schwer verletzt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 3,
+  "bund": 1
  }
 ]
