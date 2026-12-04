@@ -8,7 +8,8 @@
   "bestaetigt": [
    "Berliner Zeitung",
    "FAZ",
-   "Tagesspiegel"
+   "Tagesspiegel",
+   "Zeit"
   ],
   "redaktionen": 5,
   "_woerter": [
@@ -27,6 +28,12 @@
     "rund",
     "straftat",
     "vermut"
+   ],
+   [
+    "durchsuch",
+    "geldwaesch",
+    "kriminalitaet",
+    "mutmasslich"
    ],
    [
     "durchsuch",
