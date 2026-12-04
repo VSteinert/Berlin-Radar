@@ -1016,5 +1016,17 @@
   ],
   "berlin": 1,
   "bund": 8
+ },
+ {
+  "zeit": "2026-12-04T19:20:34+00:00",
+  "titel": "Kriminalität: Mehr als 20 Durchsuchungen wegen mutmaßlicher Geldwäsche",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "FAZ"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
