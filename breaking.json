@@ -6,6 +6,7 @@
   "zeit": "2026-12-04T16:16:46+00:00",
   "breaking": true,
   "bestaetigt": [
+   "Berliner Morgenpost",
    "Berliner Zeitung",
    "FAZ",
    "Tagesspiegel",
@@ -54,6 +55,20 @@
     "word"
    ],
    [
+    "band",
+    "brandenburg",
+    "clan",
+    "einsatz",
+    "festgenomm",
+    "geldwaesch",
+    "grossrazzia",
+    "hauptverdaechtig",
+    "jaehrig",
+    "millieu",
+    "polizist",
+    "rund"
+   ],
+   [
     "arabischstaemmig",
     "band",
     "beschuldigt",
@@ -74,23 +89,6 @@
     "start",
     "tuerkisch",
     "zwoelf"
-   ],
-   [
-    "clan",
-    "durchsuch",
-    "einsatz",
-    "finanzhelf",
-    "firm",
-    "geld",
-    "geldwaesch",
-    "karlsruh",
-    "mutmasslich",
-    "neukoell",
-    "objekt",
-    "polizist",
-    "razzia",
-    "schmutzig",
-    "verdacht"
    ]
   ],
   "seit": "2026-12-04T16:40:34+00:00"
