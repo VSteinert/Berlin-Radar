@@ -1066,5 +1066,24 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-04T20:30:33+00:00",
+  "titel": "\"Wir müssen an die Bäuche ran\": Grüne wollen AfD-Wählern die Hand reichen - mit runderneuertem Staat",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutschlandradio",
+   "FAZ",
+   "Funke",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 9
  }
 ]
