@@ -1028,5 +1028,18 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-04T19:58:50+00:00",
+  "titel": "Parteien - Grüne beginnen Bundesparteitag in Berlin - Neue Parteisatzung soll nach Rechtsstreit offiziell beschlossen werden",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutschlandradio",
+   "Holtzbrinck/DvH",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 4
  }
 ]
