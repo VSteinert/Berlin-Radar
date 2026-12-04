@@ -924,5 +924,18 @@
   ],
   "berlin": 3,
   "bund": 0
+ },
+ {
+  "zeit": "2026-12-04T09:10:34+00:00",
+  "titel": "\"Mindestens fünf Tote\", Alexander Franz, ARD-aktuell, zum Zwischenfall an Atomanlage in Russland",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutschlandradio",
+   "Holtzbrinck/DvH",
+   "Spiegel"
+  ],
+  "berlin": 0,
+  "bund": 4
  }
 ]
