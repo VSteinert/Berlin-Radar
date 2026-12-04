@@ -961,5 +961,17 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-04T15:40:37+00:00",
+  "titel": "Berlin: Razzia gegen mutmaßliches Geldwäschenetzwerk im Clan-Umfeld",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Berliner Verlag",
+   "FAZ",
+   "Funke"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
