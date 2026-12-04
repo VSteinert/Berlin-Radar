@@ -973,5 +973,18 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-04T16:20:35+00:00",
+  "titel": "Claudia Kornmeier, ARD Berlin, zum Bundesparteitag der Grünen in Berlin",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutschlandradio",
+   "Holtzbrinck/DvH",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 4
  }
 ]
