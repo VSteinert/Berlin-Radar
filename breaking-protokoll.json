@@ -912,5 +912,17 @@
   ],
   "berlin": 3,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-04T06:50:33+00:00",
+  "titel": "Auf Lokal in Neukölln geschossen: Berliner Polizei nimmt zwei Männer fest",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Berliner Verlag",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 3,
+  "bund": 0
  }
 ]
