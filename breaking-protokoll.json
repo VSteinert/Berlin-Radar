@@ -1041,5 +1041,30 @@
   ],
   "berlin": 0,
   "bund": 4
+ },
+ {
+  "zeit": "2026-12-04T20:20:33+00:00",
+  "titel": "Bundesparteitag in Berlin - Banaczak: \"Grüne müssen auf Menschen zugehen\"",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutschlandradio",
+   "Springer",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 4
+ },
+ {
+  "zeit": "2026-12-04T20:20:33+00:00",
+  "titel": "Im Laden versteckt: Kanadische Polizei fasst mutmaßlichen Pokémon-Karten-Dieb",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "FAZ"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
