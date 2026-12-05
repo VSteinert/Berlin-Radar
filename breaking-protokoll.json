@@ -1307,5 +1307,23 @@
   ],
   "berlin": 0,
   "bund": 10
+ },
+ {
+  "zeit": "2026-12-05T23:20:33+00:00",
+  "titel": "Parteitag der Grünen: Brantner und Banaszak als Grünenvorsitzende wiedergewählt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 8
  }
 ]
