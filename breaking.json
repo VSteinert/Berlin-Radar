@@ -14,6 +14,26 @@
   "redaktionen": 4,
   "_woerter": [
    [
+    "angab",
+    "beleidig",
+    "beworf",
+    "brannt",
+    "brennend",
+    "einsatz",
+    "feuerwehr",
+    "feuerwehreut",
+    "feuerwehrleut",
+    "flasch",
+    "fuenf",
+    "ihre",
+    "kreuzberg",
+    "loesch",
+    "miethau",
+    "musst",
+    "wohn",
+    "zufolg"
+   ],
+   [
     "beschimpft",
     "beworf",
     "brand",
@@ -31,15 +51,6 @@
     "steh",
     "waehrend",
     "wohn"
-   ],
-   [
-    "beworf",
-    "brennend",
-    "einsatz",
-    "feuerwehrleut",
-    "flasch",
-    "kreuzberg",
-    "miethau"
    ],
    [
     "beworf",
@@ -82,6 +93,6 @@
     "wohn"
    ]
   ],
-  "seit": "2026-12-05T12:10:33+00:00"
+  "seit": "2026-12-05T12:15:01+00:00"
  }
 }
