@@ -9,10 +9,20 @@
    "Berliner Morgenpost",
    "Tagesspiegel",
    "Welt",
+   "Zeit",
    "rbb24"
   ],
   "redaktionen": 4,
   "_woerter": [
+   [
+    "beworf",
+    "brand",
+    "feuerwehr",
+    "flasch",
+    "katz",
+    "kriminalitaet",
+    "stirbt"
+   ],
    [
     "angab",
     "beleidig",
