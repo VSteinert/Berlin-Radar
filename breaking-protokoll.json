@@ -1190,5 +1190,21 @@
   ],
   "berlin": 0,
   "bund": 3
+ },
+ {
+  "zeit": "2026-12-05T18:00:34+00:00",
+  "titel": "Parteitag: Brantner als Grünen-Co-Chefin mit 80 Prozent wiedergewählt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "Springer",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 7
  }
 ]
