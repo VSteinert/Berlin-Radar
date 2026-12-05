@@ -1114,5 +1114,17 @@
   ],
   "berlin": 0,
   "bund": 3
+ },
+ {
+  "zeit": "2026-12-05T12:00:34+00:00",
+  "titel": "Brennendes Miethaus: Feuerwehrleute bei Einsatz in Berlin-Kreuzberg mit Flaschen beworfen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
