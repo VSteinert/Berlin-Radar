@@ -1259,5 +1259,22 @@
   ],
   "berlin": 0,
   "bund": 8
+ },
+ {
+  "zeit": "2026-12-05T19:10:34+00:00",
+  "titel": "Grünen-Vorsitzende Brantner und Banaszak wiedergewählt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 8
  }
 ]
