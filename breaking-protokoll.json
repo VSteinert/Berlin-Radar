@@ -1223,5 +1223,24 @@
   ],
   "berlin": 0,
   "bund": 8
+ },
+ {
+  "zeit": "2026-12-05T18:40:35+00:00",
+  "titel": "Parteitag der Grünen: Franziska Brantner als Grünen-Co-Vorsitzende wiedergewählt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 10
  }
 ]
