@@ -1276,5 +1276,36 @@
   ],
   "berlin": 0,
   "bund": 8
+ },
+ {
+  "zeit": "2026-12-05T20:50:34+00:00",
+  "titel": "Berlin-Premiere „Dune: Part Three“: Frieren auf dem Wüstenplaneten",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
+ },
+ {
+  "zeit": "2026-12-05T20:50:34+00:00",
+  "titel": "Berlin - Grünen-Bundesparteitag: Brantner und Banaszak als Vorsitzende wiedergewählt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 10
  }
 ]
