@@ -1102,5 +1102,17 @@
   ],
   "berlin": 1,
   "bund": 7
+ },
+ {
+  "zeit": "2026-12-05T07:40:33+00:00",
+  "titel": "Berlin: Blitzer erfasst 7200 Verstöße in zwei Wochen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "FAZ",
+   "Spiegel"
+  ],
+  "berlin": 0,
+  "bund": 3
  }
 ]
