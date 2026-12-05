@@ -1161,5 +1161,22 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-05T17:28:52+00:00",
+  "titel": "Berlin: Grüne Jugend setzt Forderung nach radikalerer Vermögensteuer gegen Parteispitze durch",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 8
  }
 ]
