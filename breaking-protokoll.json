@@ -1336,5 +1336,17 @@
    "Funke",
    "Springer"
   ]
+ },
+ {
+  "zeit": "2026-12-06T12:00:33+00:00",
+  "titel": "Feuerwehr löscht Feuer in Berlin-Lichtenberg",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
