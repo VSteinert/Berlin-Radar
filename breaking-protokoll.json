@@ -1385,5 +1385,16 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-07T14:40:34+00:00",
+  "titel": "Woche startet in Berlin und Brandenburg mit überfrierender Nässe",
+  "ausgeloest": true,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke",
+   "RTL"
+  ]
  }
 ]
