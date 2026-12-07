@@ -1348,5 +1348,18 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-07T10:00:34+00:00",
+  "titel": "Einst in Berlin-Pankow gestohlen: Hund Casper kehrt nach Jahren zum Herrchen zurück",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Berliner Verlag",
+   "RTL",
+   "Spiegel"
+  ],
+  "berlin": 1,
+  "bund": 3
  }
 ]
