@@ -1446,5 +1446,17 @@
   ],
   "berlin": 0,
   "bund": 5
+ },
+ {
+  "zeit": "2026-12-07T18:54:55+00:00",
+  "titel": "Polizei bittet um Mithilfe bei Suche: 23-jährige Berlinerin mit ihrem Säugling vermisst",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Berliner Verlag",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
