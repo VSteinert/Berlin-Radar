@@ -1373,5 +1373,17 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-07T13:20:34+00:00",
+  "titel": "Ärger um Altkleidercontainer: Senat hat keinen Plan für Berlin",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Berliner Verlag",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
