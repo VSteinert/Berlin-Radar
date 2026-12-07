@@ -1432,5 +1432,19 @@
   ],
   "berlin": 0,
   "bund": 4
+ },
+ {
+  "zeit": "2026-12-07T18:20:42+00:00",
+  "titel": "Berlin: Mordurteil gegen früheren Stasi-Offizier rechtskräftig - Choreografie einer Hinrichtung",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "Spiegel",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 5
  }
 ]
