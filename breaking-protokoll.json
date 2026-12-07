@@ -1419,5 +1419,18 @@
    "Funke",
    "Holtzbrinck/DvH"
   ]
+ },
+ {
+  "zeit": "2026-12-07T17:50:35+00:00",
+  "titel": "Justiz - BGH bestätigt Urteil in Berliner Stasi-Mordprozess",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "Spiegel"
+  ],
+  "berlin": 0,
+  "bund": 4
  }
 ]
