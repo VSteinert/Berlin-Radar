@@ -1361,5 +1361,17 @@
   ],
   "berlin": 1,
   "bund": 3
+ },
+ {
+  "zeit": "2026-12-07T11:40:34+00:00",
+  "titel": "Tarifabschluss: Mehr Geld für Beschäftigte der Metall- und Elektroindustrie",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
