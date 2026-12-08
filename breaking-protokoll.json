@@ -1507,5 +1507,17 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-08T08:30:34+00:00",
+  "titel": "Bewerbung für Weltausstellung 2035: Senat will die Expo nach Berlin holen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Funke",
+   "taz"
+  ],
+  "berlin": 3,
+  "bund": 0
  }
 ]
