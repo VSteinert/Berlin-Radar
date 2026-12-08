@@ -1602,5 +1602,38 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-08T14:20:34+00:00",
+  "titel": "Reaktionen auf Siegmund-Wahl - \"Historische Zäsur\"",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutsche Welle",
+   "Deutschlandradio",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Springer",
+   "Süddeutsche"
+  ],
+  "berlin": 1,
+  "bund": 7
+ },
+ {
+  "zeit": "2026-12-08T14:20:34+00:00",
+  "titel": "Rechtsextremismus - Mehrere Bundesländer wollen Aussichten für AfD-Verbot prüfen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "Springer",
+   "Süddeutsche"
+  ],
+  "berlin": 1,
+  "bund": 6
  }
 ]

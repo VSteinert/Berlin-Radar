@@ -1,9 +1,9 @@
 {
  "thema": {
-  "titel": "Eralp und Wegner sehen Zäsur nach Wahl in Sachsen-Anhalt",
-  "quelle": "rbb24",
-  "link": "https://www.rbb24.de/politik/beitrag/2026/12/sachsen-anhalt-ministerpraesident-wahl-reaktionen-protest-berlin-brandenburg.html",
-  "zeit": "2026-12-08T13:19:00+00:00",
+  "titel": "Podcast 15 Minuten: Sachsen-Anhalt, Facharzt-Termine, Frauen im Handwerk",
+  "quelle": "Tagesschau",
+  "link": "https://www.tagesschau.de/multimedia/podcast/15-minuten/15minuten-sachsen-anhalt-facharzt-handwerk-100.html",
+  "zeit": "2026-12-08T06:46:58+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Kurier",
@@ -15,31 +15,15 @@
    "Handelsblatt",
    "Spiegel",
    "Süddeutsche",
-   "Tagesschau",
    "Tagesspiegel",
    "Welt",
    "Zeit",
    "n-tv",
+   "rbb24",
    "taz"
   ],
   "redaktionen": 13,
   "_woerter": [
-   [
-    "abgewaehlt",
-    "abweichl",
-    "angesicht",
-    "aufgeruf",
-    "bayern",
-    "besonnenheit",
-    "bundeskanzl",
-    "demokrati",
-    "fordert",
-    "merz",
-    "ministerpraesident",
-    "moeglich",
-    "sieht",
-    "soed"
-   ],
    [
     "angesicht",
     "anhalt",
@@ -64,6 +48,31 @@
     "versucht"
    ],
    [
+    "abgewaehlt",
+    "abweichl",
+    "angesicht",
+    "aufgeruf",
+    "bayern",
+    "besonnenheit",
+    "bundeskanzl",
+    "demokrati",
+    "fordert",
+    "merz",
+    "ministerpraesident",
+    "moeglich",
+    "sieht",
+    "soed"
+   ],
+   [
+    "anhalt",
+    "gewaehlt",
+    "kandidat",
+    "ministerpraesident",
+    "sachs",
+    "siegmund",
+    "ulrich"
+   ],
+   [
     "anhalt",
     "bundesland",
     "ihrer",
@@ -82,6 +91,22 @@
     "ulrich",
     "wahl",
     "zaesur"
+   ],
+   [
+    "christdemokrat",
+    "erkenn",
+    "fuenf",
+    "gebe",
+    "land",
+    "ministerpraesident",
+    "siegmund",
+    "siegt",
+    "stimm",
+    "stimmgeb",
+    "ulrich",
+    "verrat",
+    "vielleicht",
+    "zusaetzlich"
    ],
    [
     "anhalt",
@@ -190,44 +215,6 @@
     "steinmei",
     "verfassungstreu",
     "wahl"
-   ],
-   [
-    "anhalt",
-    "brandenburg",
-    "bundesweit",
-    "chef",
-    "durchgesetzt",
-    "gewaehlt",
-    "historisch",
-    "ministerpraesident",
-    "regierungschef",
-    "sachs",
-    "signal",
-    "spricht",
-    "waehlerwill",
-    "wahl",
-    "welch",
-    "word"
-   ],
-   [
-    "benennt",
-    "bosbach",
-    "demo",
-    "gross",
-    "haelt",
-    "komma",
-    "ministerpraesident",
-    "nicht",
-    "nuetzt",
-    "null",
-    "omas",
-    "recht",
-    "sagt",
-    "siegmund",
-    "unio",
-    "urgestei",
-    "wahl",
-    "zusammenarbeit"
    ]
   ],
   "seit": "2026-12-08T13:30:36+00:00"
