@@ -1760,5 +1760,17 @@
    "Deutschlandradio",
    "FAZ"
   ]
+ },
+ {
+  "zeit": "2026-12-08T19:10:35+00:00",
+  "titel": "Mädchen für 3000 Euro gekauft und ausgebeutet? 41-Jährige vor Gericht",
+  "ausgeloest": false,
+  "redaktionen": [
+   "FAZ",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
