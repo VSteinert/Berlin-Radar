@@ -1495,5 +1495,17 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-08T07:30:34+00:00",
+  "titel": "Mob in Berlin-Mitte wirft Steine, beschmiert Häuser und zündet Pyro",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
