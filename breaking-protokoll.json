@@ -1665,5 +1665,44 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-08T15:30:35+00:00",
+  "titel": "Siegmund ist gewählt – jetzt will Wegner ein AfD-Verbot prüfen lassen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Berliner Verlag",
+   "Deutsche Welle",
+   "FAZ",
+   "RTL",
+   "Spiegel",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 8
+ },
+ {
+  "zeit": "2026-12-08T15:30:35+00:00",
+  "titel": "Indiana Jones trifft Sparkassenvorstand: Wie Ulrich Siegmund mit kalkulierter Optik die Wahl gewann",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Berliner Verlag",
+   "Deutsche Welle",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 11
  }
 ]
