@@ -1543,5 +1543,17 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-08T13:10:37+00:00",
+  "titel": "Expo 2035: Berliner Senat will Weltausstellung ausrichten",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
