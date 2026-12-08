@@ -1483,5 +1483,17 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-08T06:40:41+00:00",
+  "titel": "Merz entzündet Kerze beim Chanukka-Fest in Berlin",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutschlandradio",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
