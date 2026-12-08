@@ -1653,5 +1653,17 @@
   ],
   "berlin": 1,
   "bund": 8
+ },
+ {
+  "zeit": "2026-12-08T15:00:43+00:00",
+  "titel": "Weltausstellung: Senat will die Expo nach Berlin holen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
