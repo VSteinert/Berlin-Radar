@@ -1,9 +1,9 @@
 {
  "thema": {
-  "titel": "Podcast 15 Minuten: Sachsen-Anhalt, Facharzt-Termine, Frauen im Handwerk",
-  "quelle": "Tagesschau",
-  "link": "https://www.tagesschau.de/multimedia/podcast/15-minuten/15minuten-sachsen-anhalt-facharzt-handwerk-100.html",
-  "zeit": "2026-12-08T06:46:58+00:00",
+  "titel": "Eralp und Wegner sehen Zäsur nach Wahl in Sachsen-Anhalt",
+  "quelle": "rbb24",
+  "link": "https://www.rbb24.de/politik/beitrag/2026/12/sachsen-anhalt-ministerpraesident-wahl-reaktionen-protest-berlin-brandenburg.html",
+  "zeit": "2026-12-08T13:19:00+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Kurier",
@@ -15,15 +15,54 @@
    "Handelsblatt",
    "Spiegel",
    "Süddeutsche",
+   "Tagesschau",
    "Tagesspiegel",
    "Welt",
    "Zeit",
    "n-tv",
-   "rbb24",
    "taz"
   ],
   "redaktionen": 13,
   "_woerter": [
+   [
+    "abgewaehlt",
+    "abweichl",
+    "angesicht",
+    "aufgeruf",
+    "bayern",
+    "besonnenheit",
+    "bundeskanzl",
+    "demokrati",
+    "fordert",
+    "merz",
+    "ministerpraesident",
+    "moeglich",
+    "sieht",
+    "soed"
+   ],
+   [
+    "angesicht",
+    "anhalt",
+    "bundeskanzl",
+    "bundespraesident",
+    "demokrati",
+    "fordert",
+    "freiheitlich",
+    "kanzl",
+    "landesregi",
+    "mensch",
+    "merz",
+    "ministerpraesident",
+    "ministerpraesidentenwahl",
+    "newsblog",
+    "sachs",
+    "siegmund",
+    "stark",
+    "steinmei",
+    "unser",
+    "verfassungstreu",
+    "versucht"
+   ],
    [
     "anhalt",
     "bundesland",
@@ -94,12 +133,21 @@
    ],
    [
     "anhalt",
+    "bundesregier",
+    "bundestagsfraktio",
+    "bundesweit",
+    "demokrati",
+    "forder",
     "fordert",
-    "knobloch",
+    "geld",
+    "gesetz",
+    "gruen",
+    "mensch",
+    "notfallprogramm",
     "sachs",
-    "siegmund",
-    "wahl",
-    "widerstand"
+    "schuetz",
+    "vorkehr",
+    "zudem"
    ],
    [
     "anhalt",
@@ -118,6 +166,15 @@
     "stellt",
     "stimm",
     "ulrich"
+   ],
+   [
+    "anhalt",
+    "bundeskanzl",
+    "friedrich",
+    "merz",
+    "ministerpraesidentenwahl",
+    "reaktio",
+    "sachs"
    ],
    [
     "abstimm",
@@ -153,14 +210,6 @@
     "word"
    ],
    [
-    "brandenburg",
-    "chef",
-    "durchgesetzt",
-    "regierungschef",
-    "waehlerwill",
-    "wahl"
-   ],
-   [
     "benennt",
     "bosbach",
     "demo",
@@ -179,40 +228,6 @@
     "urgestei",
     "wahl",
     "zusammenarbeit"
-   ],
-   [
-    "acht",
-    "anhalt",
-    "aufgefordert",
-    "bundespraesident",
-    "grundgesetz",
-    "mahnt",
-    "politik",
-    "sachs",
-    "siegmund",
-    "steinmei",
-    "verfassungstreu",
-    "wahl",
-    "zivilg"
-   ],
-   [
-    "abgeordnet",
-    "anhalt",
-    "dara",
-    "eigen",
-    "fraktio",
-    "fuenf",
-    "geschafft",
-    "kraft",
-    "lehr",
-    "mann",
-    "ministerpraesident",
-    "rechstextremist",
-    "sachs",
-    "siegmund",
-    "uebergelauf",
-    "wahl",
-    "womoeglich"
    ]
   ],
   "seit": "2026-12-08T13:30:36+00:00"
