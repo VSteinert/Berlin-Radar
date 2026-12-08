@@ -1704,5 +1704,37 @@
   ],
   "berlin": 1,
   "bund": 11
+ },
+ {
+  "zeit": "2026-12-08T15:40:42+00:00",
+  "titel": "Liveblog Sachsen-Anhalt: ++ Acht Minister im Landtag vereidigt ++",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Berliner Verlag",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 10
+ },
+ {
+  "zeit": "2026-12-08T15:40:42+00:00",
+  "titel": "Berliner Ex-Polizist wegen dreister Täuschung angeklagt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Funke",
+   "Spiegel"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
