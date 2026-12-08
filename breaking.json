@@ -1,9 +1,9 @@
 {
  "thema": {
-  "titel": "Keine absolute Mehrheit im ersten Wahlgang für AfD-Kandidat Siegmund",
+  "titel": "AfD-Kandidat Siegmund ist Ministerpräsident von Sachsen-Anhalt",
   "quelle": "Tagesschau",
-  "link": "https://www.tagesschau.de/inland/innenpolitik/sachsen-anhalt-erster-wahlgang-100.html",
-  "zeit": "2026-12-08T10:54:04+00:00",
+  "link": "https://www.tagesschau.de/inland/sachsen-anhalt-siegmund-gewaehlt-100.html",
+  "zeit": "2026-12-08T12:39:05+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Morgenpost",
@@ -25,54 +25,32 @@
   "_woerter": [
    [
     "anhalt",
-    "dich",
-    "eintritt",
-    "hoffnungstraeg",
-    "komm",
-    "konnt",
-    "mike",
-    "mohring",
-    "nicht",
-    "oste",
-    "politik",
-    "regier",
+    "antwort",
+    "bess",
+    "besser",
+    "bundesregier",
+    "erfolg",
+    "erst",
+    "gebe",
+    "gross",
+    "liefer",
+    "merz",
+    "migratio",
+    "muess",
+    "nennt",
     "sachs",
-    "wahl",
-    "weit"
-   ],
-   [
-    "anhalt",
-    "ministerpraesident",
-    "sachs",
-    "stimm",
-    "wahl"
-   ],
-   [
-    "abstimmverhalt",
-    "anhalt",
-    "diskussio",
-    "gewaehlt",
-    "ministerpraesident",
-    "sachs",
-    "siegmund"
-   ],
-   [
-    "aender",
-    "anhalt",
-    "brennpunkt",
-    "deutschland",
-    "ganz",
-    "list",
-    "migrationspolitik",
-    "ministerpraesident",
-    "oben",
-    "prioritaet",
-    "regier",
-    "sachs",
-    "schnell",
     "siegmund",
-    "spricht",
-    "steh"
+    "soed",
+    "thema",
+    "wuest"
+   ],
+   [
+    "anhalt",
+    "erfolg",
+    "liefer",
+    "muess",
+    "sachs",
+    "soed"
    ],
    [
     "anhalt",
@@ -81,6 +59,15 @@
     "siegmund",
     "ulrich",
     "vereidig"
+   ],
+   [
+    "antwort",
+    "besser",
+    "bundesregier",
+    "gebe",
+    "magdeburg",
+    "regier",
+    "wuest"
    ],
    [
     "abgeordnet",
@@ -215,6 +202,23 @@
     "vereidigt",
     "wahl",
     "word"
+   ],
+   [
+    "anhalt",
+    "ausschliesslich",
+    "besteht",
+    "erfahren",
+    "kabinett",
+    "maenner",
+    "maennlich",
+    "ministerpraesident",
+    "personali",
+    "regier",
+    "rein",
+    "sachs",
+    "siegmund",
+    "steht",
+    "teil"
    ]
   ],
   "seit": "2026-12-08T16:40:34+00:00"
