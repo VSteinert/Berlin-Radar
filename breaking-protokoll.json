@@ -1590,5 +1590,17 @@
   ],
   "berlin": 1,
   "bund": 10
+ },
+ {
+  "zeit": "2026-12-08T13:56:01+00:00",
+  "titel": "Trotz Krankmeldung gearbeitet - Ehemaliger Berliner Polizist wegen Betrugs angeklagt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Spiegel"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
