@@ -1748,5 +1748,17 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-08T16:40:34+00:00",
+  "titel": "Berlin und weitere Länder wollen AfD-Verbot prüfen lassen",
+  "ausgeloest": true,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Berliner Verlag",
+   "Deutschlandradio",
+   "FAZ"
+  ]
  }
 ]
