@@ -1519,5 +1519,17 @@
   ],
   "berlin": 3,
   "bund": 0
+ },
+ {
+  "zeit": "2026-12-08T09:50:36+00:00",
+  "titel": "Apple eröffnet Zentrum für App-Entwickler in Berlin-Mitte",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
