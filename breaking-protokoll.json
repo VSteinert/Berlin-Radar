@@ -1772,5 +1772,35 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-08T19:20:34+00:00",
+  "titel": "Prozess in Berlin: Frau soll Kind gekauft und als \"Dienstmädchen\" ausgebeutet haben",
+  "ausgeloest": false,
+  "redaktionen": [
+   "FAZ",
+   "Funke",
+   "RTL"
+  ],
+  "berlin": 1,
+  "bund": 2
+ },
+ {
+  "zeit": "2026-12-08T19:20:34+00:00",
+  "titel": "\"Habe mir nichts vorzuwerfen\": Leiter von Siegmunds Staatskanzlei hat Neonazi-Vergangenheit",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "Funke",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 8
  }
 ]
