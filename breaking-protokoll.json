@@ -1555,5 +1555,20 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-08T13:30:36+00:00",
+  "titel": "So läuft die Ministerpräsidentenwahl in Sachsen-Anhalt ab",
+  "ausgeloest": true,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "FAZ",
+   "Funke",
+   "Holtzbrinck/DvH",
+   "Springer",
+   "Süddeutsche"
+  ]
  }
 ]
