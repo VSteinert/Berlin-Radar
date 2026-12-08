@@ -1458,5 +1458,18 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-08T06:00:34+00:00",
+  "titel": "Wetter in Berlin: Nach Frost und Glätte kommt nun der Regen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 1,
+  "bund": 3
  }
 ]
