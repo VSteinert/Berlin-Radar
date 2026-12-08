@@ -1531,5 +1531,17 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-08T11:00:36+00:00",
+  "titel": "John Ternus: Apple-Chef eröffnet in Berlin das erste App-Entwicklerzentrum in Europa",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
