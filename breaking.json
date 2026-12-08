@@ -25,6 +25,43 @@
   "_woerter": [
    [
     "anhalt",
+    "brief",
+    "bundeskanzl",
+    "erinnert",
+    "friedrich",
+    "gratuliert",
+    "hohe",
+    "kabinett",
+    "kanzl",
+    "landtag",
+    "merz",
+    "ministerpraesident",
+    "sachs",
+    "siegmund",
+    "ulrich",
+    "verantwort",
+    "vereidigt"
+   ],
+   [
+    "abgeordnet",
+    "ander",
+    "anhalt",
+    "fraktion",
+    "fuenf",
+    "geholf",
+    "klar",
+    "mindesten",
+    "ministerpraesident",
+    "rechtsextremist",
+    "sachs",
+    "siegmund",
+    "stimmenzuwach",
+    "ulrich",
+    "wahl",
+    "woher"
+   ],
+   [
+    "anhalt",
     "bedeut",
     "betont",
     "bund",
@@ -78,22 +115,19 @@
    ],
    [
     "anhalt",
-    "brief",
-    "bundeskanzl",
-    "erinnert",
-    "friedrich",
-    "gratuliert",
-    "hohe",
-    "kabinett",
-    "kanzl",
-    "landtag",
-    "merz",
+    "demokratisch",
     "ministerpraesident",
+    "nachkriegszeit",
+    "partei",
+    "rechtsextrem",
+    "regier",
     "sachs",
     "siegmund",
+    "steht",
     "ulrich",
-    "verantwort",
-    "vereidigt"
+    "verdankt",
+    "verrat",
+    "wahl"
    ],
    [
     "ausschlus",
@@ -131,26 +165,6 @@
     "vereidigt"
    ],
    [
-    "anhalt",
-    "demonstrier",
-    "erst",
-    "mensch",
-    "ministerpraesident",
-    "sachs",
-    "tausend",
-    "wahl"
-   ],
-   [
-    "amthor",
-    "anhalt",
-    "instrumentalisier",
-    "magdeburg",
-    "sachs",
-    "schwesig",
-    "wahl",
-    "wirft"
-   ],
-   [
     "1945",
     "anhalt",
     "antifa",
@@ -163,13 +177,6 @@
     "sachs",
     "traen",
     "trau",
-    "wahl"
-   ],
-   [
-    "mohring",
-    "parteiausschlus",
-    "siegmund",
-    "strebt",
     "wahl"
    ],
    [
@@ -215,6 +222,23 @@
     "ulrich",
     "vorgaeng",
     "wahl"
+   ],
+   [
+    "1945",
+    "anhalt",
+    "chaot",
+    "erst",
+    "magdeburg",
+    "ministerpraesident",
+    "nachkriegsgeschicht",
+    "rechtsextrem",
+    "regier",
+    "sachs",
+    "siegmund",
+    "spiel",
+    "uebernimmt",
+    "ulrich",
+    "zaesur"
    ]
   ],
   "seit": "2026-12-08T16:40:34+00:00"
