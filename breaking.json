@@ -3,7 +3,7 @@
   "titel": "\"Konrad Adenauer\" - Ehemaliger Regierungs-Flieger in Berliner Museum gebracht",
   "quelle": "Deutschlandfunk",
   "link": "https://www.deutschlandfunk.de/ehemaliger-regierungs-flieger-in-berliner-museum-gebracht-100.html",
-  "zeit": "2026-12-09T06:49:27+00:00",
+  "zeit": "2026-12-09T06:50:01+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Morgenpost",
@@ -12,13 +12,6 @@
   ],
   "redaktionen": 5,
   "_woerter": [
-   [
-    "angekomm",
-    "ehemalig",
-    "gatow",
-    "museum",
-    "regierungsflieg"
-   ],
    [
     "adenau",
     "angekomm",
@@ -33,6 +26,13 @@
     "regierung",
     "regierungsflieg",
     "transport"
+   ],
+   [
+    "angekomm",
+    "ehemalig",
+    "gatow",
+    "museum",
+    "regierungsflieg"
    ],
    [
     "a340",
