@@ -1900,5 +1900,25 @@
   ],
   "berlin": 1,
   "bund": 7
+ },
+ {
+  "zeit": "2026-12-09T11:50:34+00:00",
+  "titel": "Liveblog Sachsen-Anhalt: ++ Siegmund will Migrationspolitik schnell ändern ++",
+  "ausgeloest": true,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Berliner Verlag",
+   "Deutsche Welle",
+   "Deutschlandradio",
+   "FAZ",
+   "Funke",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ]
  }
 ]
