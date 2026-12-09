@@ -1802,5 +1802,17 @@
   ],
   "berlin": 1,
   "bund": 8
+ },
+ {
+  "zeit": "2026-12-09T04:40:36+00:00",
+  "titel": "Für 3000 Euro gekauft: Wie eine Berlinerin ein Mädchen zur Sklavin machte",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Berliner Verlag",
+   "Funke",
+   "RTL"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
