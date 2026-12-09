@@ -1952,5 +1952,24 @@
   ],
   "berlin": 1,
   "bund": 10
+ },
+ {
+  "zeit": "2026-12-09T13:30:34+00:00",
+  "titel": "Deutschland Liveblog: Linke stören Beginn von Merz’ Regierungsbefragung",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Berliner Verlag",
+   "Deutsche Welle",
+   "FAZ",
+   "Funke",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche"
+  ],
+  "berlin": 1,
+  "bund": 9
  }
 ]
