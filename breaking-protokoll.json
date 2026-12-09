@@ -1971,5 +1971,17 @@
   ],
   "berlin": 1,
   "bund": 9
+ },
+ {
+  "zeit": "2026-12-09T14:40:36+00:00",
+  "titel": "Lichtenberg: Streit in Bar eskaliert – Messerstich verletzt Mann lebensgefährlich",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
