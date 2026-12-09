@@ -2098,5 +2098,24 @@
   ],
   "berlin": 1,
   "bund": 11
+ },
+ {
+  "zeit": "2026-12-09T16:50:41+00:00",
+  "titel": "Treffen der Länderchefs: Ulrich Siegmund kommt am Donnerstag nach Berlin – Polizei auf mögliche Demos vorbereitet",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutsche Welle",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 9
  }
 ]
