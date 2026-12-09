@@ -1883,5 +1883,22 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-09T11:20:35+00:00",
+  "titel": "\"Große Belastung für Koalition\", Torben Lehning, ARD Berlin, über Abweichler bei Ministerpräsidentenwahl in Sachsen-Anhalt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Berliner Verlag",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 7
  }
 ]
