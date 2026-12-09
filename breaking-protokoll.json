@@ -2271,5 +2271,17 @@
   ],
   "berlin": 1,
   "bund": 10
+ },
+ {
+  "zeit": "2026-12-09T19:40:36+00:00",
+  "titel": "Strom- und Wasserversorgung in Bernau bei Berlin großflächig ausgefallen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 3,
+  "bund": 0
  }
 ]
