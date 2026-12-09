@@ -1932,5 +1932,25 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-09T13:10:34+00:00",
+  "titel": "Ratlos, aber breitbeinig: Merz' BSW-Manöver war erwartbar - und zeigt sein größtes Problem",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Berliner Verlag",
+   "Deutsche Welle",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 10
  }
 ]
