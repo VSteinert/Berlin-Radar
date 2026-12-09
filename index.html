@@ -38,6 +38,7 @@
   .zeile1 { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 12px; }
   h1 { font-size: 20px; letter-spacing: .08em; margin: 0; }
   h1 span { color: var(--accent); }
+  #wetter { font-size: 13px; color: var(--dim); margin-top: 2px; }
   .rechts { display: flex; align-items: center; gap: 10px; }
   #stand { color: var(--dim); font-size: 13px; text-align: right; }
   .punkt { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #2fa84f; margin-right: 5px; }
@@ -93,7 +94,10 @@
 <div class="kopf">
   <div class="kopf-innen">
     <div class="zeile1">
-      <h1>BERLIN<span>-RADAR</span></h1>
+      <div>
+        <h1>BERLIN<span>-RADAR</span></h1>
+        <div id="wetter"></div>
+      </div>
       <div class="rechts">
         <div id="stand">Lade …</div>
         <button id="neu-laden" type="button">Aktualisieren</button>
@@ -162,6 +166,25 @@
     h.textContent = text || "";
     h.style.display = text ? "block" : "none";
   }
+
+  // Wetter: Tag und aktuelle Temperatur in Berlin (Open-Meteo, frei und ohne Schluessel, nur fuer nicht-kommerzielle Nutzung)
+  var temperatur = null;
+  function zeigeWetter() {
+    var tag = new Date().toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long", timeZone: "Europe/Berlin" });
+    el("wetter").textContent = tag + (temperatur === null ? "" : " · Berlin " + temperatur + " °C");
+  }
+  function ladeWetter() {
+    fetch("https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current=temperature_2m&timezone=Europe%2FBerlin")
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (w) {
+        var t = w && w.current && w.current.temperature_2m;
+        if (typeof t === "number") { temperatur = Math.round(t); zeigeWetter(); }
+      })
+      .catch(function () {});  // ohne Wetter zeigt die Zeile nur den Tag
+  }
+  zeigeWetter(); ladeWetter();
+  setInterval(zeigeWetter, 60000);
+  setInterval(ladeWetter, 30 * 60000);
 
   function zeigeStand() {
     if (!daten || !daten.stand) return;
