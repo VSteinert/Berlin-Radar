@@ -2295,5 +2295,24 @@
   ],
   "berlin": 3,
   "bund": 0
+ },
+ {
+  "zeit": "2026-12-09T20:00:34+00:00",
+  "titel": "Liveblog Sachsen-Anhalt: + AfD-Regierung will Rundfunkstaatsverträge kündigen +",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutsche Welle",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 9
  }
 ]
