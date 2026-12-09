@@ -2158,5 +2158,21 @@
   ],
   "berlin": 1,
   "bund": 11
+ },
+ {
+  "zeit": "2026-12-09T17:20:38+00:00",
+  "titel": "AfD in Sachsen-Anhalt: Volkswille in Magdeburg",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutsche Welle",
+   "Deutschlandradio",
+   "FAZ",
+   "Spiegel",
+   "Springer",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 7
  }
 ]
