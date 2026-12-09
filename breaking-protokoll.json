@@ -1920,5 +1920,17 @@
    "Süddeutsche",
    "taz"
   ]
+ },
+ {
+  "zeit": "2026-12-09T12:20:35+00:00",
+  "titel": "Rehlinger hält Arbeitsgruppe zu AfD-Verbotsverfahren für notwendig, Söder sieht keine Chance für AfD-Verbot",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Deutschlandradio",
+   "Funke",
+   "taz"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
