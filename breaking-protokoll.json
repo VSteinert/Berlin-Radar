@@ -2213,5 +2213,24 @@
   ],
   "berlin": 1,
   "bund": 9
+ },
+ {
+  "zeit": "2026-12-09T18:40:35+00:00",
+  "titel": "Befragung des Kanzlers: Schäm dich, Faschist, Steigbügelhalter",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutsche Welle",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 9
  }
 ]
