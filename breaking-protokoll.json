@@ -2232,5 +2232,24 @@
   ],
   "berlin": 1,
   "bund": 9
+ },
+ {
+  "zeit": "2026-12-09T18:56:04+00:00",
+  "titel": "Parlament - Tumulte im Bundestag bei Merz-Befragung",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutsche Welle",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 9
  }
 ]
