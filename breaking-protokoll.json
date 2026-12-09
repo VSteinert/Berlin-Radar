@@ -2035,5 +2035,25 @@
   ],
   "berlin": 1,
   "bund": 10
+ },
+ {
+  "zeit": "2026-12-09T15:50:35+00:00",
+  "titel": "Liveblog Sachsen-Anhalt: ++ Merkel spricht von \"Einschnitt in die Geschichte\" ++",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Berliner Verlag",
+   "Deutschlandradio",
+   "FAZ",
+   "Funke",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 10
  }
 ]
