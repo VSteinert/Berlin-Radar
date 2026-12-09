@@ -1835,5 +1835,17 @@
   ],
   "berlin": 1,
   "bund": 11
+ },
+ {
+  "zeit": "2026-12-09T06:00:34+00:00",
+  "titel": "Früherer Regierungsflieger „Konrad Adenauer“ kommt ins Berliner Museum",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Deutschlandradio",
+   "Funke"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
