@@ -2314,5 +2314,24 @@
   ],
   "berlin": 1,
   "bund": 9
+ },
+ {
+  "zeit": "2026-12-09T21:00:34+00:00",
+  "titel": "„Extrem wirtschaftsschädlich“ – Deutsche-Bank-Chef Sewing sieht AfD als „Standortrisiko“",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutsche Welle",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 9
  }
 ]
