@@ -2194,5 +2194,24 @@
   ],
   "berlin": 1,
   "bund": 10
+ },
+ {
+  "zeit": "2026-12-09T17:59:25+00:00",
+  "titel": "Die Siegmund-Wahl könnte ein „integrierender Moment“ sein, sagt Merz",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutsche Welle",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 9
  }
 ]
