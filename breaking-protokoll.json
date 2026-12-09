@@ -2174,5 +2174,25 @@
   ],
   "berlin": 0,
   "bund": 7
+ },
+ {
+  "zeit": "2026-12-09T17:50:39+00:00",
+  "titel": "Sachsen-Anhalt: Angela Merkel schließt CDU-Stimmen für Ulrich Siegmund nicht aus",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutsche Welle",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 10
  }
 ]
