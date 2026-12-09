@@ -1859,5 +1859,17 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-09T06:50:39+00:00",
+  "titel": "\"Konrad Adenauer\" - Ehemaliger Regierungs-Flieger in Berliner Museum gebracht",
+  "ausgeloest": true,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ]
  }
 ]
