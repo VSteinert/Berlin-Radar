@@ -2283,5 +2283,17 @@
   ],
   "berlin": 3,
   "bund": 0
+ },
+ {
+  "zeit": "2026-12-09T19:50:35+00:00",
+  "titel": "Größere Ausfälle von Strom und Wasser in Bernau - S-Bahn eingestellt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 3,
+  "bund": 0
  }
 ]
