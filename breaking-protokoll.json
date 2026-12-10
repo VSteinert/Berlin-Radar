@@ -2379,5 +2379,23 @@
   ],
   "berlin": 1,
   "bund": 9
+ },
+ {
+  "zeit": "2026-12-10T05:50:42+00:00",
+  "titel": "AfD-Regierung will sämtliche Rundfunk-Staatsverträge kündigen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutschlandradio",
+   "FAZ",
+   "Funke",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 8
  }
 ]
