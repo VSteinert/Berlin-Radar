@@ -2575,5 +2575,20 @@
   ],
   "berlin": 0,
   "bund": 9
+ },
+ {
+  "zeit": "2026-12-10T10:10:38+00:00",
+  "titel": "Ministerpräsidentenkonferenz: Siegmund: Finanzminister nimmt Kassensturz vor",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "FAZ",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 6
  }
 ]
