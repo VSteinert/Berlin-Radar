@@ -2557,5 +2557,23 @@
   ],
   "berlin": 1,
   "bund": 8
+ },
+ {
+  "zeit": "2026-12-10T09:50:39+00:00",
+  "titel": "„Ich habe mich an Donald Trump erinnert“ – Buchsteiner beobachtet Siegmund in Berlin",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 9
  }
 ]
