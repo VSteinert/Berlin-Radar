@@ -2590,5 +2590,17 @@
   ],
   "berlin": 0,
   "bund": 6
+ },
+ {
+  "zeit": "2026-12-10T10:20:44+00:00",
+  "titel": "Berlin als kriminelle Tummelwiese: Handgranaten, Pumpgun, Sturmgewehr",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
