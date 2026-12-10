@@ -2837,5 +2837,17 @@
   ],
   "berlin": 0,
   "bund": 9
+ },
+ {
+  "zeit": "2026-12-10T20:20:41+00:00",
+  "titel": "Linke-Politiker Filips ist neuer Bürgermeister von Treptow-Köpenick",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
