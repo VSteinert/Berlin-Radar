@@ -2333,5 +2333,18 @@
   ],
   "berlin": 1,
   "bund": 9
+ },
+ {
+  "zeit": "2026-12-10T00:00:35+00:00",
+  "titel": "Bernau: Tausende Menschen in Stadt bei Berlin stundenlang ohne Strom",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Funke",
+   "RTL",
+   "Spiegel"
+  ],
+  "berlin": 1,
+  "bund": 3
  }
 ]
