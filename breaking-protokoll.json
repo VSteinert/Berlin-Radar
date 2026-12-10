@@ -2520,5 +2520,24 @@
   ],
   "berlin": 1,
   "bund": 8
+ },
+ {
+  "zeit": "2026-12-10T08:50:35+00:00",
+  "titel": "Ministerpräsidentenkonferenz: Siegmund kritisiert AfD-Verbotsdebatte",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "FAZ",
+   "Funke",
+   "Holtzbrinck/DvH",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 9
  }
 ]
