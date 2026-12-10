@@ -2638,5 +2638,33 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-10T14:30:42+00:00",
+  "titel": "„Man kann ja keine Brandmauer um ein ganzes Bundesland ziehen“",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Springer",
+   "Süddeutsche"
+  ],
+  "berlin": 0,
+  "bund": 7
+ },
+ {
+  "zeit": "2026-12-10T14:30:42+00:00",
+  "titel": "Bundesgerichtshof - 13-jährige Haftstrafe wegen Messerattacke an Berliner Holocaust-Mahnmal ist rechtskräftig",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
