@@ -2442,5 +2442,34 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-10T07:30:34+00:00",
+  "titel": "MPK mit Siegmund: Liminski warnt Siegmund vor Inszenierung in Berlin",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "FAZ",
+   "Funke",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Süddeutsche"
+  ],
+  "berlin": 1,
+  "bund": 7
+ },
+ {
+  "zeit": "2026-12-10T07:30:34+00:00",
+  "titel": "Frost, Schnee und Glätte für Berlin und Brandenburg angekündigt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
