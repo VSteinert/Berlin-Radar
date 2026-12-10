@@ -2346,5 +2346,38 @@
   ],
   "berlin": 1,
   "bund": 3
+ },
+ {
+  "zeit": "2026-12-10T05:40:35+00:00",
+  "titel": "Tausende Menschen in Bernau stundenlang ohne Strom",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Funke",
+   "RTL",
+   "Spiegel",
+   "Springer"
+  ],
+  "berlin": 1,
+  "bund": 4
+ },
+ {
+  "zeit": "2026-12-10T05:40:35+00:00",
+  "titel": "Siegmund-Show in Berlin?",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutschlandradio",
+   "FAZ",
+   "Funke",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 9
  }
 ]
