@@ -2539,5 +2539,23 @@
   ],
   "berlin": 1,
   "bund": 9
+ },
+ {
+  "zeit": "2026-12-10T09:00:34+00:00",
+  "titel": "Ministerpräsidentenkonferenz: Siegmund fühlt sich vor Ministerpräsidentenkonferenz »nicht isoliert«",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "FAZ",
+   "Funke",
+   "Holtzbrinck/DvH",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 8
  }
 ]
