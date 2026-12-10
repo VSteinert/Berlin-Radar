@@ -2602,5 +2602,17 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-10T10:30:35+00:00",
+  "titel": "Lagebild für 2025: Deutlich mehr Organisierte Kriminalität in Berlin",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
