@@ -2807,5 +2807,35 @@
   ],
   "berlin": 0,
   "bund": 9
+ },
+ {
+  "zeit": "2026-12-10T18:30:34+00:00",
+  "titel": "Nach Schießereien in Berlin: Ermittler schlagen am Donnerstag mehrfach zu",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 2,
+  "bund": 1
+ },
+ {
+  "zeit": "2026-12-10T18:30:34+00:00",
+  "titel": "Berlin - Ministerpräsidentenkonferenz: Kanzler Merz betont Einigkeit trotz Differenzen mit AfD-Regierungschef Siegmund",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 9
  }
 ]
