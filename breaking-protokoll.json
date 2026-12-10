@@ -2759,5 +2759,17 @@
   ],
   "berlin": 0,
   "bund": 9
+ },
+ {
+  "zeit": "2026-12-10T17:20:37+00:00",
+  "titel": "Berlin-Mitte: Verein reicht Petition für Erhalt von NS-Bunker ein",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
