@@ -2905,5 +2905,24 @@
   ],
   "berlin": 0,
   "bund": 10
+ },
+ {
+  "zeit": "2026-12-10T22:50:39+00:00",
+  "titel": "Angespanntes Treffen in Berlin: Ministerpräsidenten zeigen Einigkeit - Sachsen-Anhalt grenzt sich ab",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutsche Welle",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 10
  }
 ]
