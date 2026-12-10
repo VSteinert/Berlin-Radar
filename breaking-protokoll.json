@@ -2666,5 +2666,24 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-10T14:40:35+00:00",
+  "titel": "Woidke: „Die AfD will Brandenburg zum Atomklo machen“",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Berliner Verlag",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 10
  }
 ]
