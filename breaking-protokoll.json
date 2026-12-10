@@ -2789,5 +2789,23 @@
   ],
   "berlin": 0,
   "bund": 9
+ },
+ {
+  "zeit": "2026-12-10T18:10:38+00:00",
+  "titel": "Ministerpräsidentenkonferenz: »Streitige« Diskussion zwischen Merz und Siegmund über Ukrainehilfen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 9
  }
 ]
