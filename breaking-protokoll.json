@@ -2705,5 +2705,23 @@
   ],
   "berlin": 0,
   "bund": 11
+ },
+ {
+  "zeit": "2026-12-10T15:00:35+00:00",
+  "titel": "Berlin - Ministerpräsidentenkonferenz: Länder schließen Zusammenarbeit mit AfD-Regierung Sachsen-Anhalts aus",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Berliner Verlag",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 9
  }
 ]
