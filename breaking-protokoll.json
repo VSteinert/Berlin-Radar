@@ -2502,5 +2502,23 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-10T08:40:36+00:00",
+  "titel": "AfD-Regierung in Sachsen-Anhalt - Schuster: \"Jüdische Gemeinden sorgen sich um Schutz und Unterstützung\"",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutschlandradio",
+   "FAZ",
+   "Funke",
+   "Holtzbrinck/DvH",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 8
  }
 ]
