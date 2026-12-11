@@ -2924,5 +2924,23 @@
   ],
   "berlin": 0,
   "bund": 10
+ },
+ {
+  "zeit": "2026-12-11T05:00:34+00:00",
+  "titel": "Ministerpräsidentenkonferenz in Berlin: Das erste Treffen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutsche Welle",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 9
  }
 ]
