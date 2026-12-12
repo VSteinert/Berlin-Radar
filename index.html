@@ -80,6 +80,11 @@
   .thema { background: var(--chip); color: var(--ink); font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-right: 6px; }
   #auswahl-hinweis { font-size: 12px; color: var(--dim); padding: 0 0 8px; }
   .fw { background: #b07a00; color: #fff; font-weight: 700; font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-right: 6px; letter-spacing: .03em; }
+  .zeuge { border: 1px dashed var(--dim); color: var(--dim); font-size: 11px; padding: 0 5px; border-radius: 4px; margin-right: 6px; letter-spacing: .03em; }
+  .haeufung { background: #b07a00; color: #fff; font-weight: 700; font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-right: 6px; letter-spacing: .03em; }
+  .beispiele { margin-top: 4px; padding-left: 10px; border-left: 2px solid var(--line); }
+  .beispiele a { color: var(--dim); font-weight: 400; display: block; font-size: 13px; margin: 2px 0; }
+  .erklaerung { color: var(--dim); font-size: 13px; margin: -2px 0 6px; }
   .plus { border: 1px solid var(--line); color: var(--dim); font-size: 11px; padding: 0 5px; border-radius: 4px; margin-right: 6px; }
   .schalter { background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
   .eil { background: var(--accent); color: #fff; font-weight: 700; font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-right: 6px; letter-spacing: .05em; }
@@ -118,9 +123,10 @@
   <div id="inhalt"></div>
   <footer>
     Schlagzeilen und Links aus den öffentlichen Nachrichten-Feeds der genannten Quellen. Die Texte stehen bei den Quellen.
-    Privates Lernprojekt, keine Einnahmen. Die Schlagzeilen werden etwa alle 10 Minuten neu eingesammelt.
+    Privates Lernprojekt, keine Einnahmen. Die Schlagzeilen werden etwa alle 5 bis 10 Minuten neu eingesammelt.
     Breaking zeigt nur Berlin-Themen: amtliche Warnungen für Berlin, oder Themen, über die mindestens vier unabhängige Redaktionen berichten, davon zwei aus Berlin und zwei bundesweite. Medien desselben Verlags und übernommene Agenturmeldungen zählen jeweils nur einmal. Verlinkt wird, wenn möglich, die Primärquelle. Ein Breaking-Thema bleibt stehen, bis das nächste auslöst.
     „Amtlich“ zeigt die Berliner Primärquellen: Polizei, Feuerwehr, Bundespolizei, Senat, Warnungen.
+    „Augenzeugen“ zeigt unbestätigte Beiträge von Bluesky und Mastodon, in denen Menschen in Berlin von Knall, Rauch, Sirenen, Stromausfall und Ähnlichem berichten. Sie fließen nie in Breaking ein.
     Artikel hinter einer Bezahlschranke sind ausgeblendet, soweit sie erkannt werden. <button class="schalter" id="plus-schalter" type="button">Bezahl-Artikel einblenden</button>
     Die Themen-Reiter werden per Stichwort aus allen Quellen gefüllt, einzelne Fehltreffer sind möglich.
   </footer>
@@ -218,6 +224,8 @@
     if (m.warnung) { var e = document.createElement("span"); e.className = "eil"; e.textContent = "WARNUNG"; meta.appendChild(e); }
     if (m.breaking) { var bk = document.createElement("span"); bk.className = "eil"; bk.textContent = "BREAKING"; meta.appendChild(bk); }
     if (m.fruehwarnung) { var fw = document.createElement("span"); fw.className = "fw"; fw.textContent = "FRÜHWARNUNG · " + m.redaktionen + " Redaktionen in " + m.minuten + " Min"; meta.appendChild(fw); }
+    if (m.haeufung) { var hf = document.createElement("span"); hf.className = "haeufung"; hf.textContent = "HÄUFUNG · " + m.leute + " Leute in " + m.minuten + " Min"; meta.appendChild(hf); }
+    if (m.unbestaetigt && !m.haeufung) { var ub = document.createElement("span"); ub.className = "zeuge"; ub.textContent = "unbestätigt"; meta.appendChild(ub); }
     if (m.top) { var tp = document.createElement("span"); tp.className = "plus"; tp.textContent = "Top-Thema, keine Eilmeldung"; meta.appendChild(tp); }
     if (m.plus) { var pl = document.createElement("span"); pl.className = "plus"; pl.textContent = "Bezahl-Artikel"; meta.appendChild(pl); }
     var text = m.quelle + " · " + (m.gesehen ? "gesehen " : "") + vor(jetzt - d.getTime()) + " · " + uhr(d) + " Uhr";
@@ -230,6 +238,16 @@
       meta.appendChild(bs);
     }
     li.appendChild(link); li.appendChild(meta);
+    if (Array.isArray(m.beispiele) && m.beispiele.length) {
+      var bsp = document.createElement("div"); bsp.className = "beispiele";
+      m.beispiele.forEach(function (b) {
+        if (typeof b.link !== "string" || b.link.indexOf("https://") !== 0) return;
+        var x = document.createElement("a"); x.href = b.link; x.target = "_blank"; x.rel = "noopener";
+        x.textContent = "„" + b.titel + "“ · " + b.quelle;
+        bsp.appendChild(x);
+      });
+      li.appendChild(bsp);
+    }
     var auch = (m.auch || []).filter(function (a) { return mitPlus || !a.plus; });
     if (auch.length) {
       var ab = document.createElement("div"); ab.className = "meta auch";
@@ -328,12 +346,17 @@
       (daten.rubriken || []).forEach(function (r) {
         if (tab !== "start" && tab !== r.id) return;
         var liste = sichtbar(r);
-        if (r.id !== "breaking") liste = sortiere(liste);  // Breaking hat eine feste Reihenfolge
+        if (r.id !== "breaking" && r.id !== "augenzeugen") liste = sortiere(liste);  // feste Reihenfolge: Breaking, Haeufungen oben
         var sec = document.createElement("section"); sec.className = r.id === "breaking" ? "breaking" : "";
         var h = document.createElement("h2");
         h.textContent = r.name + (tab === "start" ? "" : " · " + liste.length + " Meldungen");
         sec.appendChild(h);
-        if (!liste.length) leerHinweis(sec, "Gerade keine Meldungen zu diesem Thema.");
+        if (r.id === "augenzeugen") {
+          var erk = document.createElement("div"); erk.className = "erklaerung";
+          erk.textContent = "Unbestätigte Beiträge von Bluesky und Mastodon, keine Presse und keine Behörden. Melden 3 oder mehr Leute dasselbe in kurzer Zeit, steht oben eine Häufung.";
+          sec.appendChild(erk);
+        }
+        if (!liste.length) leerHinweis(sec, r.id === "augenzeugen" ? "Gerade meldet niemand etwas Auffälliges." : "Gerade keine Meldungen zu diesem Thema.");
         var ul = document.createElement("ul");
         var grenze = (tab === "start" && r.id !== "breaking") ? VORSCHAU : liste.length;
         liste.slice(0, grenze).forEach(function (m) { ul.appendChild(meldungZeile(m, jetzt, frisch)); });

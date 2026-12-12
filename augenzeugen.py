@@ -1,0 +1,268 @@
+"""BERLIN-RADAR: Augenzeugen-Meldungen aus Bluesky und Mastodon.
+
+Hier steht nichts Bestaetigtes. Gesucht werden Beitraege von Menschen in Berlin, die gerade
+etwas Ungewoehnliches hoeren oder sehen (Knall, Rauch, Sirenen, Hubschrauber, Stromausfall ...).
+Schreiben mehrere verschiedene Leute in kurzer Zeit ueber dasselbe, entsteht oben eine "Haeufung".
+
+- Bluesky: Die Suche braucht eine Anmeldung. Liegen bei GitHub die Geheimnisse BSKY_HANDLE und
+  BSKY_APP_PASSWORD, meldet sich das Skript damit an. Sonst wird ein Umweg ohne Anmeldung versucht,
+  der jederzeit wegfallen kann.
+- Mastodon: Die oertliche Zeitleiste von berlin.social und der Hashtag #berlin gehen ohne Konto.
+- Reddit sperrt Abrufe von GitHub aus (Test vom 12.12.2026: 403/429), deshalb fehlt es hier.
+"""
+import html as _html
+import json
+import os
+import re
+import urllib.parse
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+KOPF = {"User-Agent": "Mozilla/5.0 (compatible; Berlin-Radar/1.0; privates Lernprojekt)"}
+
+# Woerter, die auf ein Live-Ereignis hindeuten. * = beliebige Endung.
+SIGNALE = {
+    "Knall": ["knall*", "geknallt", "gerumst", "rums", "wumms", "bang*", "boom"],
+    "Explosion": ["explosion*", "explodiert*", "detonation*", "verpuffung"],
+    "Rauch": ["rauchwolke*", "rauchsäule*", "qualm*", "smoke"],
+    "Brand": ["brand", "brennt", "brennen", "großbrand", "feuer", "flammen", "fire"],
+    "Sirenen": ["sirene*", "martinshorn", "blaulicht", "sirens"],
+    "Hubschrauber": ["hubschrauber*", "helikopter*", "heli", "helicopter*"],
+    "Schüsse": ["schüsse", "schuss", "geschossen", "schießerei", "gunshot*", "shots"],
+    "Polizeieinsatz": ["polizeieinsatz", "großeinsatz", "polizeiaufgebot", "absperrung", "abgesperrt", "evakuiert*", "evakuierung"],
+    "Stromausfall": ["stromausfall", "kein strom", "blackout", "power outage", "power cut"],
+    "Gasgeruch": ["gasgeruch", "riecht nach gas", "gas leak"],
+    "Erschütterung": ["erschütterung", "vibriert", "erdbeben", "beben"],
+}
+# Wer so fragt, hat meist gerade selbst etwas mitbekommen
+FRAGEN = ["was war das", "hat jemand", "habt ihr", "wer weiß", "weiß jemand", "anyone know", "anyone hear",
+          "what was that", "did anyone", "gerade eben", "grade eben", "eben gerade", "gerade ein", "grad ein"]
+
+BEZIRKE = ["Mitte", "Wedding", "Moabit", "Tiergarten", "Friedrichshain", "Kreuzberg", "Pankow", "Prenzlauer Berg",
+           "Weißensee", "Charlottenburg", "Wilmersdorf", "Spandau", "Steglitz", "Zehlendorf", "Tempelhof",
+           "Schöneberg", "Neukölln", "Treptow", "Köpenick", "Marzahn", "Hellersdorf", "Lichtenberg", "Reinickendorf",
+           "Tegel", "Siemensstadt", "Wannsee", "Grunewald", "Westend", "Friedenau", "Lichterfelde", "Mariendorf",
+           "Britz", "Rudow", "Adlershof", "Hohenschönhausen", "Gesundbrunnen", "Alexanderplatz", "Ku'damm",
+           "Kudamm", "Westhafen", "Jungfernheide", "Halensee", "Ruhleben", "Haselhorst", "Gatow", "Kladow"]
+
+# Bluesky-Suchen: jeweils Berlin + Signalwort, neueste zuerst
+BSKY_SUCHEN = ["Berlin Knall", "Berlin Explosion", "Berlin Rauch", "Berlin Feuer", "Berlin brennt",
+               "Berlin Sirenen", "Berlin Hubschrauber", "Berlin Stromausfall", "Berlin Polizei Einsatz",
+               "Berlin Schüsse", "Berlin explosion loud", "Berlin \"was war das\""]
+
+MASTODON = [
+    ("berlin.social", "https://berlin.social/api/v1/timelines/public?local=true&limit=40", True),
+    ("berlin.social", "https://berlin.social/api/v1/timelines/tag/berlin?limit=40", False),
+    ("mastodon.social", "https://mastodon.social/api/v1/timelines/tag/berlin?limit=40", False),
+]
+
+FENSTER_STUNDEN = 6          # so lange bleibt ein Beitrag im Reiter
+HAEUFUNG_MINUTEN = 20        # Zeitfenster fuer eine Haeufung
+HAEUFUNG_LEUTE = 3           # so viele verschiedene Leute muessen es sein
+
+
+def _hole(url, kopf=None, daten=None):
+    k = dict(KOPF)
+    k.update(kopf or {})
+    if daten is not None:
+        daten = json.dumps(daten).encode()
+        k["Content-Type"] = "application/json"
+    anfrage = urllib.request.Request(url, headers=k, data=daten)
+    with urllib.request.urlopen(anfrage, timeout=20) as antwort:
+        return json.loads(antwort.read())
+
+
+def _muster(wort):
+    w = re.escape(wort.lower()).replace(r"\*", r"\w*")
+    return re.compile(r"(?<!\w)" + w + r"(?!\w)")
+
+
+_SIGNAL_MUSTER = {thema: [_muster(w) for w in woerter] for thema, woerter in SIGNALE.items()}
+_BEZIRK_MUSTER = [(b, re.compile(r"(?<!\w)" + re.escape(b.lower()) + r"(?!\w)")) for b in BEZIRKE]
+# Feuerwerk, Feuerwehr-Uebung usw. sind keine Augenzeugen-Signale fuer "Brand"
+_FEHLTREFFER = re.compile(r"feuerwerk|silvester|böller|feuerzeug|lagerfeuer|kaminfeuer|on fire|fire ?fox|"
+                          r"brandenburg|brandneu|brand new|fireworks", re.I)
+
+
+def themen_von(text):
+    t = text.lower()
+    gefunden = [thema for thema, muster in _SIGNAL_MUSTER.items() if any(m.search(t) for m in muster)]
+    if _FEHLTREFFER.search(t):
+        gefunden = [g for g in gefunden if g not in ("Brand", "Knall", "Explosion")]
+    return gefunden
+
+
+def orte_von(text):
+    t = text.lower()
+    return [b for b, m in _BEZIRK_MUSTER if m.search(t)]
+
+
+def _zeit(roh):
+    try:
+        return datetime.fromisoformat(roh.replace("Z", "+00:00")).astimezone(timezone.utc)
+    except (ValueError, AttributeError):
+        return None
+
+
+def _text_kuerzen(text, laenge=220):
+    text = re.sub(r"\s+", " ", text).strip()
+    return text if len(text) <= laenge else text[:laenge - 1].rsplit(" ", 1)[0] + " …"
+
+
+# ---------- Bluesky ----------
+
+def bluesky(seit, protokoll):
+    handle, passwort = os.environ.get("BSKY_HANDLE", "").strip(), os.environ.get("BSKY_APP_PASSWORD", "").strip()
+    kopf, basis = {}, "https://api.bsky.app/xrpc/app.bsky.feed.searchposts"  # Umweg ohne Anmeldung
+    if handle and passwort:
+        try:
+            sitzung = _hole("https://bsky.social/xrpc/com.atproto.server.createSession",
+                            daten={"identifier": handle.lstrip("@"), "password": passwort})
+            kopf = {"Authorization": "Bearer " + sitzung["accessJwt"]}
+            basis = "https://bsky.social/xrpc/app.bsky.feed.searchPosts"
+            protokoll.append("Bluesky: angemeldet")
+        except Exception as e:
+            protokoll.append(f"Bluesky: Anmeldung fehlgeschlagen ({e}), versuche ohne")
+    else:
+        protokoll.append("Bluesky: keine Zugangsdaten, versuche ohne Anmeldung")
+
+    beitraege, fehler = [], 0
+    for suche in BSKY_SUCHEN:
+        q = urllib.parse.urlencode({"q": suche, "sort": "latest", "limit": 50,
+                                    "since": seit.strftime("%Y-%m-%dT%H:%M:%SZ")})
+        try:
+            antwort = _hole(basis + "?" + q, kopf)
+        except Exception as e:
+            fehler += 1
+            if fehler == 1:
+                protokoll.append(f"Bluesky-Suche fehlgeschlagen: {e}")
+            continue
+        for p in antwort.get("posts", []):
+            rec = p.get("record") or {}
+            text = rec.get("text") or ""
+            emb = (p.get("embed") or {}).get("$type", "")
+            if "external" in emb:  # Beitraege mit Artikel-Link sind fast immer Presse, keine Augenzeugen
+                continue
+            autor = (p.get("author") or {}).get("handle", "")
+            rkey = p.get("uri", "").rsplit("/", 1)[-1]
+            if not autor or not rkey:
+                continue
+            beitraege.append({"text": text, "autor": autor, "zeit": _zeit(rec.get("createdAt") or p.get("indexedAt")),
+                              "link": f"https://bsky.app/profile/{autor}/post/{rkey}", "netz": "Bluesky",
+                              "berlin_sicher": True})  # die Suche enthaelt "Berlin"
+    protokoll.append(f"Bluesky: {len(beitraege)} Treffer aus {len(BSKY_SUCHEN) - fehler} Suchen")
+    return beitraege, fehler == len(BSKY_SUCHEN)
+
+
+# ---------- Mastodon ----------
+
+def mastodon(protokoll):
+    beitraege, ausfaelle = [], 0
+    for name, url, oertlich in MASTODON:
+        try:
+            liste = _hole(url)
+        except Exception as e:
+            ausfaelle += 1
+            protokoll.append(f"Mastodon {name}: {e}")
+            continue
+        for s in liste:
+            if s.get("reblog") or s.get("card"):  # geteilte Beitraege und Artikel-Links auslassen
+                continue
+            text = re.sub(r"<br\s*/?>|</p>", " ", s.get("content") or "")
+            text = re.sub(r"<[^>]+>", "", text)
+            text = _html.unescape(text)
+            konto = (s.get("account") or {}).get("acct", "")
+            if "@" not in konto:
+                konto += "@" + name
+            beitraege.append({"text": text, "autor": konto, "zeit": _zeit(s.get("created_at")),
+                              "link": s.get("url") or s.get("uri"), "netz": "Mastodon",
+                              "berlin_sicher": oertlich or "#berlin" in text.lower()})
+    protokoll.append(f"Mastodon: {len(beitraege)} Beitraege gelesen")
+    return beitraege, ausfaelle == len(MASTODON)
+
+
+# ---------- Zusammenfuehren ----------
+
+def augenzeugen(alt_meldungen, jetzt):
+    """Gibt (meldungen, protokoll, fehler) zurueck. Meldungen: erst Haeufungen, dann Einzelbeitraege."""
+    protokoll, fehler = [], []
+    seit = jetzt - timedelta(hours=FENSTER_STUNDEN)
+    roh, bs_aus = bluesky(seit, protokoll)
+    m_roh, ma_aus = mastodon(protokoll)
+    roh += m_roh
+    if bs_aus:
+        fehler.append({"rubrik": "Augenzeugen", "quelle": "Bluesky", "grund": "Suche nicht erreichbar"})
+    if ma_aus:
+        fehler.append({"rubrik": "Augenzeugen", "quelle": "Mastodon", "grund": "nicht erreichbar"})
+
+    neu, gesehen = [], set()
+    for b in roh:
+        if not b["zeit"] or b["zeit"] < seit or not b["link"] or b["link"] in gesehen:
+            continue
+        themen = themen_von(b["text"])
+        if not themen:
+            continue
+        orte = orte_von(b["text"])
+        if not (b["berlin_sicher"] or orte or "berlin" in b["text"].lower()):
+            continue
+        frage = any(f in b["text"].lower() for f in FRAGEN)
+        gesehen.add(b["link"])
+        neu.append({"titel": _text_kuerzen(b["text"]), "quelle": f"{b['netz']} · @{b['autor']}",
+                    "link": b["link"], "zeit": min(b["zeit"], jetzt).isoformat(timespec="seconds"),
+                    "unbestaetigt": True, "signale": themen, "orte": orte,
+                    **({"frage": True} if frage else {}), "_autor": b["autor"]})
+
+    # Faellt eine Quelle aus, bleiben ihre Beitraege vom letzten Lauf stehen
+    for m in alt_meldungen:
+        if m.get("haeufung") or m["link"] in gesehen:
+            continue
+        netz = m.get("quelle", "").split(" ·")[0]
+        if (netz == "Bluesky" and bs_aus) or (netz == "Mastodon" and ma_aus):
+            if datetime.fromisoformat(m["zeit"]) >= seit:
+                m = dict(m)
+                m["_autor"] = m["quelle"].split("@", 1)[-1]
+                neu.append(m)
+                gesehen.add(m["link"])
+
+    neu.sort(key=lambda m: m["zeit"], reverse=True)
+    haeufungen = haeufungen_finden(neu, jetzt)
+    protokoll.append(f"Augenzeugen: {len(neu)} Beitraege, {len(haeufungen)} Haeufungen")
+    return haeufungen + neu[:40], protokoll, fehler
+
+
+def haeufungen_finden(beitraege, jetzt):
+    """Mindestens HAEUFUNG_LEUTE verschiedene Leute schreiben innerhalb von HAEUFUNG_MINUTEN ueber dasselbe Signal."""
+    ergebnis, benutzt = [], set()
+    fenster = timedelta(minutes=HAEUFUNG_MINUTEN)
+    for thema in SIGNALE:
+        passende = sorted((b for b in beitraege if thema in b.get("signale", [])), key=lambda b: b["zeit"])
+        beste = None
+        for i, start in enumerate(passende):
+            t0 = datetime.fromisoformat(start["zeit"])
+            gruppe = [b for b in passende[i:] if datetime.fromisoformat(b["zeit"]) - t0 <= fenster]
+            leute = {b["_autor"] for b in gruppe}
+            if len(leute) >= HAEUFUNG_LEUTE and (beste is None or len(leute) > beste[0]):
+                beste = (len(leute), gruppe)
+        if not beste:
+            continue
+        anzahl, gruppe = beste
+        if all(b["link"] in benutzt for b in gruppe):
+            continue  # dieselben Beitraege schon unter einem anderen Signal gezaehlt
+        benutzt.update(b["link"] for b in gruppe)
+        orte = {}
+        for b in gruppe:
+            for o in b.get("orte", []):
+                orte[o] = orte.get(o, 0) + 1
+        ort_text = (" · vor allem " + ", ".join(sorted(orte, key=orte.get, reverse=True)[:3])) if orte else ""
+        erste = datetime.fromisoformat(gruppe[0]["zeit"])
+        letzte = datetime.fromisoformat(gruppe[-1]["zeit"])
+        minuten = max(1, round((letzte - erste).total_seconds() / 60))
+        ergebnis.append({
+            "titel": f"{anzahl} Leute melden „{thema}“ in Berlin innerhalb von {minuten} Min{ort_text}",
+            "quelle": "Augenzeugen-Häufung", "link": gruppe[-1]["link"],
+            "zeit": gruppe[-1]["zeit"], "seit": gruppe[0]["zeit"],
+            "haeufung": True, "unbestaetigt": True, "leute": anzahl, "minuten": minuten,
+            "beispiele": [{"titel": b["titel"][:140], "link": b["link"], "quelle": b["quelle"]} for b in gruppe[-4:]],
+        })
+    ergebnis.sort(key=lambda h: h["zeit"], reverse=True)
+    return ergebnis
