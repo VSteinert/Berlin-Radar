@@ -1,0 +1,24 @@
+name: Test Augenzeugen-Quellen
+on:
+  push:
+    branches: [test-quellen]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          UA="Mozilla/5.0 (compatible; Berlin-Radar/1.0; privates Lernprojekt)"
+          for u in \
+            "https://www.reddit.com/r/berlin/new/.rss" \
+            "https://www.reddit.com/r/berlin/new.json?limit=5" \
+            "https://old.reddit.com/r/berlin/new/.rss" \
+            "https://www.reddit.com/r/berlin/search.rss?q=knall&sort=new&restrict_sr=on" \
+            "https://public.api.bsky.app/xrpc/app.bsky.feed.searchPosts?q=Berlin&limit=3" \
+            "https://api.bsky.app/xrpc/app.bsky.feed.searchposts?q=Berlin&limit=3" \
+            "https://berlin.social/api/v1/timelines/tag/berlin?limit=3" \
+            "https://mastodon.social/api/v1/timelines/tag/berlin?limit=3" \
+            "https://berlin.social/api/v1/timelines/public?local=true&limit=3" \
+            "https://chaos.social/api/v1/timelines/tag/berlin?limit=3" ; do
+            code=$(curl -s -m 20 -o out -w "%{http_code}" -A "$UA" "$u")
+            echo "=== $code $u"; head -c 400 out; echo
+          done
