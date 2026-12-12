@@ -3080,5 +3080,30 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-12T15:40:34+00:00",
+  "titel": "Protest gegen AfD: Tausende Teilnehmer in Berlin und Brandenburg",
+  "ausgeloest": true,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "Funke",
+   "Spiegel",
+   "Süddeutsche"
+  ]
+ },
+ {
+  "zeit": "2026-12-12T15:40:34+00:00",
+  "titel": "Berlin: Daher stammen die Knallgeräusche",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Spiegel"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
