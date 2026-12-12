@@ -2966,5 +2966,17 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-12T08:10:33+00:00",
+  "titel": "Großbrand in Tegel: Feuer in Lagerhalle hält Berliner Feuerwehr in Atem",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
