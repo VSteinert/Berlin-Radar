@@ -3150,5 +3150,17 @@
   ],
   "berlin": 1,
   "bund": 10
+ },
+ {
+  "zeit": "2026-12-12T18:30:34+00:00",
+  "titel": "Liveblog Nahost: Botschafter Ron Prosor wechselt von Deutschland in die USA",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "FAZ",
+   "RTL"
+  ],
+  "berlin": 0,
+  "bund": 3
  }
 ]
