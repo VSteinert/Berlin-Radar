@@ -601,18 +601,19 @@ def main():
     breaking = breaking_berechnen(plan, pool, amtlich, jetzt)
     amtlich_berlin = [m for m in amtlich if m.get("_berlin")]
     rubriken.insert(0, {"id": "amtlich", "name": "Amtlich", "meldungen": amtlich_berlin[:maximal]})
-    # Augenzeugen (Bluesky, Mastodon): unbestaetigt, getrennt von Breaking und Amtlich
+    # Live aus dem Netz (Bluesky, Mastodon): unbestaetigt, getrennt von Breaking und Amtlich
     try:
-        from augenzeugen import augenzeugen
-        zeugen, zeugen_protokoll, zeugen_fehler = augenzeugen(alt_rubriken.get("augenzeugen", []), jetzt)
-        fehler.extend(zeugen_fehler)
-        for zeile in zeugen_protokoll:
+        from live_netz import live_aus_dem_netz
+        alt_live = alt_rubriken.get("live", alt_rubriken.get("augenzeugen", []))
+        live, live_protokoll, live_fehler = live_aus_dem_netz(alt_live, jetzt)
+        fehler.extend(live_fehler)
+        for zeile in live_protokoll:
             print(zeile)
     except Exception as e:  # ein Fehler hier darf den Rest der Seite nie aufhalten
-        print("FEHLER Augenzeugen", e, file=sys.stderr)
-        zeugen = alt_rubriken.get("augenzeugen", [])
-        fehler.append({"rubrik": "Augenzeugen", "quelle": "alle", "grund": str(e)[:200]})
-    rubriken.insert(1, {"id": "augenzeugen", "name": "Augenzeugen", "meldungen": zeugen})
+        print("FEHLER Live aus dem Netz", e, file=sys.stderr)
+        live = alt_rubriken.get("live", [])
+        fehler.append({"rubrik": "Live aus dem Netz", "quelle": "alle", "grund": str(e)[:200]})
+    rubriken.insert(1, {"id": "live", "name": "Live aus dem Netz", "meldungen": live})
     rubriken.insert(0, {"id": "breaking", "name": "Breaking", "meldungen": breaking})
 
     # 6. Bezahlschranken erkennen. Viele Verlage schreiben in ihre Seiten fuer Suchmaschinen,
@@ -652,7 +653,7 @@ def main():
 
     # 7. Gleiche Geschichten in einer Liste zu einem Eintrag buendeln (nicht in Breaking und Amtlich)
     for r in rubriken:
-        if r["id"] not in ("breaking", "amtlich", "augenzeugen"):
+        if r["id"] not in ("breaking", "amtlich", "live"):
             vorher = len(r["meldungen"])
             r["meldungen"] = buendeln(r["meldungen"], plan.get("buendeln_schwelle", 0.5))
             if vorher != len(r["meldungen"]):

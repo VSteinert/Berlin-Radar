@@ -1,4 +1,4 @@
-"""BERLIN-RADAR: Augenzeugen-Meldungen aus Bluesky und Mastodon.
+"""BERLIN-RADAR: Reiter "Live aus dem Netz" – Beitraege aus Bluesky und Mastodon.
 
 Hier steht nichts Bestaetigtes. Gesucht werden Beitraege von Menschen in Berlin, die gerade
 etwas Ungewoehnliches hoeren oder sehen (Knall, Rauch, Sirenen, Hubschrauber, Stromausfall ...).
@@ -56,6 +56,10 @@ MASTODON = [
     ("mastodon.social", "https://mastodon.social/api/v1/timelines/tag/berlin?limit=40", False),
 ]
 
+# Nachrichten-Bots und Presse-Konten sind keine Live-Beobachtungen
+_BOT_NAME = re.compile(r"news|bot|ticker|feed|headline|presse|zeitung|rss", re.I)
+_LINK = re.compile(r"https?://|www\.|\b[a-z0-9-]+\.(de|com|net|org)\b", re.I)
+
 FENSTER_STUNDEN = 6          # so lange bleibt ein Beitrag im Reiter
 HAEUFUNG_MINUTEN = 20        # Zeitfenster fuer eine Haeufung
 HAEUFUNG_LEUTE = 3           # so viele verschiedene Leute muessen es sein
@@ -79,7 +83,7 @@ def _muster(wort):
 
 _SIGNAL_MUSTER = {thema: [_muster(w) for w in woerter] for thema, woerter in SIGNALE.items()}
 _BEZIRK_MUSTER = [(b, re.compile(r"(?<!\w)" + re.escape(b.lower()) + r"(?!\w)")) for b in BEZIRKE]
-# Feuerwerk, Feuerwehr-Uebung usw. sind keine Augenzeugen-Signale fuer "Brand"
+# Feuerwerk, Feuerwehr-Uebung usw. sind keine Signale fuer "Brand"
 _FEHLTREFFER = re.compile(r"feuerwerk|silvester|böller|feuerzeug|lagerfeuer|kaminfeuer|on fire|fire ?fox|"
                           r"brandenburg|brandneu|brand new|fireworks", re.I)
 
@@ -141,9 +145,11 @@ def bluesky(seit, protokoll):
             rec = p.get("record") or {}
             text = rec.get("text") or ""
             emb = (p.get("embed") or {}).get("$type", "")
-            if "external" in emb:  # Beitraege mit Artikel-Link sind fast immer Presse, keine Augenzeugen
+            if "external" in emb:  # Beitraege mit Artikel-Link sind fast immer Presse
                 continue
             autor = (p.get("author") or {}).get("handle", "")
+            if (p.get("author") or {}).get("labels") and any(l.get("val") == "bot" for l in p["author"]["labels"]):
+                continue
             rkey = p.get("uri", "").rsplit("/", 1)[-1]
             if not autor or not rkey:
                 continue
@@ -166,8 +172,8 @@ def mastodon(protokoll):
             protokoll.append(f"Mastodon {name}: {e}")
             continue
         for s in liste:
-            if s.get("reblog") or s.get("card"):  # geteilte Beitraege und Artikel-Links auslassen
-                continue
+            if s.get("reblog") or s.get("card") or (s.get("account") or {}).get("bot"):
+                continue  # geteilte Beitraege, Artikel-Links und Bots auslassen
             text = re.sub(r"<br\s*/?>|</p>", " ", s.get("content") or "")
             text = re.sub(r"<[^>]+>", "", text)
             text = _html.unescape(text)
@@ -183,7 +189,7 @@ def mastodon(protokoll):
 
 # ---------- Zusammenfuehren ----------
 
-def augenzeugen(alt_meldungen, jetzt):
+def live_aus_dem_netz(alt_meldungen, jetzt):
     """Gibt (meldungen, protokoll, fehler) zurueck. Meldungen: erst Haeufungen, dann Einzelbeitraege."""
     protokoll, fehler = [], []
     seit = jetzt - timedelta(hours=FENSTER_STUNDEN)
@@ -191,14 +197,20 @@ def augenzeugen(alt_meldungen, jetzt):
     m_roh, ma_aus = mastodon(protokoll)
     roh += m_roh
     if bs_aus:
-        fehler.append({"rubrik": "Augenzeugen", "quelle": "Bluesky", "grund": "Suche nicht erreichbar"})
+        fehler.append({"rubrik": "Live aus dem Netz", "quelle": "Bluesky", "grund": "Suche nicht erreichbar"})
     if ma_aus:
-        fehler.append({"rubrik": "Augenzeugen", "quelle": "Mastodon", "grund": "nicht erreichbar"})
+        fehler.append({"rubrik": "Live aus dem Netz", "quelle": "Mastodon", "grund": "nicht erreichbar"})
 
-    neu, gesehen = [], set()
+    neu, gesehen, texte = [], set(), set()
     for b in roh:
         if not b["zeit"] or b["zeit"] < seit or not b["link"] or b["link"] in gesehen:
             continue
+        if _BOT_NAME.search(b["autor"]) or _LINK.search(b["text"]):
+            continue  # Presse, Bots und geteilte Artikel
+        kern = re.sub(r"\W+", "", b["text"].lower())[:80]
+        if kern in texte:
+            continue  # derselbe Text von mehreren Konten
+        texte.add(kern)
         themen = themen_von(b["text"])
         if not themen:
             continue
@@ -226,7 +238,7 @@ def augenzeugen(alt_meldungen, jetzt):
 
     neu.sort(key=lambda m: m["zeit"], reverse=True)
     haeufungen = haeufungen_finden(neu, jetzt)
-    protokoll.append(f"Augenzeugen: {len(neu)} Beitraege, {len(haeufungen)} Haeufungen")
+    protokoll.append(f"Live aus dem Netz: {len(neu)} Beitraege, {len(haeufungen)} Haeufungen")
     return haeufungen + neu[:40], protokoll, fehler
 
 
@@ -259,7 +271,7 @@ def haeufungen_finden(beitraege, jetzt):
         minuten = max(1, round((letzte - erste).total_seconds() / 60))
         ergebnis.append({
             "titel": f"{anzahl} Leute melden „{thema}“ in Berlin innerhalb von {minuten} Min{ort_text}",
-            "quelle": "Augenzeugen-Häufung", "link": gruppe[-1]["link"],
+            "quelle": "Häufung im Netz", "link": gruppe[-1]["link"],
             "zeit": gruppe[-1]["zeit"], "seit": gruppe[0]["zeit"],
             "haeufung": True, "unbestaetigt": True, "leute": anzahl, "minuten": minuten,
             "beispiele": [{"titel": b["titel"][:140], "link": b["link"], "quelle": b["quelle"]} for b in gruppe[-4:]],

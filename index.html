@@ -126,7 +126,7 @@
     Privates Lernprojekt, keine Einnahmen. Die Schlagzeilen werden etwa alle 5 bis 10 Minuten neu eingesammelt.
     Breaking zeigt nur Berlin-Themen: amtliche Warnungen für Berlin, oder Themen, über die mindestens vier unabhängige Redaktionen berichten, davon zwei aus Berlin und zwei bundesweite. Medien desselben Verlags und übernommene Agenturmeldungen zählen jeweils nur einmal. Verlinkt wird, wenn möglich, die Primärquelle. Ein Breaking-Thema bleibt stehen, bis das nächste auslöst.
     „Amtlich“ zeigt die Berliner Primärquellen: Polizei, Feuerwehr, Bundespolizei, Senat, Warnungen.
-    „Augenzeugen“ zeigt unbestätigte Beiträge von Bluesky und Mastodon, in denen Menschen in Berlin von Knall, Rauch, Sirenen, Stromausfall und Ähnlichem berichten. Sie fließen nie in Breaking ein.
+    „Live aus dem Netz“ zeigt unbestätigte Beiträge von Bluesky und Mastodon, in denen Menschen in Berlin von Knall, Rauch, Sirenen, Stromausfall und Ähnlichem berichten. Sie fließen nie in Breaking ein.
     Artikel hinter einer Bezahlschranke sind ausgeblendet, soweit sie erkannt werden. <button class="schalter" id="plus-schalter" type="button">Bezahl-Artikel einblenden</button>
     Die Themen-Reiter werden per Stichwort aus allen Quellen gefüllt, einzelne Fehltreffer sind möglich.
   </footer>
@@ -346,17 +346,17 @@
       (daten.rubriken || []).forEach(function (r) {
         if (tab !== "start" && tab !== r.id) return;
         var liste = sichtbar(r);
-        if (r.id !== "breaking" && r.id !== "augenzeugen") liste = sortiere(liste);  // feste Reihenfolge: Breaking, Haeufungen oben
+        if (r.id !== "breaking" && r.id !== "live") liste = sortiere(liste);  // feste Reihenfolge: Breaking, Haeufungen oben
         var sec = document.createElement("section"); sec.className = r.id === "breaking" ? "breaking" : "";
         var h = document.createElement("h2");
         h.textContent = r.name + (tab === "start" ? "" : " · " + liste.length + " Meldungen");
         sec.appendChild(h);
-        if (r.id === "augenzeugen") {
+        if (r.id === "live") {
           var erk = document.createElement("div"); erk.className = "erklaerung";
           erk.textContent = "Unbestätigte Beiträge von Bluesky und Mastodon, keine Presse und keine Behörden. Melden 3 oder mehr Leute dasselbe in kurzer Zeit, steht oben eine Häufung.";
           sec.appendChild(erk);
         }
-        if (!liste.length) leerHinweis(sec, r.id === "augenzeugen" ? "Gerade meldet niemand etwas Auffälliges." : "Gerade keine Meldungen zu diesem Thema.");
+        if (!liste.length) leerHinweis(sec, r.id === "live" ? "Gerade meldet niemand etwas Auffälliges." : "Gerade keine Meldungen zu diesem Thema.");
         var ul = document.createElement("ul");
         var grenze = (tab === "start" && r.id !== "breaking") ? VORSCHAU : liste.length;
         liste.slice(0, grenze).forEach(function (m) { ul.appendChild(meldungZeile(m, jetzt, frisch)); });
