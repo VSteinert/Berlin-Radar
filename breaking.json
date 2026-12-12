@@ -22,21 +22,6 @@
   "redaktionen": 11,
   "_woerter": [
    [
-    "bundesverfassungsgericht",
-    "bundesweit",
-    "demonstriert",
-    "forder",
-    "kaelt",
-    "kame",
-    "protest",
-    "pruefverfahr",
-    "rege",
-    "staedt",
-    "trotz",
-    "viel",
-    "zehntausend"
-   ],
-   [
     "angab",
     "anhalt",
     "bundesweit",
@@ -52,19 +37,19 @@
     "zehntausend"
    ],
    [
-    "anhalt",
-    "demonstration",
-    "demonstrier",
-    "gegang",
-    "mensch",
-    "ministerpraesident",
-    "partei",
+    "bundesverfassungsgericht",
+    "bundesweit",
+    "demonstriert",
+    "forder",
+    "kaelt",
+    "kame",
     "protest",
-    "regier",
-    "sachs",
+    "pruefverfahr",
+    "rege",
     "staedt",
-    "strass",
-    "wahl"
+    "trotz",
+    "viel",
+    "zehntausend"
    ],
    [
     "abwesenheit",
@@ -83,13 +68,6 @@
     "protestiert",
     "regier",
     "sachs"
-   ],
-   [
-    "anti",
-    "demonstration",
-    "demonstrier",
-    "mensch",
-    "tausend"
    ],
    [
     "anhalt",
@@ -162,24 +140,6 @@
     "zehntausend"
    ],
    [
-    "demonstration",
-    "eisig",
-    "friedlich",
-    "gehe",
-    "ihrem",
-    "mach",
-    "manch",
-    "mensch",
-    "muench",
-    "protestier",
-    "singend",
-    "strass",
-    "tausend",
-    "temperatur",
-    "unmut",
-    "wuetend"
-   ],
-   [
     "anhalt",
     "brandenburg",
     "bundesweit",
@@ -207,6 +167,64 @@
     "tausend",
     "verbot",
     "verbotsverfahr"
+   ],
+   [
+    "anhalt",
+    "bundesweit",
+    "demo",
+    "forder",
+    "gegang",
+    "meld",
+    "mensch",
+    "ministerpraesident",
+    "muench",
+    "pruef",
+    "sachs",
+    "staedt",
+    "strass",
+    "veranstalt",
+    "verbot",
+    "viel",
+    "weiter",
+    "zahlreich"
+   ],
+   [
+    "anhalt",
+    "bewertet",
+    "bundestagswahl",
+    "fast",
+    "insa",
+    "jeder",
+    "kanzl",
+    "ministerpraesident",
+    "naechst",
+    "politiker",
+    "rechnet",
+    "sachs",
+    "siegmund",
+    "ulrich",
+    "unterschiedlich",
+    "viert",
+    "wahl",
+    "westdeutschland"
+   ],
+   [
+    "anhalt",
+    "aufgeb",
+    "besorgt",
+    "demo",
+    "demonstrier",
+    "heimat",
+    "kampflo",
+    "mein",
+    "ministerpraesident",
+    "moecht",
+    "sachs",
+    "siegmund",
+    "tausend",
+    "teilnehm",
+    "ulrich",
+    "wahl"
    ]
   ],
   "seit": "2026-12-12T15:40:34+00:00"
