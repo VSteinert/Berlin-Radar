@@ -268,16 +268,35 @@ def live_aus_dem_netz(alt_meldungen, jetzt):
 
     knall = []
     try:
-        for e in lauterknall(jetzt, protokoll):
-            if e["zeit"] < seit or e["anzahl"] < LAUTERKNALL_AB:
+        roh_knall = sorted((e for e in lauterknall(jetzt, protokoll) if e["zeit"] >= seit), key=lambda e: e["zeit"])
+        # Meldungen aus mehreren Stadtteilen, die zeitlich zusammenhaengen (Luecke hoechstens 30 Min), sind ein Ereignis
+        gruppen = []
+        for e in roh_knall:
+            if gruppen and e["zeit"] - gruppen[-1][-1]["zeit"] <= timedelta(minutes=30):
+                gruppen[-1].append(e)
+            else:
+                gruppen.append([e])
+        for g in gruppen:
+            summe = sum(e["anzahl"] for e in g)
+            if summe < LAUTERKNALL_AB:
                 continue
-            art = "Knall, Ursache unklar" if e["art"].startswith("Unklar") else e["art"]
-            m = {"titel": f"{e['anzahl']} Meldungen: {art} · {e['ort']}"
-                          + (f" (Stärke {e['staerke']} von 10)" if e["staerke"] else ""),
-                 "quelle": "LauterKnall", "link": e["link"], "zeit": e["zeit"].isoformat(timespec="seconds"),
+            groesste = max(g, key=lambda e: e["anzahl"])
+            art = "Knall, Ursache unklar" if groesste["art"].startswith("Unklar") else groesste["art"]
+            orte = {}
+            for e in g:
+                if e["ort"] != "Berlin":
+                    orte[e["ort"]] = orte.get(e["ort"], 0) + e["anzahl"]
+            ort_text = ", ".join(sorted(orte, key=orte.get, reverse=True)[:4]) or "Berlin"
+            minuten = round((g[-1]["zeit"] - g[0]["zeit"]).total_seconds() / 60)
+            m = {"titel": f"{summe} Meldungen: {art} · {ort_text}"
+                          + (f" (Stärke {groesste['staerke']} von 10)" if groesste["staerke"] else ""),
+                 "quelle": "LauterKnall", "link": groesste["link"],
+                 "zeit": g[-1]["zeit"].isoformat(timespec="seconds"), "seit": g[0]["zeit"].isoformat(timespec="seconds"),
                  "unbestaetigt": True, "signale": [], "orte": [], "_autor": "lauterknall"}
-            if e["anzahl"] >= LAUTERKNALL_HAEUFUNG:
-                m.update({"haeufung": True, "leute": e["anzahl"]})
+            if summe >= LAUTERKNALL_HAEUFUNG:
+                m.update({"haeufung": True, "leute": summe})
+                if minuten:
+                    m["minuten"] = minuten
             knall.append(m)
     except Exception as e:
         protokoll.append(f"LauterKnall: {e}")
@@ -321,7 +340,7 @@ def live_aus_dem_netz(alt_meldungen, jetzt):
 
     # Faellt eine Quelle aus, bleiben ihre Beitraege vom letzten Lauf stehen
     for m in alt_meldungen:
-        if m.get("haeufung") or m.get("quelle") == "LauterKnall" or m["link"] in gesehen:
+        if m.get("quelle") == "LauterKnall" or m.get("quelle") == "Häufung im Netz" or m["link"] in gesehen:
             continue
         netz = m.get("quelle", "").split(" ·")[0]
         if (netz == "Bluesky" and bs_aus) or (netz == "Mastodon" and ma_aus):
