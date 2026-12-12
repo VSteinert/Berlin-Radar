@@ -3277,5 +3277,21 @@
   ],
   "berlin": 1,
   "bund": 6
+ },
+ {
+  "zeit": "2026-12-12T22:20:43+00:00",
+  "titel": "Israel: Ron Prosor wird neuer israelischer Botschafter in den USA",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Berliner Verlag",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer"
+  ],
+  "berlin": 0,
+  "bund": 7
  }
 ]
