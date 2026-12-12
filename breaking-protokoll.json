@@ -3001,5 +3001,17 @@
    "Funke",
    "taz"
   ]
+ },
+ {
+  "zeit": "2026-12-12T10:00:34+00:00",
+  "titel": "Brand in Industriegebiet in Berlin-Reinickendorf ausgebrochen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
