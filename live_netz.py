@@ -25,7 +25,8 @@ SIGNALE = {
     "Knall": ["knall*", "geknallt", "gerumst", "rums", "wumms", "bang*", "boom"],
     "Explosion": ["explosion*", "explodiert*", "detonation*", "verpuffung"],
     "Rauch": ["rauchwolke*", "rauchsäule*", "qualm*", "smoke"],
-    "Brand": ["brand", "brennt", "brennen", "großbrand", "feuer", "flammen", "fire"],
+    "Brand": ["großbrand", "es brennt", "brennt es", "brennt in", "brennt am", "brennt an", "brennt im",
+              "brennt gerade", "feuer in", "feuer am", "feuer im", "flammen", "feuerwehreinsatz"],
     "Sirenen": ["sirene*", "martinshorn", "blaulicht", "sirens"],
     "Hubschrauber": ["hubschrauber*", "helikopter*", "heli", "helicopter*"],
     "Schüsse": ["schüsse", "schuss", "geschossen", "schießerei", "gunshot*", "shots"],
@@ -59,6 +60,11 @@ MASTODON = [
 # Nachrichten-Bots und Presse-Konten sind keine Live-Beobachtungen
 _BOT_NAME = re.compile(r"news|bot|ticker|feed|headline|presse|zeitung|rss", re.I)
 _LINK = re.compile(r"https?://|www\.|\b[a-z0-9-]+\.(de|com|net|org)\b", re.I)
+
+# Sprache von Nachrichten ueber Ereignisse anderswo (Opferzahlen, Ausland, Krieg) statt eigener Beobachtung
+_FERN = re.compile(r"\btote[nr]?\b|todesopfer|verletzte[nr]?\b|zahl der|laut behörden|staatsanwalt|ukrain|russland|"
+                   r"serbien|gaza|israel|iran|libanon|syrien|usa\b|trump|krieg|drohne|rakete|anschlag in|"
+                   r"offizieller seite|medienbericht", re.I)
 
 FENSTER_STUNDEN = 6          # so lange bleibt ein Beitrag im Reiter
 HAEUFUNG_MINUTEN = 20        # Zeitfenster fuer eine Haeufung
@@ -214,10 +220,19 @@ def live_aus_dem_netz(alt_meldungen, jetzt):
         themen = themen_von(b["text"])
         if not themen:
             continue
-        orte = orte_von(b["text"])
-        if not (b["berlin_sicher"] or orte or "berlin" in b["text"].lower()):
+        if _FERN.search(b["text"]):
             continue
+        orte = orte_von(b["text"])
         frage = any(f in b["text"].lower() for f in FRAGEN)
+        klein = b["text"].lower()
+        # Strikt Berlin: Der Text muss Berlin oder einen Bezirk nennen. Einzige Ausnahme: jemand auf dem
+        # Berliner Server berlin.social fragt gerade selbst nach ("was war das?", "hat jemand ...").
+        if not (orte or "berlin" in klein or (b["netz"] == "Mastodon" and b["berlin_sicher"] and frage
+                                              and "#berlin" not in klein)):
+            continue
+        buchstaben = [c for c in b["text"] if c.isalpha()]
+        if len(buchstaben) > 20 and sum(c.isupper() for c in buchstaben) / len(buchstaben) > 0.7:
+            continue  # fast alles in Grossbuchstaben: Werbung, Songtexte, Geschrei
         gesehen.add(b["link"])
         neu.append({"titel": _text_kuerzen(b["text"]), "quelle": f"{b['netz']} · @{b['autor']}",
                     "link": b["link"], "zeit": min(b["zeit"], jetzt).isoformat(timespec="seconds"),
