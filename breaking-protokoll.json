@@ -2990,5 +2990,16 @@
   ],
   "berlin": 0,
   "bund": 3
+ },
+ {
+  "zeit": "2026-12-12T09:40:32+00:00",
+  "titel": "Alkoholvergiftung: Mehr Kinder und Jugendliche in Klinik",
+  "ausgeloest": true,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke",
+   "taz"
+  ]
  }
 ]
