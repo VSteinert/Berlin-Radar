@@ -3117,5 +3117,18 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-12T17:30:34+00:00",
+  "titel": "Proteste: Gen Z demonstriert in mehreren Städten",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "Süddeutsche"
+  ],
+  "berlin": 0,
+  "bund": 4
  }
 ]
