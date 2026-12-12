@@ -1,12 +1,14 @@
 {
  "thema": {
-  "titel": "In mehr als 40 Städten - Bundesweit Proteste gegen AfD-Regierung in Sachsen-Anhalt",
-  "quelle": "Deutschlandfunk",
-  "link": "https://www.deutschlandfunk.de/bundesweit-proteste-gegen-afd-regierung-in-sachsen-anhalt-104.html",
-  "zeit": "2026-12-12T15:54:46+00:00",
+  "titel": "Der Stuhl des Kanzlers wackelt nach der Abstimmung in Sachsen-Anhalt",
+  "quelle": "Tagesschau",
+  "link": "https://www.tagesschau.de/inland/innenpolitik/kanzler-merz-rueckhalt-cdu-csu-spd-100.html",
+  "zeit": "2026-12-12T12:10:28+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Morgenpost",
+   "Deutschlandfunk",
+   "FAZ",
    "Spiegel",
    "Süddeutsche",
    "Tagesspiegel",
@@ -15,15 +17,45 @@
    "rbb24",
    "taz"
   ],
-  "redaktionen": 9,
+  "redaktionen": 10,
   "_woerter": [
    [
-    "anti",
-    "demonstration",
-    "leipzig",
-    "mensch",
-    "protest",
-    "tausend"
+    "anhalt",
+    "bewertet",
+    "bundestagswahl",
+    "fast",
+    "insa",
+    "jeder",
+    "kanzl",
+    "ministerpraesident",
+    "naechst",
+    "politiker",
+    "rechnet",
+    "sachs",
+    "siegmund",
+    "ulrich",
+    "unterschiedlich",
+    "viert",
+    "wahl",
+    "westdeutschland"
+   ],
+   [
+    "anhalt",
+    "aufgeb",
+    "besorgt",
+    "demo",
+    "demonstrier",
+    "heimat",
+    "kampflo",
+    "mein",
+    "ministerpraesident",
+    "moecht",
+    "sachs",
+    "siegmund",
+    "tausend",
+    "teilnehm",
+    "ulrich",
+    "wahl"
    ],
    [
     "anhalt",
@@ -167,22 +199,6 @@
     "tausend",
     "temperatur",
     "zudem"
-   ],
-   [
-    "anlieg",
-    "bundesweit",
-    "demo",
-    "demonstrier",
-    "gehe",
-    "hundert",
-    "mensch",
-    "ministerpraesident",
-    "potsdam",
-    "recht",
-    "siegmund",
-    "strass",
-    "ulrich",
-    "wahl"
    ]
   ],
   "seit": "2026-12-12T15:40:34+00:00"
