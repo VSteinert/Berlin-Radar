@@ -192,53 +192,36 @@ _LK_ARTEN = ["Explosion / Knall", "Unklar / Weiss nicht", "Donner", "Militär / 
 
 def lauterknall(jetzt, protokoll):
     """Liest die oeffentliche Berlin-Seite von lauterknall.com (keine Schnittstelle, die ist gesperrt).
-    Jeder Eintrag endet mit einem Link .../de/events?id=..., davor stehen Uhrzeit, Art, Anzahl und Ort."""
-    from zoneinfo import ZoneInfo
-    berlin = ZoneInfo("Europe/Berlin")
+    Jedes Ereignis ist ein <article class="lk-event"> mit <time datetime=...>, Art, Anzahl und Ort."""
     anfrage = urllib.request.Request(LAUTERKNALL, headers=KOPF)
     with urllib.request.urlopen(anfrage, timeout=20) as antwort:
         seite = antwort.read(1500000).decode("utf-8", "replace")
-    seite = re.sub(r"<script.*?</script>|<style.*?</style>", " ", seite, flags=re.S | re.I)
-    eintraege, gesehen, ende_davor = [], set(), 0
-    for t in re.finditer(r'href="((?:https://lauterknall\.com)?/de/events\?id=[0-9a-f]{16,})"', seite):
-        link = t.group(1)
-        if link.startswith("/"):
-            link = "https://lauterknall.com" + link
-        block = seite[max(ende_davor, t.start() - 6000): t.start()]
-        ende_davor = t.end()
-        if link in gesehen:
+    eintraege, gesehen = [], set()
+    for t in re.finditer(r'<article class="lk-event.*?</article>', seite, re.S):
+        block = t.group(0)
+        zeit = re.search(r'<time[^>]*datetime="([^"]+)"', block)
+        link = re.search(r'href="(/de/events\?id=[0-9a-f]+)"', block)
+        zeit = _zeit(zeit.group(1)) if zeit else None
+        if not zeit or not link or link.group(1) in gesehen:
             continue
-        gesehen.add(link)
-        text = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", block)))
-        uhr = list(re.finditer(r"(?:(\d{1,2})\.(\d{1,2})\.\s*)?\b(\d{1,2}):(\d{2})\b", text))
-        if not uhr:
-            continue
-        u = uhr[0]
-        rest = text[u.end():]
-        tag, monat, std, mi = u.groups()
-        heute = jetzt.astimezone(berlin)
-        try:
-            zeit = heute.replace(hour=int(std), minute=int(mi), second=0, microsecond=0)
-            if tag:
-                zeit = zeit.replace(month=int(monat), day=int(tag))
-        except ValueError:
-            continue
-        if zeit > heute + timedelta(minutes=5):
-            zeit -= timedelta(days=1 if not tag else 365)
-        anzahl = re.search(r"(\d[\d.']*)\s*[×x]\s*gehört", rest)
+        gesehen.add(link.group(1))
+        titel = re.search(r'<a class="lk-event__title".*?</a>', block, re.S)
+        text = re.sub(r"\s+", " ", _html.unescape(re.sub(r"<[^>]+>", " ", titel.group(0) if titel else block)))
+        anzahl = re.search(r"(\d[\d.']*)\s*[×x]\s*gehört", text)
         anzahl = int(re.sub(r"\D", "", anzahl.group(1))) if anzahl else 1
-        staerke = re.search(r"Stärke\s*Ø\s*([\d,.]+)\s*/\s*10", rest)
-        art = next((a for a in _LK_ARTEN if a in rest), "Geräusch")
-        ort = re.search(r"([A-ZÄÖÜ][\wäöüß\-]+(?: [A-ZÄÖÜ][\wäöüß\-]+)?)\s*·\s*Berlin", rest)
-        ort = ort.group(1) if ort else "Berlin"
-        eintraege.append({"zeit": zeit.astimezone(timezone.utc), "anzahl": anzahl, "art": art, "ort": ort,
-                          "staerke": staerke.group(1) if staerke else "", "link": link})
-    if True:  # DIAGNOSE (voruebergehend)
+        staerke = re.search(r"Stärke\s*Ø\s*([\d,.]+)\s*/\s*10", text)
+        art = next((a for a in _LK_ARTEN if a in text), "Geräusch")
+        ort = re.search(r'<p class="lk-event__place">\s*<strong>([^<]+)</strong>', block)
+        eintraege.append({"zeit": zeit, "anzahl": anzahl, "art": art,
+                          "ort": _html.unescape(ort.group(1)).strip() if ort else "Berlin",
+                          "staerke": staerke.group(1) if staerke else "",
+                          "link": "https://lauterknall.com" + link.group(1)})
+    if not eintraege:  # Aufbau der Seite geaendert? Ein Ausschnitt hilft bei der Fehlersuche
         i = seite.find("/de/events?id=")
-        protokoll.append("LauterKnall-Ausschnitt: " + re.sub(r"\s+", " ", seite[max(0, i - 1800): i + 4200] if i >= 0 else seite[:1500]))
-    protokoll.append(f"LauterKnall: {len(eintraege)} Eintraege gelesen"
-                     + (f", z. B. {eintraege[0]['zeit']:%H:%M} {eintraege[0]['art']} {eintraege[0]['ort']} {eintraege[0]['anzahl']}x"
-                        if eintraege else ""))
+        protokoll.append("LauterKnall-Ausschnitt: " + re.sub(r"\s+", " ", seite[max(0, i - 1500): i + 500] if i >= 0 else seite[:1500]))
+    protokoll.append(f"LauterKnall: {len(eintraege)} Eintraege gelesen, groesste: "
+                     + ", ".join(f"{e['zeit']:%H:%M} {e['ort']} {e['anzahl']}x"
+                                 for e in sorted(eintraege, key=lambda e: -e["anzahl"])[:3]))
     return eintraege
 
 
