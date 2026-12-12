@@ -22,6 +22,24 @@
   "redaktionen": 11,
   "_woerter": [
    [
+    "abwesenheit",
+    "anhalt",
+    "anzusch",
+    "banaszak",
+    "bundesweit",
+    "campact",
+    "chef",
+    "fordert",
+    "gruen",
+    "kritisiert",
+    "mensch",
+    "ministerpraesident",
+    "protest",
+    "protestiert",
+    "regier",
+    "sachs"
+   ],
+   [
     "angab",
     "anhalt",
     "bundesweit",
@@ -94,22 +112,6 @@
     "ulrich",
     "vorsitzend",
     "wahl"
-   ],
-   [
-    "anhalt",
-    "banaszak",
-    "fehlend",
-    "kritisiert",
-    "praesenz",
-    "protest",
-    "sachs",
-    "wahl"
-   ],
-   [
-    "demonstriert",
-    "mehrer",
-    "protest",
-    "staedt"
    ],
    [
     "anhalt",
@@ -191,6 +193,20 @@
     "tausend",
     "versammel",
     "wahl"
+   ],
+   [
+    "anhalt",
+    "demonstrant",
+    "demonstriert",
+    "forder",
+    "mach",
+    "mensch",
+    "partei",
+    "sachs",
+    "sorg",
+    "tausend",
+    "verbot",
+    "verbotsverfahr"
    ]
   ],
   "seit": "2026-12-12T15:40:34+00:00"
