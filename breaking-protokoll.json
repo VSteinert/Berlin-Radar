@@ -3013,5 +3013,20 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-12T11:50:34+00:00",
+  "titel": "Bahn wird auf sanierter Strecke Berlin-Hamburg unpünktlicher",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "FAZ",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche"
+  ],
+  "berlin": 1,
+  "bund": 5
  }
 ]
