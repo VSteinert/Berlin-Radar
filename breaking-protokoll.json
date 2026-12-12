@@ -3204,5 +3204,43 @@
   ],
   "berlin": 0,
   "bund": 6
+ },
+ {
+  "zeit": "2026-12-12T20:40:35+00:00",
+  "titel": "\"Tod den Arabern\"-Rufe: Netanjahu-Lager blockiert wichtige Verkehrsader in Tel Aviv",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "FAZ",
+   "Funke",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 10
+ },
+ {
+  "zeit": "2026-12-12T20:40:35+00:00",
+  "titel": "Bundesweite Proteste: Zehntausende fordern AfD-Prüfverfahren",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 8
  }
 ]
