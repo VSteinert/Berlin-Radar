@@ -3105,5 +3105,17 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-12T16:00:40+00:00",
+  "titel": "Knallgeräusche in Berlin stammen von Kraftwerk Reuter West",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Spiegel"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
