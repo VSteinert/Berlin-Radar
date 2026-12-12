@@ -9,6 +9,7 @@
    "Berliner Morgenpost",
    "Deutschlandfunk",
    "FAZ",
+   "Handelsblatt",
    "Spiegel",
    "Süddeutsche",
    "Tagesspiegel",
@@ -20,23 +21,6 @@
   ],
   "redaktionen": 11,
   "_woerter": [
-   [
-    "anhalt",
-    "brandenburg",
-    "gewaehlt",
-    "mensch",
-    "ministerpraesident",
-    "politik",
-    "protest",
-    "sachs",
-    "samstag",
-    "siegmund",
-    "tausend",
-    "teilnehm",
-    "treibt",
-    "ulrich",
-    "word"
-   ],
    [
     "angab",
     "anhalt",
@@ -66,6 +50,30 @@
     "staedt",
     "strass",
     "wahl"
+   ],
+   [
+    "anti",
+    "demonstration",
+    "demonstrier",
+    "mensch",
+    "tausend"
+   ],
+   [
+    "anhalt",
+    "brandenburg",
+    "gewaehlt",
+    "mensch",
+    "ministerpraesident",
+    "politik",
+    "protest",
+    "sachs",
+    "samstag",
+    "siegmund",
+    "tausend",
+    "teilnehm",
+    "treibt",
+    "ulrich",
+    "word"
    ],
    [
     "anhalt",
@@ -152,6 +160,24 @@
     "zehntausend"
    ],
    [
+    "demonstration",
+    "eisig",
+    "friedlich",
+    "gehe",
+    "ihrem",
+    "mach",
+    "manch",
+    "mensch",
+    "muench",
+    "protestier",
+    "singend",
+    "strass",
+    "tausend",
+    "temperatur",
+    "unmut",
+    "wuetend"
+   ],
+   [
     "anhalt",
     "brandenburg",
     "bundesweit",
@@ -165,40 +191,6 @@
     "tausend",
     "versammel",
     "wahl"
-   ],
-   [
-    "anhalt",
-    "demonstrant",
-    "demonstriert",
-    "forder",
-    "mach",
-    "mensch",
-    "partei",
-    "sachs",
-    "sorg",
-    "tausend",
-    "verbot",
-    "verbotsverfahr"
-   ],
-   [
-    "anhalt",
-    "bundesweit",
-    "demo",
-    "forder",
-    "gegang",
-    "meld",
-    "mensch",
-    "ministerpraesident",
-    "muench",
-    "pruef",
-    "sachs",
-    "staedt",
-    "strass",
-    "veranstalt",
-    "verbot",
-    "viel",
-    "weiter",
-    "zahlreich"
    ]
   ],
   "seit": "2026-12-12T15:40:34+00:00"
