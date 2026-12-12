@@ -234,8 +234,8 @@ def lauterknall(jetzt, protokoll):
         eintraege.append({"zeit": zeit.astimezone(timezone.utc), "anzahl": anzahl, "art": art, "ort": ort,
                           "staerke": staerke.group(1) if staerke else "", "link": link})
     if True:  # DIAGNOSE (voruebergehend)
-        i = seite.find("events?id=")
-        protokoll.append("LauterKnall-Ausschnitt: " + re.sub(r"\s+", " ", seite[max(0, i - 2500): i + 3500] if i >= 0 else seite[:1500]))
+        i = seite.find("/de/events?id=")
+        protokoll.append("LauterKnall-Ausschnitt: " + re.sub(r"\s+", " ", seite[max(0, i - 1800): i + 4200] if i >= 0 else seite[:1500]))
     protokoll.append(f"LauterKnall: {len(eintraege)} Eintraege gelesen"
                      + (f", z. B. {eintraege[0]['zeit']:%H:%M} {eintraege[0]['art']} {eintraege[0]['ort']} {eintraege[0]['anzahl']}x"
                         if eintraege else ""))
