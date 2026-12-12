@@ -3040,5 +3040,18 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-12T15:00:37+00:00",
+  "titel": "Chanukka-Leuchter in Berlin-Wilmersdorf attackiert",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "Springer"
+  ],
+  "berlin": 1,
+  "bund": 3
  }
 ]
