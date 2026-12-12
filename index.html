@@ -126,7 +126,7 @@
     Privates Lernprojekt, keine Einnahmen. Die Schlagzeilen werden etwa alle 5 bis 10 Minuten neu eingesammelt.
     Breaking zeigt nur Berlin-Themen: amtliche Warnungen für Berlin, oder Themen, über die mindestens vier unabhängige Redaktionen berichten, davon zwei aus Berlin und zwei bundesweite. Medien desselben Verlags und übernommene Agenturmeldungen zählen jeweils nur einmal. Verlinkt wird, wenn möglich, die Primärquelle. Ein Breaking-Thema bleibt stehen, bis das nächste auslöst.
     „Amtlich“ zeigt die Berliner Primärquellen: Polizei, Feuerwehr, Bundespolizei, Senat, Warnungen.
-    „Live aus dem Netz“ zeigt unbestätigte Beiträge von Bluesky und Mastodon, in denen Menschen in Berlin von Knall, Rauch, Sirenen, Stromausfall und Ähnlichem berichten. Sie fließen nie in Breaking ein.
+    „Live aus dem Netz“ zeigt unbestätigte Beiträge von Bluesky und Mastodon sowie Knall-Meldungen der Plattform LauterKnall, in denen Menschen in Berlin von Knall, Rauch, Sirenen, Stromausfall und Ähnlichem berichten. Sie fließen nie in Breaking ein.
     Artikel hinter einer Bezahlschranke sind ausgeblendet, soweit sie erkannt werden. <button class="schalter" id="plus-schalter" type="button">Bezahl-Artikel einblenden</button>
     Die Themen-Reiter werden per Stichwort aus allen Quellen gefüllt, einzelne Fehltreffer sind möglich.
   </footer>
@@ -224,7 +224,7 @@
     if (m.warnung) { var e = document.createElement("span"); e.className = "eil"; e.textContent = "WARNUNG"; meta.appendChild(e); }
     if (m.breaking) { var bk = document.createElement("span"); bk.className = "eil"; bk.textContent = "BREAKING"; meta.appendChild(bk); }
     if (m.fruehwarnung) { var fw = document.createElement("span"); fw.className = "fw"; fw.textContent = "FRÜHWARNUNG · " + m.redaktionen + " Redaktionen in " + m.minuten + " Min"; meta.appendChild(fw); }
-    if (m.haeufung) { var hf = document.createElement("span"); hf.className = "haeufung"; hf.textContent = "HÄUFUNG · " + m.leute + " Leute in " + m.minuten + " Min"; meta.appendChild(hf); }
+    if (m.haeufung) { var hf = document.createElement("span"); hf.className = "haeufung"; hf.textContent = "HÄUFUNG · " + (m.minuten ? m.leute + " Leute in " + m.minuten + " Min" : m.leute + " Meldungen"); meta.appendChild(hf); }
     if (m.unbestaetigt && !m.haeufung) { var ub = document.createElement("span"); ub.className = "zeuge"; ub.textContent = "unbestätigt"; meta.appendChild(ub); }
     if (m.top) { var tp = document.createElement("span"); tp.className = "plus"; tp.textContent = "Top-Thema, keine Eilmeldung"; meta.appendChild(tp); }
     if (m.plus) { var pl = document.createElement("span"); pl.className = "plus"; pl.textContent = "Bezahl-Artikel"; meta.appendChild(pl); }
@@ -353,7 +353,7 @@
         sec.appendChild(h);
         if (r.id === "live") {
           var erk = document.createElement("div"); erk.className = "erklaerung";
-          erk.textContent = "Unbestätigte Beiträge von Bluesky und Mastodon, keine Presse und keine Behörden. Melden 3 oder mehr Leute dasselbe in kurzer Zeit, steht oben eine Häufung.";
+          erk.textContent = "Unbestätigte Beiträge von Bluesky und Mastodon sowie Knall-Meldungen von LauterKnall, keine Presse und keine Behörden. Melden viele Leute dasselbe in kurzer Zeit, steht oben eine Häufung.";
           sec.appendChild(erk);
         }
         if (!liste.length) leerHinweis(sec, r.id === "live" ? "Gerade meldet niemand etwas Auffälliges." : "Gerade keine Meldungen zu diesem Thema.");
