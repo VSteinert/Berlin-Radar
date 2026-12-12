@@ -3053,5 +3053,20 @@
   ],
   "berlin": 1,
   "bund": 3
+ },
+ {
+  "zeit": "2026-12-12T15:08:39+00:00",
+  "titel": "Baustellen der Bahn: Verkehrsminister kritisiert verspätete Baufahrpläne der Bahn",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "FAZ",
+   "RTL",
+   "Spiegel",
+   "Süddeutsche"
+  ],
+  "berlin": 1,
+  "bund": 5
  }
 ]
