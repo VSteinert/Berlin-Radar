@@ -3028,5 +3028,17 @@
   ],
   "berlin": 1,
   "bund": 5
+ },
+ {
+  "zeit": "2026-12-12T12:10:34+00:00",
+  "titel": "Kriminalität: Unbekannte beschädigen Chanukka-Leuchter in Wilmersdorf",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "FAZ",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
