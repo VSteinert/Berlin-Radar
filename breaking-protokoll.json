@@ -3068,5 +3068,17 @@
   ],
   "berlin": 1,
   "bund": 5
+ },
+ {
+  "zeit": "2026-12-12T15:20:33+00:00",
+  "titel": "Protest gegen AfD: Tausende Teilnehmer in Berlin und Brandenburg",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Holtzbrinck/DvH",
+   "Springer"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
