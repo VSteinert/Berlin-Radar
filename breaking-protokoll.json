@@ -3175,5 +3175,19 @@
   ],
   "berlin": 0,
   "bund": 4
+ },
+ {
+  "zeit": "2026-12-12T20:10:33+00:00",
+  "titel": "Israel: Ron Prosor soll Botschafter in den USA werden",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Berliner Verlag",
+   "Deutschlandradio",
+   "FAZ",
+   "RTL",
+   "Spiegel"
+  ],
+  "berlin": 0,
+  "bund": 5
  }
 ]
