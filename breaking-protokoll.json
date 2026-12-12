@@ -2978,5 +2978,17 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-12T09:13:05+00:00",
+  "titel": "Zugverkehr: Bahn wird auf sanierter Strecke Hamburg-Berlin unpünktlicher",
+  "ausgeloest": false,
+  "redaktionen": [
+   "FAZ",
+   "Springer",
+   "Süddeutsche"
+  ],
+  "berlin": 0,
+  "bund": 3
  }
 ]
