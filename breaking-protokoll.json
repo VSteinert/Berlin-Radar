@@ -3242,5 +3242,40 @@
   ],
   "berlin": 1,
   "bund": 8
+ },
+ {
+  "zeit": "2026-12-12T21:40:33+00:00",
+  "titel": "Proteste in Tel Aviv: Tausende protestieren für und gegen neue Regierung in Israel",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Deutschlandradio",
+   "FAZ",
+   "Funke",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 9
+ },
+ {
+  "zeit": "2026-12-12T21:40:33+00:00",
+  "titel": "In mehr als 40 Städten - Bundesweit Proteste gegen AfD-Regierung in Sachsen-Anhalt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel"
+  ],
+  "berlin": 1,
+  "bund": 6
  }
 ]
