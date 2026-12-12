@@ -3162,5 +3162,18 @@
   ],
   "berlin": 0,
   "bund": 3
+ },
+ {
+  "zeit": "2026-12-12T18:50:34+00:00",
+  "titel": "Diplomatie - Israels Botschafter Prosor wechselt von Berlin nach Washington",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Deutschlandradio",
+   "FAZ",
+   "RTL"
+  ],
+  "berlin": 0,
+  "bund": 4
  }
 ]
