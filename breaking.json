@@ -21,23 +21,61 @@
   "_woerter": [
    [
     "anhalt",
-    "bewertet",
-    "bundestagswahl",
-    "fast",
-    "insa",
-    "jeder",
-    "kanzl",
+    "bundesweit",
+    "demonstrier",
+    "gegang",
+    "mensch",
     "ministerpraesident",
-    "naechst",
-    "politiker",
-    "rechnet",
+    "partei",
+    "protest",
+    "regier",
     "sachs",
-    "siegmund",
-    "ulrich",
-    "unterschiedlich",
-    "viert",
-    "wahl",
-    "westdeutschland"
+    "staedt",
+    "strass",
+    "wahl"
+   ],
+   [
+    "anhalt",
+    "demonstration",
+    "demonstrier",
+    "gegang",
+    "mensch",
+    "ministerpraesident",
+    "partei",
+    "protest",
+    "regier",
+    "sachs",
+    "staedt",
+    "strass",
+    "wahl"
+   ],
+   [
+    "anhalt",
+    "bundesweit",
+    "demo",
+    "forder",
+    "gegang",
+    "meld",
+    "mensch",
+    "ministerpraesident",
+    "muench",
+    "pruef",
+    "sachs",
+    "staedt",
+    "strass",
+    "veranstalt",
+    "verbot",
+    "viel",
+    "weiter",
+    "zahlreich"
+   ],
+   [
+    "demonstrier",
+    "mainz",
+    "mensch",
+    "protest",
+    "recht",
+    "rund"
    ],
    [
     "anhalt",
@@ -58,6 +96,14 @@
     "wahl"
    ],
    [
+    "anti",
+    "demonstration",
+    "leipzig",
+    "mensch",
+    "protest",
+    "tausend"
+   ],
+   [
     "anhalt",
     "brandenburg",
     "gewaehlt",
@@ -76,55 +122,6 @@
    ],
    [
     "anhalt",
-    "bundesweit",
-    "demonstrier",
-    "gegang",
-    "mensch",
-    "ministerpraesident",
-    "partei",
-    "protest",
-    "regier",
-    "sachs",
-    "staedt",
-    "strass",
-    "wahl"
-   ],
-   [
-    "anhalt",
-    "demonstration",
-    "demonstrier",
-    "gegang",
-    "mensch",
-    "ministerpraesident",
-    "partei",
-    "protest",
-    "regier",
-    "sachs",
-    "staedt",
-    "strass",
-    "wahl"
-   ],
-   [
-    "anhalt",
-    "forder",
-    "gegang",
-    "mensch",
-    "ministerpraesident",
-    "muench",
-    "protestier",
-    "pruef",
-    "sachs",
-    "staedt",
-    "strass",
-    "tausend",
-    "veranstalt",
-    "verbot",
-    "viel",
-    "weiter",
-    "zahlreich"
-   ],
-   [
-    "anhalt",
     "brandenburg",
     "bundesweit",
     "mensch",
@@ -139,11 +136,12 @@
     "wahl"
    ],
    [
-    "demonstration",
-    "demonstrier",
-    "hamburg",
-    "recht",
-    "tausend"
+    "demo",
+    "magdeburg",
+    "mensch",
+    "protest",
+    "pruef",
+    "recht"
    ],
    [
     "bundesweit",
@@ -180,25 +178,20 @@
     "wenig"
    ],
    [
-    "brandenburg",
-    "demonstratio",
-    "mensch",
-    "protestier"
-   ],
-   [
-    "demonstration",
-    "eisig",
-    "faschismu",
-    "freitagabend",
+    "anlieg",
+    "bundesweit",
+    "demo",
+    "demonstrier",
     "gehe",
-    "muench",
-    "muenchn",
-    "protestier",
-    "samstag",
+    "hundert",
+    "mensch",
+    "ministerpraesident",
+    "potsdam",
+    "recht",
+    "siegmund",
     "strass",
-    "tausend",
-    "temperatur",
-    "zudem"
+    "ulrich",
+    "wahl"
    ]
   ],
   "seit": "2026-12-12T15:40:34+00:00"
