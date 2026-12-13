@@ -285,7 +285,8 @@ def strom_lesen(jetzt, protokoll):
             continue
         beitraege.append({"text": b["text"], "autor": b.get("name") or b["did"], "zeit": zeit(b), "link": link(b),
                           "netz": "Bluesky", "berlin_sicher": True, "vom_strom": True,
-                          "hat_link": bool(b.get("link")), "antwort": bool(b.get("antwort"))})
+                          "hat_link": bool(b.get("link")), "antwort": bool(b.get("antwort")),
+                          "deutsch": b.get("sprache", "")[:2] == "de"})
     auffaellig = []
     for a in d.get("auffaellig", []):
         bsp = [{"text": x["text"], "link": link(x), "zeit": zeit(x).isoformat(timespec="seconds"),
@@ -366,8 +367,8 @@ def live_aus_dem_netz(alt_meldungen, jetzt):
         themen = themen_von(b["text"])
         if not themen and not b.get("vom_strom"):
             continue  # ausserhalb des Stroms zaehlt nur, was ein Signalwort enthaelt
-        if not themen and (b.get("antwort") or len(b["text"]) < 25):
-            continue  # Antworten und Kurzes ohne Signalwort sind meist Geplauder
+        if not themen and (b.get("antwort") or not b.get("deutsch") or len(b["text"]) < 25):
+            continue  # Antworten, Fremdsprachiges und Kurzes ohne Signalwort sind meist Geplauder
         if _FERN.search(b["text"]):
             continue
         orte = orte_von(b["text"])

@@ -116,8 +116,13 @@ class Speicher:
             return
         rec = c.get("record") or {}
         text = rec.get("text") or ""
-        if not text or not _ORT.search(text):
+        if not text:
             return
+        funde = {f.lower() for f in _ORT.findall(text)}
+        if not funde:
+            return
+        if funde == {"wedding"} and (rec.get("langs") or [""])[0][:2] != "de":
+            return  # englisch "wedding" = Hochzeit, nicht der Ortsteil
         did, rkey = ereignis.get("did", ""), c.get("rkey", "")
         if not did or not rkey:
             return
