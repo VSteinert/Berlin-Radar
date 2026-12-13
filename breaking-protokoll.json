@@ -3293,5 +3293,21 @@
   ],
   "berlin": 0,
   "bund": 7
+ },
+ {
+  "zeit": "2026-12-13T02:40:33+00:00",
+  "titel": "Liveblog Nahost: Zusammenstöße zwischen Demonstranten und Polizei in Tel Aviv",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Berliner Verlag",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer"
+  ],
+  "berlin": 0,
+  "bund": 7
  }
 ]
