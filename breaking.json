@@ -21,13 +21,6 @@
   "redaktionen": 9,
   "_woerter": [
    [
-    "autobah",
-    "busunglueck",
-    "tote",
-    "unfall",
-    "verletzt"
-   ],
-   [
     "busunglueck",
     "gekomm",
     "lebe",
@@ -213,6 +206,25 @@
     "tode",
     "verletzt",
     "zeug"
+   ],
+   [
+    "autobah",
+    "flixbu",
+    "folgenschwer",
+    "gesperrt",
+    "glatt",
+    "hagenow",
+    "mecklenburg",
+    "morg",
+    "sorgt",
+    "strass",
+    "tote",
+    "unfall",
+    "verletzt",
+    "vielerort",
+    "voll",
+    "vorpommer",
+    "wintereinbruch"
    ]
   ],
   "seit": "2026-12-13T09:30:34+00:00"
