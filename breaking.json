@@ -3,7 +3,7 @@
   "titel": "Unfallfrei: 15-Jähriger fährt mit geklautem Bus durch Berlin",
   "quelle": "rbb24",
   "link": "https://www.rbb24.de/panorama/beitrag/2026/12/reisebus-15-jaehriger-gestohlen-fahrt-durch-berlin-polizei.html",
-  "zeit": "2026-12-13T15:39:37+00:00",
+  "zeit": "2026-12-13T15:39:00+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Kurier",
@@ -21,21 +21,45 @@
   "redaktionen": 9,
   "_woerter": [
    [
+    "berlin",
+    "bricht",
+    "entfloh",
+    "faehrt",
+    "geklaut",
+    "halb",
+    "hauptstadt",
+    "jaehrig",
+    "jugendeinricht",
+    "nord",
+    "ostbahnhof",
+    "teenag",
+    "unfallfrei"
+   ],
+   [
     "faehrt",
     "fahrzeug",
     "gefahr",
     "geklaut",
     "jaehrig",
     "samstag",
-    "spritzour",
+    "spritztour",
     "stund",
     "unfallfrei"
    ],
    [
+    "aufgebroch",
     "faehrt",
     "geklaut",
+    "gelenkbu",
+    "hauptstadt",
     "jaehrig",
-    "kriminalitaet"
+    "kriminalitaet",
+    "losgefahr",
+    "nord",
+    "polizist",
+    "quer",
+    "stopp",
+    "teenag"
    ],
    [
     "date",
@@ -88,23 +112,6 @@
     "tegel",
     "universalschluessel",
     "verschwand"
-   ],
-   [
-    "beamt",
-    "dank",
-    "einbruchswerkzeug",
-    "eingebaut",
-    "faehrt",
-    "festgenomm",
-    "festnehm",
-    "geklaut",
-    "geraet",
-    "jaehrig",
-    "konnt",
-    "professionell",
-    "reisebu",
-    "stahl",
-    "unklar"
    ]
   ],
   "seit": "2026-12-13T09:30:34+00:00"
