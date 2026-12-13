@@ -3419,5 +3419,19 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-13T15:10:38+00:00",
+  "titel": "Die Polizei verfolgte ihn mit GPS-Daten: 15-Jähriger stiehlt Reisebus und fährt eine Stunde quer durch Berlin",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Berliner Verlag",
+   "FAZ",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 4,
+  "bund": 1
  }
 ]
