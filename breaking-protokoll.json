@@ -3381,5 +3381,19 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-13T13:20:41+00:00",
+  "titel": "Polizei: Erfurt: Verfolgungsjagd endet für 19-Jährigen im Krankenhaus",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "FAZ",
+   "Funke",
+   "RTL",
+   "Springer"
+  ],
+  "berlin": 1,
+  "bund": 4
  }
 ]
