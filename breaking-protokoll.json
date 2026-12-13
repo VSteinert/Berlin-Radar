@@ -3395,5 +3395,17 @@
   ],
   "berlin": 1,
   "bund": 4
+ },
+ {
+  "zeit": "2026-12-13T14:00:33+00:00",
+  "titel": "Schüsse auf Kantstraße: 26-Jähriger stirbt - weiterer Mann verletzt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Funke",
+   "RTL"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
