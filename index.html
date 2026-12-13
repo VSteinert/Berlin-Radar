@@ -6,10 +6,11 @@
   <meta name="robots" content="noindex">
   <script>
     // Alte Links wie …/Berlin-Radar/#live führen direkt ins Radar.
+    // Ausnahme #start: Der QR-Code im Lebenslauf zeigt auf …/#start und soll die Begrüßung zeigen.
     // Die installierte App (Startbildschirm) öffnet ebenfalls direkt das Radar.
     (function () {
       var app = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
-      if (location.hash.length > 1 || app) location.replace("radar.html" + location.hash);
+      if ((location.hash.length > 1 && location.hash !== "#start") || app) location.replace("radar.html" + location.hash);
     })();
   </script>
   <title>BERLIN-RADAR · Schlagzeilen und Lagebild für Berlin</title>
