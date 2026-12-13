@@ -17,6 +17,7 @@ import re
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 KOPF = {"User-Agent": "Mozilla/5.0 (compatible; Berlin-Radar/1.0; privates Lernprojekt)"}
 
@@ -252,13 +253,60 @@ def mastodon(protokoll):
     return beitraege, ausfaelle == len(MASTODON)
 
 
+# ---------- Bluesky-Strom vom Server ----------
+
+STROM = Path(__file__).resolve().parent / "strom.json"
+STROM_HOECHSTALTER_MIN = 20
+
+
+def strom_lesen(jetzt, protokoll):
+    """Liest strom.json, die der Mitleser auf dem Server (server/mitleser.py) alle zwei Minuten schreibt.
+    Gibt (beitraege, auffaellig) zurueck oder (None, []), wenn die Datei fehlt oder veraltet ist."""
+    try:
+        d = json.loads(STROM.read_text(encoding="utf-8"))
+        stand = _zeit(d["stand"])
+    except (OSError, ValueError, KeyError):
+        protokoll.append("Strom: keine Datei vom Server, nutze die Bluesky-Suche")
+        return None, []
+    alter = (jetzt - stand).total_seconds() / 60
+    if alter > STROM_HOECHSTALTER_MIN:
+        protokoll.append(f"Strom: Datei ist {alter:.0f} Min alt (Server haengt?), nutze die Bluesky-Suche")
+        return None, []
+
+    def link(x):
+        return f"https://bsky.app/profile/{x['did']}/post/{x['rkey']}"
+
+    def zeit(x):
+        return datetime.fromtimestamp(x["t"], timezone.utc)
+
+    beitraege = []
+    for b in d.get("beitraege", []):
+        if b.get("sprache", "")[:2] not in ("", "de", "en"):
+            continue
+        beitraege.append({"text": b["text"], "autor": b.get("name") or b["did"], "zeit": zeit(b), "link": link(b),
+                          "netz": "Bluesky", "berlin_sicher": True, "vom_strom": True,
+                          "hat_link": bool(b.get("link")), "antwort": bool(b.get("antwort"))})
+    auffaellig = []
+    for a in d.get("auffaellig", []):
+        bsp = [{"text": x["text"], "link": link(x), "zeit": zeit(x).isoformat(timespec="seconds"),
+                "quelle": "Bluesky · @" + (x.get("name") or x["did"])} for x in a.get("beispiele", [])]
+        auffaellig.append({"wort": a["wort"], "leute": a["leute"], "beispiele": bsp})
+    protokoll.append(f"Strom: {len(beitraege)} Beitraege vom Server (Stand vor {alter:.0f} Min), "
+                     f"auffaellig: {[a['wort'] for a in auffaellig]}")
+    return beitraege, auffaellig
+
+
 # ---------- Zusammenfuehren ----------
 
 def live_aus_dem_netz(alt_meldungen, jetzt):
     """Gibt (meldungen, protokoll, fehler) zurueck. Meldungen: erst Haeufungen, dann Einzelbeitraege."""
     protokoll, fehler = [], []
     seit = jetzt - timedelta(hours=FENSTER_STUNDEN)
-    roh, bs_aus = bluesky(seit, protokoll)
+    strom, auffaellig = strom_lesen(jetzt, protokoll)
+    if strom is None:   # Server liefert gerade nicht: wie frueher ueber die Suche
+        roh, bs_aus = bluesky(seit, protokoll)
+    else:
+        roh, bs_aus = strom, False
     m_roh, ma_aus = mastodon(protokoll)
     roh += m_roh
     if bs_aus:
@@ -309,15 +357,17 @@ def live_aus_dem_netz(alt_meldungen, jetzt):
     for b in roh:
         if not b["zeit"] or b["zeit"] < seit or not b["link"] or b["link"] in gesehen:
             continue
-        if _BOT_NAME.search(b["autor"]) or _LINK.search(b["text"]):
+        if _BOT_NAME.search(b["autor"]) or _LINK.search(b["text"]) or b.get("hat_link"):
             continue  # Presse, Bots und geteilte Artikel
         kern = re.sub(r"\W+", "", b["text"].lower())[:80]
         if kern in texte:
             continue  # derselbe Text von mehreren Konten
         texte.add(kern)
         themen = themen_von(b["text"])
-        if not themen:
-            continue
+        if not themen and not b.get("vom_strom"):
+            continue  # ausserhalb des Stroms zaehlt nur, was ein Signalwort enthaelt
+        if not themen and (b.get("antwort") or len(b["text"]) < 25):
+            continue  # Antworten und Kurzes ohne Signalwort sind meist Geplauder
         if _FERN.search(b["text"]):
             continue
         orte = orte_von(b["text"])
@@ -326,7 +376,7 @@ def live_aus_dem_netz(alt_meldungen, jetzt):
         # Strikt Berlin: Der Text muss Berlin oder einen Bezirk nennen. Einzige Ausnahme: jemand auf dem
         # Berliner Server berlin.social fragt gerade selbst nach ("was war das?", "hat jemand ...").
         eindeutig = [o for o in orte if o not in MEHRDEUTIG]
-        if not (eindeutig or "berlin" in klein or (b["netz"] == "Mastodon" and b["berlin_sicher"] and frage
+        if not (eindeutig or "berlin" in klein or b.get("vom_strom") or (b["netz"] == "Mastodon" and b["berlin_sicher"] and frage
                                               and "#berlin" not in klein)):
             continue
         buchstaben = [c for c in b["text"] if c.isalpha()]
@@ -352,9 +402,24 @@ def live_aus_dem_netz(alt_meldungen, jetzt):
 
     neu.sort(key=lambda m: m["zeit"], reverse=True)
     haeufungen = haeufungen_finden(neu, jetzt)
-    protokoll.append(f"Live aus dem Netz: {len(neu)} Beitraege, {len(haeufungen)} Haeufungen")
+    # Auffaellige Woerter aus dem Strom: mehrere Leute schreiben ploetzlich ein sonst seltenes Wort
+    schon = " ".join(h["titel"].lower() for h in haeufungen)
+    for a in auffaellig:
+        bsp = a.get("beispiele") or []
+        if not bsp or a["wort"] in schon or len({re.sub(r"\W+", "", x["text"].lower())[:60] for x in bsp}) < 2:
+            continue  # ohne Beispiele oder immer derselbe Text (Kettenpost)
+        haeufungen.append({
+            "titel": f"{a['leute']} Leute schreiben gerade „{a['wort']}“ in Beiträgen zu Berlin",
+            "quelle": "Häufung im Netz", "link": bsp[-1]["link"], "zeit": bsp[-1]["zeit"], "seit": bsp[0]["zeit"],
+            "haeufung": True, "unbestaetigt": True, "leute": a["leute"], "minuten": 20,
+            "beispiele": [{"titel": x["text"][:140], "link": x["link"], "quelle": x["quelle"]} for x in bsp]})
+    mit_signal = [m for m in neu if m.get("signale")]
+    ohne_signal = [m for m in neu if not m.get("signale")]
+    protokoll.append(f"Live aus dem Netz: {len(mit_signal)} Beitraege mit Signalwort, {len(ohne_signal)} weitere "
+                     f"zu Berlin, {len(haeufungen)} Haeufungen")
     oben = sorted(haeufungen + [m for m in knall if m.get("haeufung")], key=lambda m: m["zeit"], reverse=True)
-    rest = sorted(neu[:40] + [m for m in knall if not m.get("haeufung")], key=lambda m: m["zeit"], reverse=True)
+    rest = sorted(mit_signal[:40] + ohne_signal[:60] + [m for m in knall if not m.get("haeufung")],
+                  key=lambda m: m["zeit"], reverse=True)
     return oben + rest, protokoll, fehler
 
 
