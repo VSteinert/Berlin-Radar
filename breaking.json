@@ -192,25 +192,6 @@
     "zweit"
    ],
    [
-    "autobah",
-    "flixbu",
-    "folgenschwer",
-    "gesperrt",
-    "glatt",
-    "hagenow",
-    "mecklenburg",
-    "morg",
-    "sorgt",
-    "strass",
-    "toter",
-    "unfall",
-    "verletzt",
-    "vielerort",
-    "voll",
-    "vorpommer",
-    "wintereinbruch"
-   ],
-   [
     "berg",
     "erheblich",
     "hagenow",
@@ -225,6 +206,24 @@
     "verunglueckt",
     "vorpommer",
     "wett"
+   ],
+   [
+    "glaett",
+    "mecklenburg",
+    "mensch",
+    "morg",
+    "perso",
+    "reisebu",
+    "schw",
+    "starb",
+    "teil",
+    "toter",
+    "umgekippt",
+    "unfall",
+    "verletzt",
+    "vermu",
+    "vorpommer",
+    "word"
    ]
   ],
   "seit": "2026-12-13T09:30:34+00:00"
