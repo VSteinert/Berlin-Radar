@@ -18,4 +18,4 @@ Der Worker stößt das Sammeln bei GitHub alle 10 Minuten an und macht den Aktua
 6. Die Adresse des Workers notieren, etwa `https://berlin-radar.<name>.workers.dev`.
 
 ## 3. Seite verbinden
-In `index.html` die Zeile `var WORKER = "";` mit dieser Adresse füllen. Das kann Claude übernehmen.
+In `radar.html` die Zeile `var WORKER = "";` mit dieser Adresse füllen. Das kann Claude übernehmen.
