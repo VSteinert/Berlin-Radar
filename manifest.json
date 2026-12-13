@@ -2,7 +2,7 @@
   "name": "BERLIN-RADAR",
   "short_name": "Radar",
   "description": "Schlagzeilen aus Berlin und der Welt, nach Themen sortiert.",
-  "start_url": "./",
+  "start_url": "radar.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#131416",

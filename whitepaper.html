@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Whitepaper · BERLIN-RADAR</title>
+  <link rel="icon" href="icon-192.png">
+  <meta name="theme-color" content="#131416">
+  <link rel="stylesheet" href="seiten.css">
+</head>
+<body>
+  <header class="kopf">
+    <div class="kopf-innen">
+      <a class="marke" href="index.html">BERLIN<span>-RADAR</span></a>
+      <a class="kopf-link" href="radar.html">Zum Radar</a>
+    </div>
+  </header>
+
+  <!-- Whitepaper. Zahlen Stand 13.12.2026 (quellen.json, Projektüberblick). -->
+  <main>
+    <article>
+      <h1>Berlin-Radar</h1>
+      <p class="untertitel">Was in Berlin gerade passiert, an einem Ort</p>
+      <p class="zeile-klein">Vincent Steinert · Dezember 2026</p>
+
+      <h3>Kurz gesagt</h3>
+      <p>Das Berlin-Radar sammelt rund um die Uhr Schlagzeilen aus 54 Quellen: Berliner und überregionale Redaktionen, dazu Polizei, Feuerwehr, Senat und die Warn-App NINA. Es sortiert sie in 18 Themen-Reiter, fasst doppelte Meldungen zusammen und erkennt echte Berliner Eilmeldungen nach festen Regeln. Seit Dezember liest es zusätzlich soziale Netzwerke mit, um große Ereignisse zu bemerken, bevor die Presse berichtet.</p>
+      <p>Den Code hat ein KI-Assistent geschrieben. Ich habe entschieden, was gebaut wird, die Regeln festgelegt und geprüft, ob das Ergebnis stimmt. Die Seite läuft seit dem 28.11.2026 ohne mein Zutun, und sie kostet nichts.</p>
+
+      <h3>Warum?</h3>
+      <p>An der Otto-Suhr-Allee in Charlottenburg gab es einen größeren Polizeieinsatz. Ich wollte wissen, was los ist, und habe auf keiner Plattform etwas gefunden. Die Informationen gab es irgendwo, nur verstreut über Polizeimeldungen, Lokalredaktionen und soziale Netzwerke.</p>
+      <p>Dazu kam meine Zeit bei Table.Briefings, einem Anbieter von Fachbriefings für Geschäftskunden. Vieles, wofür dort viel Geld gezahlt wird, lässt sich aus öffentlichen Quellen aktueller und fast kostenlos zusammenstellen. Die Themen-Reiter sind deshalb an solche Ressorts angelehnt, von Klima und ESG bis Raumfahrt. Verdient wird mit dem Radar nichts, und das bleibt so. Es ist eine reine Sammelseite.</p>
+
+      <h3>Wie ich gearbeitet habe</h3>
+      <p>Programmieren habe ich nie gelernt. Den Code hat Claude geschrieben, ein KI-Assistent. Ich war Auftraggeber und Tester: beschreiben, was ich will, das Ergebnis ausprobieren, Fehler melden, entscheiden. Die erste Fassung stand an einem einzigen Tag. Seitdem wächst die Seite in kleinen Schritten.</p>
+
+      <h3>Wie das Radar funktioniert</h3>
+      <ul>
+        <li><strong>Sammeln:</strong> Ein kleines Programm holt die Nachrichten-Feeds der Quellen ab und schreibt daraus eine kompakte Datei. Die Seite selbst lädt deshalb in unter einer Sekunde.</li>
+        <li><strong>Takt:</strong> Das Programm läuft bei GitHub. Dessen Zeitplan sprang in der Praxis aber nur etwa alle 48 Minuten an. Deshalb stößt ein kleiner Dienst bei Cloudflare das Sammeln alle zehn Minuten an. Der Knopf „Aktualisieren“ löst über denselben Weg ein echtes neues Einsammeln aus.</li>
+        <li><strong>Bündeln:</strong> Meldungen werden über gemeinsame Wörter verglichen, seltene Wörter wie Namen und Orte zählen mehr. Dieselbe Geschichte erscheint als ein Eintrag mit „Auch bei …“.</li>
+        <li><strong>Keine Bezahlschranken:</strong> Jeder neue Artikel wird einmal geprüft. Gelesen wird die Angabe „frei lesbar“, die Verlage für Suchmaschinen hinterlegen. Bezahl-Artikel werden ausgeblendet, nicht umgangen.</li>
+        <li><strong>Amtlich:</strong> Ein eigener Reiter zeigt nur Primärquellen, also Polizei, Feuerwehr, Bundespolizei, Senat, amtliche Warnungen und BVG-Störungen mit Anlass.</li>
+      </ul>
+      <p>Gezeigt werden immer nur Schlagzeile, Quelle, Uhrzeit und Link. Wer mehr lesen will, landet bei der Redaktion.</p>
+
+      <h3>Wann etwas eine Eilmeldung ist</h3>
+      <p>„Breaking“ sollte nicht bei jeder lauten Schlagzeile anspringen. Nach einer Recherche zu bewährten Regeln habe ich eine feste Regel aufgestellt. Eine Berliner Eilmeldung erscheint nur in zwei Fällen:</p>
+      <ul>
+        <li>Es gibt eine <strong>amtliche Warnung</strong> für Berlin über die Warn-App NINA.</li>
+        <li>Mindestens <strong>vier unabhängige Redaktionen</strong> berichten innerhalb von zwölf Stunden über dasselbe Berliner Thema, davon zwei aus Berlin und zwei bundesweite.</li>
+      </ul>
+      <p>Gezählt werden Redaktionen, nicht Artikel. Medien desselben Verlags zählen einmal, übernommene Agenturmeldungen zusammen auch nur einmal. Nach einem Fehlalarm rund um einen Juso-Bundeskongress kam eine Prüfung auf echten Berlin-Bezug dazu. Knappe Fälle landen in einem Protokoll, damit ich die Schwellen nachjustieren kann.</p>
+
+      <h3>Live aus dem Netz</h3>
+      <p>Am 12.12.2026 knallte es in West-Berlin mehrmals laut. Ursache waren Sicherheitsventile im Kraftwerk Reuter West. Hinterher habe ich nachgesehen, wer wann davon wusste:</p>
+      <ul class="zeitleiste">
+        <li><b>13:16</b> erster Beitrag auf Bluesky</li>
+        <li><b>14:02</b> erste Meldung der Presse</li>
+        <li><b>14:31</b> offizielle Ursache</li>
+      </ul>
+      <p>Die sozialen Netzwerke waren also rund 45 Minuten vorn. Daraus ist der Reiter „Live aus dem Netz“ entstanden:</p>
+      <ul>
+        <li>Ein kostenloser Cloud-Server liest rund um die Uhr den öffentlichen Datenstrom von Bluesky mit und behält nur Beiträge mit Berlin-Bezug, etwa 150 pro Stunde. Er achtet auf ungewöhnliche Häufungen, ohne feste Wortliste. Dazu kommen Mastodon und die Meldeplattform LauterKnall.</li>
+        <li>Derselbe Server schaut jede Minute bei Polizei, Feuerwehr, Bundespolizei und NINA nach und startet bei etwas Neuem sofort einen Sammellauf.</li>
+        <li>Eine kostenlose KI entscheidet als Türsteher, ob ein Kandidat nach einem echten Ereignis klingt, und fasst ihn in einem Satz zusammen. Fällt sie aus, arbeiten die Regeln allein weiter.</li>
+        <li>Ziehen Polizei oder Presse später nach, wird der Eintrag als „Inzwischen bestätigt“ markiert, mit dem Vorsprung in Minuten.</li>
+      </ul>
+      <p>Alles in diesem Reiter ist als <strong>unbestätigt</strong> gekennzeichnet und fließt nie in „Breaking“ ein.</p>
+
+      <h3>Wo das Radar an Grenzen stößt</h3>
+      <ul>
+        <li>Der Themenvergleich arbeitet mit Wörtern. Er erkennt nicht jede Dopplung, und in den Themen-Reitern landet ab und zu ein Fehltreffer.</li>
+        <li>Einige Quellen sperren Zugriffe aus der Cloud, zum Beispiel die B.Z., Reddit und X. Sie fehlen deshalb.</li>
+        <li>„Live aus dem Netz“ ist erst wenige Tage alt. Die KI-Bewertung wirkt bisher sinnvoll, einen echten Ernstfall hat sie aber noch nicht erlebt. Und das meiste auf Bluesky ist Politik und Alltag, echte Ereignisse vor Ort sind selten.</li>
+        <li>Alles läuft auf Gratis-Angeboten von GitHub, Cloudflare und Oracle. Ändern die Anbieter ihre Bedingungen, muss ich umbauen.</li>
+      </ul>
+
+      <h3>Was ich mitnehme</h3>
+      <p>Regeln schlagen Bauchgefühl, aber nur, wenn man sie nachjustiert. Die Breaking-Regel ist erst durch den Fehlalarm gut geworden.</p>
+      <p>Mit null Budget geht mehr, als ich dachte. Die Gratis-Kontingente von drei Anbietern zusammen ersetzen einen bezahlten Server. Einen kostenlosen Server hatte ich im September noch als „zu hakelig“ verworfen. Im Dezember läuft genau dieser Server.</p>
+      <p>Und das Schwierigste sind nicht die Seiten, sondern die Daten. Offene Feeds und Datenströme sind Gold wert. Viele große Plattformen sperren automatische Zugriffe. Was gesperrt ist, bleibt draußen, statt die Sperre zu umgehen.</p>
+
+      <p><em>Technik: Sammelprogramm in Python, Zeitplan über GitHub Actions, Taktgeber als Cloudflare Worker, Mitleser auf einem Oracle-Cloud-Server, KI-Bewertung über Cloudflare Workers AI (Llama 3.3), Seite als statisches HTML, CSS und JavaScript auf GitHub Pages. Gebaut mit Claude.</em></p>
+    </article>
+
+    <hr class="trenner">
+    <div class="knoepfe">
+      <a class="knopf knopf-haupt" href="radar.html">Zum Radar</a>
+    </div>
+    <a class="link-zurueck" href="index.html">Zurück zur Startseite</a>
+  </main>
+
+  <footer class="fuss">
+    <div class="fuss-innen"><a href="kontakt.html">Kontakt &amp; Datenschutz</a></div>
+  </footer>
+</body>
+</html>
