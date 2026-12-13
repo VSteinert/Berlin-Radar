@@ -300,6 +300,131 @@ def strom_lesen(jetzt, protokoll):
     return beitraege, auffaellig
 
 
+# ---------- KI als Tuersteher ----------
+# Die Regeln oben finden Kandidaten. Eine kleine Gratis-KI (Cloudflare Workers AI) entscheidet dann, ob
+# wirklich jemand von einem akuten Ereignis in Berlin berichtet, und schreibt einen Satz dazu.
+# Ohne Zugangsdaten (CF_ACCOUNT_ID, CF_API_TOKEN) oder bei einem Fehler gelten nur die Regeln.
+
+KI_MODELLE = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct-fp8-fast"]
+KI_MERKER = Path(__file__).resolve().parent / "ki-merker.json"
+KI_HOECHSTENS_PRO_LAUF = 30      # so viele neue Kandidaten werden pro Lauf hoechstens beurteilt
+KI_AUFTRAG = """Du pruefst Beitraege aus sozialen Netzen fuer ein Berliner Fruehwarn-Radar.
+Entscheide fuer jeden Beitrag: Berichtet hier jemand von einem AKUTEN Ereignis, das gerade oder in den letzten Stunden in Berlin passiert und das Zeug zur Eilmeldung hat? Gemeint sind zum Beispiel: Gewalttat (Messerangriff, Schuesse), Explosion oder raetselhafte Knalle, Grossbrand, grosser Polizei- oder Rettungseinsatz, Stromausfall, Anschlag oder Sabotage, schweres Unglueck, grosse Stoerung, Evakuierung.
+KEIN Ereignis sind: politische Meinung, Geschichte, Ausland, Sport, Kultur, Werbung, Witze, Redensarten ("die Stimmung explodiert"), Alltag, gewoehnliche Demos oder deren Ankuendigung, Verkehrsmeldungen ohne Notfall, Rueckblicke und Nachrichten ueber Vergangenes, Feuerwerk.
+Schwere: 0 = kein Ereignis, 1 = klein und oertlich, 2 = betrifft viele Menschen oder ein ganzes Viertel, 3 = Grosslage fuer die Stadt.
+Antworte NUR mit einer JSON-Liste, ein Eintrag pro Beitrag, in derselben Reihenfolge:
+[{"nr": 1, "ereignis": true, "schwere": 2, "satz": "Kurzer sachlicher deutscher Satz, was los ist und wo."}]
+Bei "ereignis": false bleibt "satz" leer. Erfinde nichts dazu, was nicht im Beitrag steht."""
+
+
+def _ki_fragen(texte, protokoll):
+    """Schickt bis zu 10 Texte an die KI. Gibt eine Liste von Urteilen zurueck oder None bei einem Fehler."""
+    konto, token = os.environ.get("CF_ACCOUNT_ID", "").strip(), os.environ.get("CF_API_TOKEN", "").strip()
+    if not konto or not token:
+        return None
+    frage = "\n".join(f"{i + 1}. {re.sub(chr(10), ' ', t)[:500]}" for i, t in enumerate(texte))
+    for modell in KI_MODELLE:
+        try:
+            antwort = _hole(f"https://api.cloudflare.com/client/v4/accounts/{konto}/ai/run/{modell}",
+                            kopf={"Authorization": "Bearer " + token},
+                            daten={"messages": [{"role": "system", "content": KI_AUFTRAG},
+                                                {"role": "user", "content": frage}],
+                                   "max_tokens": 900, "temperature": 0})
+            ergebnis = antwort.get("result") or {}
+            roh = ergebnis.get("response")
+            if roh is None and ergebnis.get("choices"):
+                roh = ergebnis["choices"][0]["message"]["content"]
+            if isinstance(roh, (list, dict)):
+                liste = roh
+            else:
+                roh = re.sub(r"<think>.*?</think>", "", str(roh), flags=re.S)
+                liste = json.loads(roh[roh.index("["): roh.rindex("]") + 1])
+            if isinstance(liste, dict):
+                liste = [liste]
+            urteile = {int(u.get("nr", i + 1)): u for i, u in enumerate(liste) if isinstance(u, dict)}
+            if len(urteile) < len(texte):
+                raise ValueError(f"nur {len(urteile)} von {len(texte)} Urteilen")
+            return [{"ok": bool(urteile[i + 1].get("ereignis")), "schwere": int(urteile[i + 1].get("schwere") or 0),
+                     "satz": str(urteile[i + 1].get("satz") or "")[:200]} for i in range(len(texte))]
+        except Exception as e:
+            protokoll.append(f"KI {modell.rsplit('/', 1)[-1]}: {str(e)[:160]}")
+    return None
+
+
+def ki_pruefen(kandidaten, jetzt, protokoll):
+    """kandidaten: Liste von (schluessel, text). Gibt {schluessel: urteil} fuer alles zurueck, was beurteilt ist.
+    Jeder Kandidat wird nur einmal gefragt, das Ergebnis steht in ki-merker.json."""
+    try:
+        merker = json.loads(KI_MERKER.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        merker = {}
+    offen = [(k, t) for k, t in kandidaten if k not in merker][:KI_HOECHSTENS_PRO_LAUF]
+    gefragt = 0
+    for i in range(0, len(offen), 10):
+        teil = offen[i:i + 10]
+        urteile = _ki_fragen([t for _, t in teil], protokoll)
+        if urteile is None:
+            break
+        for (k, _), u in zip(teil, urteile):
+            u["t"] = jetzt.isoformat(timespec="seconds")
+            merker[k] = u
+            gefragt += 1
+    grenze = (jetzt - timedelta(hours=48)).isoformat(timespec="seconds")
+    merker = {k: u for k, u in merker.items() if u.get("t", "") >= grenze}
+    KI_MERKER.write_text(json.dumps(merker, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    if kandidaten:
+        hat = sum(1 for k, _ in kandidaten if k in merker)
+        protokoll.append(f"KI: {gefragt} neu beurteilt, {hat} von {len(kandidaten)} Kandidaten haben ein Urteil"
+                         + ("" if os.environ.get("CF_API_TOKEN") else " (keine Zugangsdaten, es gelten nur die Regeln)"))
+    return {k: merker[k] for k, _ in kandidaten if k in merker}
+
+
+# ---------- Abgleich mit Presse und Behoerden ----------
+
+_STARK = ("knall", "explosion", "stromausfall", "schüsse", "schuss", "messer", "anschlag", "großbrand", "evaku",
+          "sabotage", "bombe")
+
+
+def _kernwoerter(text):
+    return {w for w in re.findall(r"[a-zäöüß]{5,}", text.lower())
+            if w not in ("berlin", "berliner", "berlins", "meldungen", "leute", "gerade", "heute", "polizei",
+                         "ursache", "unklar", "stärke", "einem", "einer", "nicht", "schon", "immer", "wieder")}
+
+
+def abgleich(live, schlagzeilen):
+    """Markiert Live-Eintraege, die Presse oder Behoerden spaeter aufgegriffen haben ("bestaetigt")."""
+    for m in live:
+        if m.get("bestaetigt_durch"):
+            continue
+        text = m["titel"] + " " + m.get("ki_satz", "") + " " + " ".join(b["titel"] for b in m.get("beispiele", []))
+        eigene = _kernwoerter(text)
+        beginn = datetime.fromisoformat(m.get("seit") or m["zeit"])
+        beste = None
+        for s in schlagzeilen:
+            try:
+                wann = datetime.fromisoformat(s["zeit"])
+            except (KeyError, ValueError):
+                continue
+            if not (beginn - timedelta(minutes=30) <= wann <= beginn + timedelta(hours=12)):
+                continue
+            fremde = _kernwoerter(s["titel"])
+            gemeinsam = {a for a in eigene for b in fremde if a.startswith(b) or b.startswith(a)}
+            stark = any(g.startswith(x) or x.startswith(g) for g in gemeinsam for x in _STARK)
+            genauer_ort = any(re.search(r"(straße|strasse|platz|allee|damm|brücke|bahnhof|ufer|chaussee)$", g)
+                              for g in gemeinsam)   # dieselbe Strasse in beiden: sehr wahrscheinlich dasselbe Ereignis
+            if len(gemeinsam) >= 2 or stark or genauer_ort:
+                if beste is None or wann < beste[0]:
+                    beste = (wann, s)
+        if beste:
+            wann, s = beste
+            m["bestaetigt_durch"] = {"quelle": s["quelle"], "titel": s["titel"][:140], "link": s["link"],
+                                     "zeit": s["zeit"]}
+            vorsprung = round((wann - beginn).total_seconds() / 60)
+            if vorsprung > 0:
+                m["vorsprung_min"] = vorsprung
+    return live
+
+
 # ---------- Zusammenfuehren ----------
 
 def live_aus_dem_netz(alt_meldungen, jetzt):
@@ -405,18 +530,43 @@ def live_aus_dem_netz(alt_meldungen, jetzt):
                 gesehen.add(m["link"])
 
     neu.sort(key=lambda m: m["zeit"], reverse=True)
+
+    # KI als Tuersteher: Beitraege mit Signalwort und auffaellige Woerter sind nur Kandidaten
+    def wort_schluessel(a):
+        return "wort:" + a["wort"] + ":" + (a["beispiele"][0]["link"] if a.get("beispiele") else "")
+
+    kandidaten = [(m["link"], m["titel"]) for m in neu if m.get("signale")]
+    kandidaten += [(wort_schluessel(a), " / ".join(x["text"][:160] for x in a["beispiele"]))
+                   for a in auffaellig if a.get("akut") and a.get("beispiele")]
+    urteile = ki_pruefen(kandidaten, jetzt, protokoll)
+    abgelehnt = 0
+    for m in list(neu):
+        u = urteile.get(m["link"])
+        if u is None:
+            continue           # noch kein Urteil (KI nicht erreichbar): die Regeln gelten weiter
+        if not u["ok"]:
+            neu.remove(m)
+            abgelehnt += 1
+        else:
+            m["ki_satz"], m["schwere"] = u["satz"], u["schwere"]
+    if abgelehnt:
+        protokoll.append(f"KI: {abgelehnt} Beitraege aussortiert (kein akutes Ereignis)")
     haeufungen = haeufungen_finden(neu, jetzt)
     # Auffaellige Woerter aus dem Strom: mehrere Leute schreiben ploetzlich ein sonst seltenes Wort
     schon = " ".join(h["titel"].lower() for h in haeufungen)
     for a in auffaellig:
         bsp = a.get("beispiele") or []
+        u = urteile.get(wort_schluessel(a))
+        if u is not None and not u["ok"]:
+            continue  # die KI sieht darin kein Ereignis
         if not bsp or not a.get("akut") or a["wort"] in schon or len({re.sub(r"\W+", "", x["text"].lower())[:60] for x in bsp}) < 2:
             continue  # ohne Beispiele oder immer derselbe Text (Kettenpost)
         haeufungen.append({
             "titel": f"{a['leute']} Leute schreiben gerade „{a['wort']}“ in Beiträgen zu Berlin",
             "quelle": "Häufung im Netz", "link": bsp[-1]["link"], "zeit": bsp[-1]["zeit"], "seit": bsp[0]["zeit"],
             "haeufung": True, "unbestaetigt": True, "leute": a["leute"], "minuten": 20,
-            "beispiele": [{"titel": x["text"][:140], "link": x["link"], "quelle": x["quelle"]} for x in bsp]})
+            "beispiele": [{"titel": x["text"][:140], "link": x["link"], "quelle": x["quelle"]} for x in bsp],
+            **({"ki_satz": u["satz"], "schwere": u["schwere"]} if u else {})})
     mit_signal = [m for m in neu if m.get("signale")]
     ohne_signal = [m for m in neu if not m.get("signale")]
     protokoll.append(f"Live aus dem Netz: {len(mit_signal)} Beitraege mit Signalwort, {len(ohne_signal)} weitere "
@@ -462,6 +612,9 @@ def haeufungen_finden(beitraege, jetzt):
             "zeit": gruppe[-1]["zeit"], "seit": gruppe[0]["zeit"],
             "haeufung": True, "unbestaetigt": True, "leute": anzahl, "minuten": minuten,
             "beispiele": [{"titel": b["titel"][:140], "link": b["link"], "quelle": b["quelle"]} for b in gruppe[-4:]],
+            **({"ki_satz": next(b["ki_satz"] for b in reversed(gruppe) if b.get("ki_satz")),
+                "schwere": max(b.get("schwere", 0) for b in gruppe)}
+               if any(b.get("ki_satz") for b in gruppe) else {}),
         })
     ergebnis.sort(key=lambda h: h["zeit"], reverse=True)
     return ergebnis

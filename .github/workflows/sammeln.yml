@@ -28,12 +28,14 @@ jobs:
         env:
           BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}          # Bluesky-Konto (optional, siehe live_netz.py)
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}      # Gratis-KI bei Cloudflare (optional, siehe live_netz.py)
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
         run: python sammeln.py
       - name: Neue daten.json ablegen
         run: |
           git config user.name "Berlin-Radar"
           git config user.email "actions@users.noreply.github.com"
-          git add daten.json paywall.json breaking.json breaking-protokoll.json
+          git add daten.json paywall.json breaking.json breaking-protokoll.json ki-merker.json
           git diff --cached --quiet || git commit -m "Schlagzeilen aktualisiert"
           git pull --rebase -X theirs origin main
           git push

@@ -607,6 +607,10 @@ def main():
         alt_live = alt_rubriken.get("live", alt_rubriken.get("augenzeugen", []))
         live, live_protokoll, live_fehler = live_aus_dem_netz(alt_live, jetzt)
         fehler.extend(live_fehler)
+        # Haben Presse oder Behoerden das Thema inzwischen aufgegriffen? Dann als "bestaetigt" markieren.
+        from live_netz import abgleich
+        schlagzeilen = list(amtlich_berlin) + [m for r in rubriken if r["id"] == "berlin" for m in r["meldungen"]]
+        abgleich(live, schlagzeilen)
         for zeile in live_protokoll:
             print(zeile)
     except Exception as e:  # ein Fehler hier darf den Rest der Seite nie aufhalten

@@ -82,6 +82,8 @@
   .fw { background: #b07a00; color: #fff; font-weight: 700; font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-right: 6px; letter-spacing: .03em; }
   .zeuge { border: 1px dashed var(--dim); color: var(--dim); font-size: 11px; padding: 0 5px; border-radius: 4px; margin-right: 6px; letter-spacing: .03em; }
   .haeufung { background: #b07a00; color: #fff; font-weight: 700; font-size: 11px; padding: 1px 6px; border-radius: 4px; margin-right: 6px; letter-spacing: .03em; }
+  .kisatz { font-size: 14px; margin-top: 3px; }
+  .bestaetigt a { display: inline; font-size: 13px; font-weight: 600; color: #1a7f37; }
   .beispiele { margin-top: 4px; padding-left: 10px; border-left: 2px solid var(--line); }
   .beispiele a { color: var(--dim); font-weight: 400; display: block; font-size: 13px; margin: 2px 0; }
   .erklaerung { color: var(--dim); font-size: 13px; margin: -2px 0 6px; }
@@ -126,7 +128,7 @@
     Privates Lernprojekt, keine Einnahmen. Die Schlagzeilen werden etwa alle 5 bis 10 Minuten neu eingesammelt.
     Breaking zeigt nur Berlin-Themen: amtliche Warnungen für Berlin, oder Themen, über die mindestens vier unabhängige Redaktionen berichten, davon zwei aus Berlin und zwei bundesweite. Medien desselben Verlags und übernommene Agenturmeldungen zählen jeweils nur einmal. Verlinkt wird, wenn möglich, die Primärquelle. Ein Breaking-Thema bleibt stehen, bis das nächste auslöst.
     „Amtlich“ zeigt die Berliner Primärquellen: Polizei, Feuerwehr, Bundespolizei, Senat, Warnungen.
-    „Live aus dem Netz“ zeigt unbestätigte Beiträge von Bluesky und Mastodon sowie Knall-Meldungen der Plattform LauterKnall, in denen Menschen in Berlin von Knall, Rauch, Sirenen, Stromausfall und Ähnlichem berichten. Sie fließen nie in Breaking ein.
+    „Live aus dem Netz“ zeigt unbestätigte Beiträge von Bluesky und Mastodon sowie Knall-Meldungen der Plattform LauterKnall, in denen Menschen in Berlin von Knall, Rauch, Sirenen, Stromausfall und Ähnlichem berichten. Eine KI sortiert vor, was nach einem akuten Ereignis klingt; sie kann sich irren. Sie fließen nie in Breaking ein.
     Artikel hinter einer Bezahlschranke sind ausgeblendet, soweit sie erkannt werden. <button class="schalter" id="plus-schalter" type="button">Bezahl-Artikel einblenden</button>
     Die Themen-Reiter werden per Stichwort aus allen Quellen gefüllt, einzelne Fehltreffer sind möglich.
   </footer>
@@ -239,6 +241,13 @@
       meta.appendChild(bs);
     }
     li.appendChild(link); li.appendChild(meta);
+    if (m.ki_satz) { var ks = document.createElement("div"); ks.className = "kisatz"; ks.textContent = "Einschätzung der KI: " + m.ki_satz; li.appendChild(ks); }
+    if (m.bestaetigt_durch && typeof m.bestaetigt_durch.link === "string" && m.bestaetigt_durch.link.indexOf("https://") === 0) {
+      var bd = document.createElement("div"); bd.className = "bestaetigt";
+      var ba = document.createElement("a"); ba.href = m.bestaetigt_durch.link; ba.target = "_blank"; ba.rel = "noopener";
+      ba.textContent = "Inzwischen bestätigt: " + m.bestaetigt_durch.quelle + (m.vorsprung_min ? " · " + m.vorsprung_min + " Min nach der ersten Meldung hier" : "");
+      bd.appendChild(ba); li.appendChild(bd);
+    }
     if (Array.isArray(m.beispiele) && m.beispiele.length) {
       var bsp = document.createElement("div"); bsp.className = "beispiele";
       m.beispiele.forEach(function (b) {
