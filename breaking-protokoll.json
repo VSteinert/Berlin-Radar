@@ -3407,5 +3407,17 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-13T14:50:33+00:00",
+  "titel": "Unfallfrei: 15-Jähriger fährt mit geklautem Reisebus durch Berlin",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "FAZ",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
