@@ -3445,5 +3445,18 @@
   ],
   "berlin": 4,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-13T16:00:33+00:00",
+  "titel": "Unfallfrei: 15-Jähriger fährt mit geklautem Bus durch Berlin",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Berliner Verlag",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 4,
+  "bund": 0
  }
 ]
