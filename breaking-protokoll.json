@@ -3358,5 +3358,16 @@
   ],
   "berlin": 3,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-13T09:30:34+00:00",
+  "titel": "Mann mit mehreren Stichen verletzt",
+  "ausgeloest": true,
+  "redaktionen": [
+   "Agentur",
+   "Berliner Verlag",
+   "Funke",
+   "Springer"
+  ]
  }
 ]
