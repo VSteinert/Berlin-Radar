@@ -1,9 +1,9 @@
 {
  "thema": {
-  "titel": "Unfallfrei: 15-Jähriger fährt mit geklautem Reisebus durch Berlin",
+  "titel": "Unfallfrei: 15-Jähriger fährt mit geklautem Bus durch Berlin",
   "quelle": "rbb24",
   "link": "https://www.rbb24.de/panorama/beitrag/2026/12/reisebus-15-jaehriger-gestohlen-fahrt-durch-berlin-polizei.html",
-  "zeit": "2026-12-13T14:48:03+00:00",
+  "zeit": "2026-12-13T15:39:37+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Kurier",
@@ -21,19 +21,15 @@
   "redaktionen": 9,
   "_woerter": [
    [
-    "aufgebroch",
     "faehrt",
+    "fahrzeug",
+    "gefahr",
     "geklaut",
-    "gelenkbu",
-    "hauptstadt",
     "jaehrig",
-    "kriminalitaet",
-    "losgefahr",
-    "nord",
-    "polizist",
-    "quer",
-    "stopp",
-    "teenag"
+    "samstag",
+    "spritzour",
+    "stund",
+    "unfallfrei"
    ],
    [
     "faehrt",
@@ -60,13 +56,6 @@
     "stund",
     "tegel",
     "verfolgt"
-   ],
-   [
-    "faehrt",
-    "geklaut",
-    "jaehrig",
-    "reisebu",
-    "unfallfrei"
    ],
    [
     "ermittelt",
