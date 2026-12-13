@@ -1,0 +1,50 @@
+name: Schlagzeilen sammeln
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"    # alle 5 Minuten (kuerzester Abstand bei GitHub; startet oft etwas verspaetet)
+  push:
+    branches: [alarm]         # der Server (server/mitleser.py) meldet hier, wenn es etwas Neues gibt: sofort sammeln
+  workflow_dispatch:          # zusaetzlich von Hand startbar: Actions -> Schlagzeilen sammeln -> Run workflow
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sammeln
+  cancel-in-progress: false
+
+jobs:
+  sammeln:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main             # immer den Hauptzweig nehmen, auch wenn der Lauf vom Zweig "alarm" angestossen wurde
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Bluesky-Strom vom Server holen   # Zweig "strom", geschrieben von server/mitleser.py
+        run: |
+          if git fetch -q --depth=1 origin strom 2>/dev/null; then git show FETCH_HEAD:strom.json > strom.json; else echo "noch kein Strom"; fi
+      - name: Schlagzeilen holen
+        env:
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}          # Bluesky-Konto (optional, siehe live_netz.py)
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}      # Gratis-KI bei Cloudflare (optional, siehe live_netz.py)
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+        run: python sammeln.py
+      - name: Neue daten.json ablegen
+        run: |
+          git config user.name "Berlin-Radar"
+          git config user.email "actions@users.noreply.github.com"
+          git add daten.json paywall.json breaking.json breaking-protokoll.json ki-merker.json
+          git diff --cached --quiet || git commit -m "Schlagzeilen aktualisiert"
+          # GitHub lehnt das Ablegen manchmal kurz ab (Stoerung auf deren Seite): bis zu dreimal versuchen
+          for versuch in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push && exit 0
+            echo "Ablegen fehlgeschlagen (Versuch $versuch), warte kurz"
+            sleep 15
+          done
+          exit 1
