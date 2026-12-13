@@ -21,21 +21,6 @@
   "redaktionen": 9,
   "_woerter": [
    [
-    "berlin",
-    "bricht",
-    "entfloh",
-    "faehrt",
-    "geklaut",
-    "halb",
-    "hauptstadt",
-    "jaehrig",
-    "jugendeinricht",
-    "nord",
-    "ostbahnhof",
-    "teenag",
-    "unfallfrei"
-   ],
-   [
     "faehrt",
     "fahrzeug",
     "gefahr",
@@ -80,6 +65,23 @@
     "stund",
     "tegel",
     "verfolgt"
+   ],
+   [
+    "beamt",
+    "dank",
+    "einbruchswerkzeug",
+    "eingebaut",
+    "faehrt",
+    "festgenomm",
+    "festnehm",
+    "geklaut",
+    "geraet",
+    "jaehrig",
+    "konnt",
+    "professionell",
+    "reisebu",
+    "stahl",
+    "unklar"
    ]
   ],
   "seit": "2026-12-13T09:30:34+00:00"
