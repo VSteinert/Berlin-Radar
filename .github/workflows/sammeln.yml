@@ -3,6 +3,8 @@ name: Schlagzeilen sammeln
 on:
   schedule:
     - cron: "*/5 * * * *"    # alle 5 Minuten (kuerzester Abstand bei GitHub; startet oft etwas verspaetet)
+  push:
+    branches: [alarm]         # der Server (server/mitleser.py) meldet hier, wenn es etwas Neues gibt: sofort sammeln
   workflow_dispatch:          # zusaetzlich von Hand startbar: Actions -> Schlagzeilen sammeln -> Run workflow
 
 permissions:
@@ -18,6 +20,8 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main             # immer den Hauptzweig nehmen, auch wenn der Lauf vom Zweig "alarm" angestossen wurde
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

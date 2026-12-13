@@ -469,7 +469,7 @@ def live_aus_dem_netz(alt_meldungen, jetzt):
                           + (f" (Stärke {groesste['staerke']} von 10)" if groesste["staerke"] else ""),
                  "quelle": "LauterKnall", "link": groesste["link"],
                  "zeit": g[-1]["zeit"].isoformat(timespec="seconds"), "seit": g[0]["zeit"].isoformat(timespec="seconds"),
-                 "unbestaetigt": True, "signale": [], "orte": [], "_autor": "lauterknall"}
+                 "unbestaetigt": True, "signale": [], "orte": [], "_autor": "lauterknall", "_summe": summe}
             if summe >= LAUTERKNALL_HAEUFUNG:
                 m.update({"haeufung": True, "leute": summe})
                 if minuten:
@@ -567,6 +567,29 @@ def live_aus_dem_netz(alt_meldungen, jetzt):
             "haeufung": True, "unbestaetigt": True, "leute": a["leute"], "minuten": 20,
             "beispiele": [{"titel": x["text"][:140], "link": x["link"], "quelle": x["quelle"]} for x in bsp],
             **({"ki_satz": u["satz"], "schwere": u["schwere"]} if u else {})})
+    # LauterKnall und Posts gemeinsam zaehlen: Knall-Meldungen dort und Knall-Posts zur selben Zeit sind ein Ereignis
+    for k in knall:
+        von = datetime.fromisoformat(k.get("seit") or k["zeit"]) - timedelta(minutes=30)
+        bis = datetime.fromisoformat(k["zeit"]) + timedelta(minutes=30)
+        dazu = [m for m in neu if {"Knall", "Explosion"} & set(m.get("signale", []))
+                and von <= datetime.fromisoformat(m["zeit"]) <= bis]
+        leute = {m["_autor"] for m in dazu}
+        if not leute:
+            continue
+        summe = k.get("_summe", 0)
+        k["titel"] += f" · dazu {len(leute)} " + ("Post" if len(leute) == 1 else "Posts")
+        k["beispiele"] = [{"titel": m["titel"][:140], "link": m["link"], "quelle": m["quelle"]} for m in dazu[:4]]
+        satz = next((m["ki_satz"] for m in dazu if m.get("ki_satz")), "")
+        if satz:
+            k["ki_satz"] = satz
+        if not k.get("haeufung") and summe + len(leute) >= 5:
+            k.update({"haeufung": True, "leute": summe + len(leute)})
+        elif k.get("haeufung"):
+            k["leute"] = summe + len(leute)
+        # eine eigene Haeufung aus denselben Posts waere doppelt
+        links = {m["link"] for m in dazu}
+        haeufungen = [h for h in haeufungen if h.get("quelle") != "Häufung im Netz"
+                      or not any(b["link"] in links for b in h.get("beispiele", []))]
     mit_signal = [m for m in neu if m.get("signale")]
     ohne_signal = [m for m in neu if not m.get("signale")]
     protokoll.append(f"Live aus dem Netz: {len(mit_signal)} Beitraege mit Signalwort, {len(ohne_signal)} weitere "

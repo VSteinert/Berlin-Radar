@@ -232,33 +232,135 @@ class Speicher:
                 "gelesen_seit_start": self.gelesen, "beitraege": liste, "auffaellig": auff}
 
 
-def git(*teile, pruefen=True):
+def git(*teile, pruefen=True, ordner=None):
     umgebung = dict(os.environ, GIT_SSH_COMMAND=f"ssh -i {SCHLUESSEL} -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new")
-    return subprocess.run(["git", "-C", str(AUSGABE_ORDNER), *teile], env=umgebung, check=pruefen,
+    return subprocess.run(["git", "-C", str(ordner or AUSGABE_ORDNER), *teile], env=umgebung, check=pruefen,
                           capture_output=True, text=True, timeout=90)
 
 
-def hochladen(daten):
-    """Schreibt strom.json und schiebt sie als einzigen Stand in den Zweig "strom" (ohne Verlauf)."""
-    AUSGABE_ORDNER.mkdir(exist_ok=True)
-    if not (AUSGABE_ORDNER / ".git").exists():
-        git("init", "-q", "-b", "strom")
-        git("config", "user.name", "Berlin-Radar Mitleser")
-        git("config", "user.email", "mitleser@users.noreply.github.com")
-        git("remote", "add", "origin", ZIEL)
-    (AUSGABE_ORDNER / "strom.json").write_text(
-        json.dumps(daten, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    git("add", "strom.json")
-    hat_stand = git("rev-parse", "HEAD", pruefen=False).returncode == 0
-    git("commit", "-q", "--amend" if hat_stand else "--allow-empty-message", "-m", "Bluesky-Strom")
-    erg = git("push", "-q", "-f", "origin", "strom", pruefen=False)
+def hochladen(daten, zweig="strom", datei="strom.json"):
+    """Schreibt die Datei und schiebt sie als einzigen Stand in den Zweig (ohne Verlauf)."""
+    ordner = AUSGABE_ORDNER if zweig == "strom" else HEIM / (zweig + "-ausgabe")
+    ordner.mkdir(exist_ok=True)
+    if not (ordner / ".git").exists():
+        git("init", "-q", "-b", zweig, ordner=ordner)
+        git("config", "user.name", "Berlin-Radar Mitleser", ordner=ordner)
+        git("config", "user.email", "mitleser@users.noreply.github.com", ordner=ordner)
+        git("remote", "add", "origin", ZIEL, ordner=ordner)
+    (ordner / datei).write_text(json.dumps(daten, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    if zweig == "alarm":
+        # GitHub startet bei einem Push den Ablauf, der IM geschobenen Zweig liegt. Deshalb reist er mit.
+        ablauf = ordner / ".github" / "workflows"
+        ablauf.mkdir(parents=True, exist_ok=True)
+        (ablauf / "sammeln.yml").write_bytes((PROJEKT / ".github" / "workflows" / "sammeln.yml").read_bytes())
+        git("add", ".github", ordner=ordner)
+    git("add", datei, ordner=ordner)
+    hat_stand = git("rev-parse", "HEAD", pruefen=False, ordner=ordner).returncode == 0
+    git("commit", "-q", "--amend" if hat_stand else "--allow-empty-message", "-m", zweig, ordner=ordner)
+    erg = git("push", "-q", "-f", "origin", zweig, pruefen=False, ordner=ordner)
     if erg.returncode != 0:
         print("Hochladen fehlgeschlagen:", erg.stderr.strip()[-300:], flush=True)
     return erg.returncode == 0
 
 
 def eigener_stand():
-    return hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    """Aendert sich eine dieser Dateien im GitHub-Projekt, startet der Mitleser neu."""
+    h = hashlib.sha256()
+    for name in ("server/mitleser.py", "sammeln.py", "live_netz.py", "quellen.json"):
+        try:
+            h.update((PROJEKT / name).read_bytes())
+        except OSError:
+            pass
+    return h.hexdigest()
+
+
+# ---------- Waechter: amtliche Quellen und LauterKnall im Minutentakt ----------
+# GitHub sammelt nur alle 5 bis 10 Minuten. Der Waechter schaut jede Minute bei Polizei, Feuerwehr,
+# Bundespolizei, den amtlichen Warnungen und bei LauterKnall nach. Taucht dort etwas Neues auf, schiebt er
+# eine kleine Datei in den Zweig "alarm". Das stoesst bei GitHub sofort einen Sammel-Lauf an.
+
+WAECHTER_QUELLEN = ("Warnung (NINA)", "Polizei Berlin", "Feuerwehr Berlin", "Bundespolizei Berlin")
+ALARM_ABSTAND = 240          # hoechstens ein Alarm alle 4 Minuten
+LAUTERKNALL_ALARM_AB = 5     # so viele Knall-Meldungen in 30 Minuten loesen einen Alarm aus
+
+
+class Waechter:
+    def __init__(self):
+        self.bekannt = None          # Links, die schon gesehen wurden (None = erste Runde, noch nichts melden)
+        self.knall_stand = 0
+        self.letzter_alarm = 0
+        self.runde = 0
+        self.gruende = []
+
+    def pruefen(self, auffaellige_woerter):
+        """Eine Runde. Gibt eine Liste von Gruenden zurueck, wenn es etwas Neues gibt."""
+        sys.path.insert(0, str(PROJEKT)) if str(PROJEKT) not in sys.path else None
+        import sammeln
+        import live_netz
+        self.runde += 1
+        plan = json.loads((PROJEKT / "quellen.json").read_text(encoding="utf-8"))
+        gesehen, gruende = set(), []
+        for q in plan.get("primaer", []):
+            if q.get("name") not in WAECHTER_QUELLEN:
+                continue
+            try:
+                roh = sammeln.hole_roh  # nur ein Versuch und kurze Wartezeit, damit die Runde nicht haengt
+                sammeln.hole_roh = lambda url, versuche=1, wartezeit=12, hoechstens=None: roh(url, 1, 12, hoechstens)
+                try:
+                    eintraege = sammeln.lies_feed(q["url"], q.get("art", "rss"))
+                finally:
+                    sammeln.hole_roh = roh
+            except Exception as e:
+                if self.runde % 30 == 1:
+                    print("Waechter:", q["name"], "nicht erreichbar:", str(e)[:100], flush=True)
+                continue
+            for e in eintraege:
+                gesehen.add(e["link"])
+                if self.bekannt is not None and e["link"] not in self.bekannt:
+                    gruende.append(f"{q['name']}: {e['titel'][:100]}")
+        if self.bekannt is None:
+            self.bekannt = set()
+        self.bekannt |= gesehen
+        if len(self.bekannt) > 5000:
+            self.bekannt = set(list(self.bekannt)[-3000:])
+
+        if self.runde % 2 == 0:  # LauterKnall nur jede zweite Minute, die Seite ist klein
+            try:
+                jetzt = datetime.now(timezone.utc)
+                frisch = sum(e["anzahl"] for e in live_netz.lauterknall(jetzt, [])
+                             if (jetzt - e["zeit"]).total_seconds() < 1800)
+                if frisch >= LAUTERKNALL_ALARM_AB and frisch >= self.knall_stand + 5:
+                    gruende.append(f"LauterKnall: {frisch} Meldungen in 30 Minuten")
+                    self.knall_stand = frisch
+                elif frisch < LAUTERKNALL_ALARM_AB:
+                    self.knall_stand = 0
+            except Exception as e:
+                if self.runde % 30 == 2:
+                    print("Waechter: LauterKnall nicht erreichbar:", str(e)[:100], flush=True)
+
+        for w in auffaellige_woerter:
+            if w not in self.bekannt:
+                self.bekannt.add(w)
+                gruende.append("Auffälliges Wort bei Bluesky: " + w.split(":", 1)[-1])
+        return gruende
+
+
+async def waechter_schleife(speicher):
+    schleife = asyncio.get_running_loop()
+    w = Waechter()
+    while True:
+        await asyncio.sleep(60)
+        try:
+            woerter_jetzt = ["wort:" + t["wort"] for t in speicher.auffaellig()]
+            gruende = await asyncio.wait_for(schleife.run_in_executor(None, w.pruefen, woerter_jetzt), timeout=150)
+            w.gruende = (w.gruende + gruende)[-10:]
+            if w.gruende and jetzt_s() - w.letzter_alarm >= ALARM_ABSTAND:
+                daten = {"zeit": datetime.now(timezone.utc).isoformat(timespec="seconds"), "gruende": w.gruende}
+                ok = await schleife.run_in_executor(None, hochladen, daten, "alarm", "alarm.json")
+                print("ALARM:", w.gruende, "hochgeladen", ok, flush=True)
+                w.letzter_alarm, w.gruende = jetzt_s(), []
+        except Exception as e:
+            print("Waechter-Fehler:", str(e)[:200], flush=True)
 
 
 async def lesen(speicher):
@@ -309,7 +411,7 @@ async def regelmaessig(speicher):
 
 async def haupt():
     speicher = Speicher()
-    await asyncio.gather(lesen(speicher), regelmaessig(speicher))
+    await asyncio.gather(lesen(speicher), regelmaessig(speicher), waechter_schleife(speicher))
 
 
 if __name__ == "__main__":

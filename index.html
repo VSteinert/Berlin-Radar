@@ -226,7 +226,7 @@
     if (m.warnung) { var e = document.createElement("span"); e.className = "eil"; e.textContent = "WARNUNG"; meta.appendChild(e); }
     if (m.breaking) { var bk = document.createElement("span"); bk.className = "eil"; bk.textContent = "BREAKING"; meta.appendChild(bk); }
     if (m.fruehwarnung) { var fw = document.createElement("span"); fw.className = "fw"; fw.textContent = "FRÜHWARNUNG · " + m.redaktionen + " Redaktionen in " + m.minuten + " Min"; meta.appendChild(fw); }
-    if (m.haeufung) { var hf = document.createElement("span"); hf.className = "haeufung"; hf.textContent = "HÄUFUNG · " + (m.minuten ? m.leute + (m.quelle === "LauterKnall" ? " Meldungen in " : " Leute in ") + m.minuten + " Min" : m.leute + " Meldungen"); meta.appendChild(hf); }
+    if (m.haeufung) { var hf = document.createElement("span"); hf.className = "haeufung"; hf.textContent = "HÄUFUNG · " + (m.minuten ? m.leute + (m.quelle === "LauterKnall" ? " Meldungen und Posts in " : " Leute in ") + m.minuten + " Min" : m.leute + " Meldungen und Posts"); meta.appendChild(hf); }
     if (Array.isArray(m.signale) && m.signale.length) { var sg = document.createElement("span"); sg.className = "thema"; sg.textContent = m.signale[0]; meta.appendChild(sg); }
     if (m.unbestaetigt && !m.haeufung) { var ub = document.createElement("span"); ub.className = "zeuge"; ub.textContent = "unbestätigt"; meta.appendChild(ub); }
     if (m.top) { var tp = document.createElement("span"); tp.className = "plus"; tp.textContent = "Top-Thema, keine Eilmeldung"; meta.appendChild(tp); }
