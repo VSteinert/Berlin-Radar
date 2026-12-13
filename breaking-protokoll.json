@@ -3421,7 +3421,19 @@
   "bund": 1
  },
  {
-  "zeit": "2026-12-13T15:10:38+00:00",
+  "zeit": "2026-12-13T15:16:17+00:00",
+  "titel": "Neue Doppelspitze: Berliner BSW setzt auf King und Lindemann",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Berliner Verlag",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 3,
+  "bund": 0
+ },
+ {
+  "zeit": "2026-12-13T15:16:17+00:00",
   "titel": "Die Polizei verfolgte ihn mit GPS-Daten: 15-Jähriger stiehlt Reisebus und fährt eine Stunde quer durch Berlin",
   "ausgeloest": false,
   "redaktionen": [
