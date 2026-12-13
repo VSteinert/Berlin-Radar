@@ -3345,5 +3345,18 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-13T08:50:42+00:00",
+  "titel": "Todes-Schüsse auf offener Straße in Charlottenburg: Ein Mann stirbt auf dem Gehweg",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Berliner Verlag",
+   "Funke"
+  ],
+  "berlin": 3,
+  "bund": 1
  }
 ]
