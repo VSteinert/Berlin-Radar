@@ -31,6 +31,9 @@ SIGNALE = {
     "Sirenen": ["sirene*", "martinshorn", "blaulicht", "sirens"],
     "Hubschrauber": ["hubschrauber*", "helikopter*", "heli", "helicopter*"],
     "Schüsse": ["schüsse", "schuss", "geschossen", "schießerei", "gunshot*", "shots"],
+    "Gewalt": ["messerangriff", "messerattacke", "messerstecherei", "niedergestochen", "erstochen", "stichverletzung*",
+               "angeschossen", "erschossen", "amok*", "geiselnahme", "stabbing", "stabbed"],
+    "Anschlag": ["anschlag", "brandanschlag", "sabotage", "bombe", "bombendrohung", "sprengsatz"],
     "Polizeieinsatz": ["polizeieinsatz", "großeinsatz", "polizeiaufgebot", "absperrung", "abgesperrt", "evakuiert*", "evakuierung"],
     "Stromausfall": ["stromausfall", "kein strom", "blackout", "power outage", "power cut"],
     "Gasgeruch": ["gasgeruch", "riecht nach gas", "gas leak"],
@@ -291,7 +294,7 @@ def strom_lesen(jetzt, protokoll):
     for a in d.get("auffaellig", []):
         bsp = [{"text": x["text"], "link": link(x), "zeit": zeit(x).isoformat(timespec="seconds"),
                 "quelle": "Bluesky · @" + (x.get("name") or x["did"])} for x in a.get("beispiele", [])]
-        auffaellig.append({"wort": a["wort"], "leute": a["leute"], "beispiele": bsp})
+        auffaellig.append({"wort": a["wort"], "leute": a["leute"], "beispiele": bsp, "akut": a.get("akut")})
     protokoll.append(f"Strom: {len(beitraege)} Beitraege vom Server (Stand vor {alter:.0f} Min), "
                      f"auffaellig: {[a['wort'] for a in auffaellig]}")
     return beitraege, auffaellig
@@ -407,7 +410,7 @@ def live_aus_dem_netz(alt_meldungen, jetzt):
     schon = " ".join(h["titel"].lower() for h in haeufungen)
     for a in auffaellig:
         bsp = a.get("beispiele") or []
-        if not bsp or a["wort"] in schon or len({re.sub(r"\W+", "", x["text"].lower())[:60] for x in bsp}) < 2:
+        if not bsp or not a.get("akut") or a["wort"] in schon or len({re.sub(r"\W+", "", x["text"].lower())[:60] for x in bsp}) < 2:
             continue  # ohne Beispiele oder immer derselbe Text (Kettenpost)
         haeufungen.append({
             "titel": f"{a['leute']} Leute schreiben gerade „{a['wort']}“ in Beiträgen zu Berlin",
@@ -419,7 +422,9 @@ def live_aus_dem_netz(alt_meldungen, jetzt):
     protokoll.append(f"Live aus dem Netz: {len(mit_signal)} Beitraege mit Signalwort, {len(ohne_signal)} weitere "
                      f"zu Berlin, {len(haeufungen)} Haeufungen")
     oben = sorted(haeufungen + [m for m in knall if m.get("haeufung")], key=lambda m: m["zeit"], reverse=True)
-    rest = sorted(mit_signal[:40] + ohne_signal[:60] + [m for m in knall if not m.get("haeufung")],
+    # Beitraege ohne Signalwort werden nicht gezeigt (waren fast nur Politik und Geplauder); sie zaehlen
+    # aber auf dem Server weiter mit, wenn es um auffaellige Woerter geht.
+    rest = sorted(mit_signal[:40] + [m for m in knall if not m.get("haeufung")],
                   key=lambda m: m["zeit"], reverse=True)
     return oben + rest, protokoll, fehler
 

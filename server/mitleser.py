@@ -59,6 +59,16 @@ ORTE = ["Wedding", "Moabit", "Friedrichshain", "Kreuzberg", "Xberg", "Pankow", "
         "Potsdamer Platz", "Bahnhof Zoo", "Zoologischer Garten", "Ringbahn", "BVG", "Stadtautobahn", "A100"]
 _ORT = re.compile(r"(?<!\w)(berlin\w*|" + "|".join(re.escape(o.lower()) for o in ORTE) + r")(?!\w)", re.I)
 
+# Ein auffaelliges Wort zaehlt nur, wenn die Beitraege dazu nach einem akuten Ereignis klingen.
+# "Doener" oder eine gewoehnliche Demo fallen so heraus, eine Demo mit Schuessen nicht.
+_AKUT = re.compile(r"knall|explo|detonat|schüsse|schuss|geschossen|schießerei|messer|stich|gestochen|erstochen|"
+                   r"angriff|angegriffen|attacke|anschlag|sabotage|verletzt|tote[rn]?\b|leiche|polizei|feuerwehr|"
+                   r"rettungs|notarzt|hubschrauber|helikopter|sirene|blaulicht|gesperrt|sperrung|abgesperrt|evakuier|"
+                   r"großbrand|brennt|feuer\b|flammen|rauch|qualm|stromausfall|blackout|kein strom|gasgeruch|gasleck|"
+                   r"bombe|entschärf|amok|geisel|panik|großeinsatz|razzia|sek\b|entgleist|eingestürzt|einsturz|"
+                   r"überschwemm|überflutet|was ist da los|was war das|shooting|stabbing|explosion|police|fire\b", re.I)
+AKUT_ANTEIL = 0.5           # mindestens die Haelfte der Beitraege zu dem Wort muss so klingen
+
 FUELLWOERTER = set("""
 aber alle allem allen aller alles also andere anderen auch beim bereits bisher dabei damit dann dass
 deren dessen deshalb diese diesem diesen dieser dieses doch dort durch eine einem einen einer eines
@@ -180,11 +190,12 @@ class Speicher:
                 treffer.append({"wort": w, "leute": n, "ueblich": round(ueblich, 2)})
         treffer.sort(key=lambda t: t["leute"], reverse=True)
         beginn = (nr_jetzt - FENSTER_EIMER + 1) * EIMER
-        for t in treffer[:8]:
+        for t in treffer[:20]:
             bsp = [b for b in self.beitraege if b["t"] >= beginn and t["wort"] in woerter(b["text"])]
+            t["akut"] = bool(bsp) and sum(1 for b in bsp if _AKUT.search(b["text"])) / len(bsp) >= AKUT_ANTEIL
             t["beispiele"] = [{"did": b["did"], "rkey": b["rkey"], "text": b["text"][:200], "t": b["t"]} for b in bsp[-4:]]
             t["seit"] = bsp[0]["t"] if bsp else beginn
-        return treffer[:8]
+        return [t for t in treffer[:20] if t["akut"]][:8]
 
     def name(self, did):
         """Der lesbare Kontoname zu einer Konto-Nummer (wird nur fuer die Ausgabe nachgeschlagen)."""
