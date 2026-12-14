@@ -3505,5 +3505,17 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-14T13:10:41+00:00",
+  "titel": "Weihnachtsmarkt-Verbot für drei Islamisten in Berlin",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
