@@ -3481,5 +3481,17 @@
    "Berliner Verlag",
    "Springer"
   ]
+ },
+ {
+  "zeit": "2026-12-14T11:00:35+00:00",
+  "titel": "Dr. Motte legt bei Silvesterparty am Brandenburger Tor auf",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
