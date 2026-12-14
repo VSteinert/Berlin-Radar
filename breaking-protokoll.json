@@ -3458,5 +3458,17 @@
   ],
   "berlin": 4,
   "bund": 0
+ },
+ {
+  "zeit": "2026-12-14T07:30:35+00:00",
+  "titel": "Räumungen in der Rigaer Straße 94 – Polizei bereitet Einsatz vor",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Springer"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
