@@ -3542,5 +3542,17 @@
   ],
   "berlin": 3,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-14T16:50:34+00:00",
+  "titel": "Scheiben eingeschlagen - Mehrere Kreisbüros der SPD in Berlin angegriffen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Deutschlandradio",
+   "Funke"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
