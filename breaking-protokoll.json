@@ -3517,5 +3517,17 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-14T14:50:35+00:00",
+  "titel": "Polizei setzt auf Fußfesseln: Weihnachtsmarkt-Verbot für islamistische Gefährder in Berlin",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Funke",
+   "RTL"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
