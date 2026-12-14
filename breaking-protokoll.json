@@ -3554,5 +3554,17 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-14T19:50:35+00:00",
+  "titel": "Unfall: Nach Unfall: Autofahrer wird von Transporter erfasst - tot",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
