@@ -73,7 +73,9 @@ MASTODON = [
 ]
 
 # Nachrichten-Bots und Presse-Konten sind keine Live-Beobachtungen
-_BOT_NAME = re.compile(r"news|bot|ticker|feed|headline|presse|zeitung|rss", re.I)
+# Nachrichten-Bots, Presse, dazu Verkehrs- und Behoerdenkonten (die stehen schon unter Amtlich)
+_BOT_NAME = re.compile(r"news|bot|ticker|feed|headline|presse|zeitung|rss|bvg|opnv|oepnv|vbb|sbahn|s-bahn|"
+                       r"verkehr|info\b|info\.|polizei|feuerwehr", re.I)
 _LINK = re.compile(r"https?://|www\.|\b[a-z0-9-]+\.(de|com|net|org)\b", re.I)
 
 # Sprache von Nachrichten ueber Ereignisse anderswo (Opferzahlen, Ausland, Krieg) statt eigener Beobachtung
@@ -307,11 +309,14 @@ def strom_lesen(jetzt, protokoll):
 
 KI_MODELLE = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct-fp8-fast"]
 KI_MERKER = Path(__file__).resolve().parent / "ki-merker.json"
+KI_FASSUNG = "v2:"               # aendert sich der Auftrag unten, hier hochzaehlen: dann wird alles neu beurteilt
+KI_MINDEST_SCHWERE = 2           # gezeigt wird nur, was gross werden kann; Kleines und Oertliches bleibt draussen
 KI_HOECHSTENS_PRO_LAUF = 30      # so viele neue Kandidaten werden pro Lauf hoechstens beurteilt
 KI_AUFTRAG = """Du pruefst Beitraege aus sozialen Netzen fuer ein Berliner Fruehwarn-Radar.
 Entscheide fuer jeden Beitrag: Berichtet hier jemand von einem AKUTEN Ereignis, das gerade oder in den letzten Stunden in Berlin passiert und das Zeug zur Eilmeldung hat? Gemeint sind zum Beispiel: Gewalttat (Messerangriff, Schuesse), Explosion oder raetselhafte Knalle, Grossbrand, grosser Polizei- oder Rettungseinsatz, Stromausfall, Anschlag oder Sabotage, schweres Unglueck, grosse Stoerung, Evakuierung.
-KEIN Ereignis sind: politische Meinung, Geschichte, Ausland, Sport, Kultur, Werbung, Witze, Redensarten ("die Stimmung explodiert"), Alltag, gewoehnliche Demos oder deren Ankuendigung, Verkehrsmeldungen ohne Notfall, Rueckblicke und Nachrichten ueber Vergangenes, Feuerwerk.
-Schwere: 0 = kein Ereignis, 1 = klein und oertlich, 2 = betrifft viele Menschen oder ein ganzes Viertel, 3 = Grosslage fuer die Stadt.
+KEIN Ereignis sind: politische Meinung, Geschichte, Ausland, Sport, Kultur, Werbung, Witze, Redensarten ("die Stimmung explodiert"), Alltag, gewoehnliche Demos oder deren Ankuendigung, Rueckblicke und Nachrichten ueber Vergangenes, Feuerwerk. KEIN Ereignis sind auch Routine-Meldungen des Nahverkehrs: Bus oder Bahn wird "wegen eines Feuerwehreinsatzes", "Polizeieinsatzes" oder "Notarzteinsatzes" umgeleitet, faellt aus oder faehrt wieder. Das passiert jeden Tag dutzendfach und ist keine Eilmeldung. Ebenso alles, was schon beendet ist.
+Schwere: 0 = kein Ereignis, 1 = klein und oertlich (einzelner Einsatz, kleiner Brand, Unfall), 2 = koennte gross werden oder betrifft viele Menschen (Gewalttat mit Verletzten, raetselhafte laute Knalle, grosse Rauchwolke, auffaellig viele Einsatzkraefte, Stromausfall in einem Viertel), 3 = Grosslage fuer die Stadt.
+Wenn eine Privatperson gerade selbst etwas Ungewoehnliches hoert oder sieht und fragt, was los ist, ist das mindestens Schwere 2.
 Antworte NUR mit einer JSON-Liste, ein Eintrag pro Beitrag, in derselben Reihenfolge:
 [{"nr": 1, "ereignis": true, "schwere": 2, "satz": "Kurzer sachlicher deutscher Satz, was los ist und wo."}]
 Bei "ereignis": false bleibt "satz" leer. Erfinde nichts dazu, was nicht im Beitrag steht."""
@@ -533,32 +538,32 @@ def live_aus_dem_netz(alt_meldungen, jetzt):
 
     # KI als Tuersteher: Beitraege mit Signalwort und auffaellige Woerter sind nur Kandidaten
     def wort_schluessel(a):
-        return "wort:" + a["wort"] + ":" + (a["beispiele"][0]["link"] if a.get("beispiele") else "")
+        return KI_FASSUNG + "wort:" + a["wort"] + ":" + (a["beispiele"][0]["link"] if a.get("beispiele") else "")
 
-    kandidaten = [(m["link"], m["titel"]) for m in neu if m.get("signale")]
+    kandidaten = [(KI_FASSUNG + m["link"], m["titel"]) for m in neu if m.get("signale")]
     kandidaten += [(wort_schluessel(a), " / ".join(x["text"][:160] for x in a["beispiele"]))
                    for a in auffaellig if a.get("akut") and a.get("beispiele")]
     urteile = ki_pruefen(kandidaten, jetzt, protokoll)
     abgelehnt = 0
     for m in list(neu):
-        u = urteile.get(m["link"])
+        u = urteile.get(KI_FASSUNG + m["link"])
         if u is None:
             continue           # noch kein Urteil (KI nicht erreichbar): die Regeln gelten weiter
-        if not u["ok"]:
+        if not u["ok"] or u["schwere"] < KI_MINDEST_SCHWERE:
             neu.remove(m)
             abgelehnt += 1
         else:
             m["ki_satz"], m["schwere"] = u["satz"], u["schwere"]
     if abgelehnt:
-        protokoll.append(f"KI: {abgelehnt} Beitraege aussortiert (kein akutes Ereignis)")
+        protokoll.append(f"KI: {abgelehnt} Beitraege aussortiert (kein akutes oder nur ein kleines Ereignis)")
     haeufungen = haeufungen_finden(neu, jetzt)
     # Auffaellige Woerter aus dem Strom: mehrere Leute schreiben ploetzlich ein sonst seltenes Wort
     schon = " ".join(h["titel"].lower() for h in haeufungen)
     for a in auffaellig:
         bsp = a.get("beispiele") or []
         u = urteile.get(wort_schluessel(a))
-        if u is not None and not u["ok"]:
-            continue  # die KI sieht darin kein Ereignis
+        if u is not None and (not u["ok"] or u["schwere"] < KI_MINDEST_SCHWERE):
+            continue  # die KI sieht darin kein oder nur ein kleines Ereignis
         if not bsp or not a.get("akut") or a["wort"] in schon or len({re.sub(r"\W+", "", x["text"].lower())[:60] for x in bsp}) < 2:
             continue  # ohne Beispiele oder immer derselbe Text (Kettenpost)
         haeufungen.append({
