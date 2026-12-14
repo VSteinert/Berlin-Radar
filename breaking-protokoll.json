@@ -3470,5 +3470,16 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-14T10:10:34+00:00",
+  "titel": "21: Unterbrechung",
+  "ausgeloest": true,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Berliner Verlag",
+   "Springer"
+  ]
  }
 ]
