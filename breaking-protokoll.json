@@ -3493,5 +3493,17 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-14T13:00:38+00:00",
+  "titel": "Kostenlose Sause: Dr. Motte legt Silvester am Brandenburger Tor auf",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
