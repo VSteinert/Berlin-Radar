@@ -21,52 +21,18 @@
   "redaktionen": 9,
   "_woerter": [
    [
-    "begleitet",
-    "dienstag",
-    "durchsucht",
-    "gebaeud",
-    "geraeumt",
-    "gescheh",
-    "haus",
-    "polizei",
-    "riga",
-    "sollt",
-    "strass",
-    "teil",
-    "teilbesetzt",
-    "wohn"
-   ],
-   [
+    "acht",
     "besetzt",
-    "durchsucht",
-    "festgenom",
-    "festnahm",
-    "geraeumt",
-    "haus",
-    "mensch",
-    "polizei",
+    "friedrichshai",
+    "gebaeudekomplex",
+    "polizist",
+    "raeum",
+    "raeumungseinsatz",
     "riga",
     "strass",
     "teilweis",
-    "voruebergehend",
-    "wohn",
-    "wohnungsraeum"
-   ],
-   [
-    "geraeumt",
-    "link",
-    "riga",
-    "strass",
-    "szeneobjekt",
-    "wohn"
-   ],
-   [
-    "geraeumt",
-    "link",
-    "riga",
-    "strass",
-    "szeneobjekt",
-    "wohn"
+    "verletzt",
+    "word"
    ],
    [
     "abend",
@@ -124,22 +90,6 @@
     "wirft"
    ],
    [
-    "einsatz",
-    "hausprojekt",
-    "link",
-    "martialisch",
-    "motiviert",
-    "notwendig",
-    "politisch",
-    "polizeieinsatz",
-    "riga",
-    "rigaer94",
-    "strass",
-    "teilraeum",
-    "teur",
-    "vorgegang"
-   ],
-   [
     "abend",
     "blog",
     "dienstag",
@@ -172,17 +122,23 @@
     "woll"
    ],
    [
-    "armutszeugni",
-    "behauptet",
-    "freiraum",
-    "kreativ",
-    "link",
-    "rechtsverstaendni",
+    "besetz",
+    "besetzt",
+    "dringt",
+    "gerichtsvollzieheri",
+    "gewaltsam",
+    "haus",
+    "hochburg",
+    "laeuft",
+    "linksextrem",
+    "polizei",
+    "polizeihelm",
+    "raeum",
     "riga",
-    "selbst",
-    "stellt",
-    "strass",
-    "szen"
+    "szen",
+    "teil",
+    "wagt",
+    "widerstand"
    ]
   ],
   "seit": "2026-12-14T10:10:34+00:00"
