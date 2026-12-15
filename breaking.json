@@ -21,6 +21,38 @@
   "redaktionen": 8,
   "_woerter": [
    [
+    "bekanntest",
+    "festnahm",
+    "haeus",
+    "laeuft",
+    "linksextrem",
+    "mehrer",
+    "morg",
+    "polizeieinsatz",
+    "raeum",
+    "riga",
+    "strass",
+    "szen",
+    "verletzt"
+   ],
+   [
+    "dienstag",
+    "festnahm",
+    "friedrichshai",
+    "geraeumt",
+    "grosseinsatz",
+    "haus",
+    "hundert",
+    "polizei",
+    "protestier",
+    "raeum",
+    "riga",
+    "strass",
+    "teilbesetzt",
+    "verletzt",
+    "wohn"
+   ],
+   [
     "besetzt",
     "festnahm",
     "friedrichshai",
@@ -50,14 +82,6 @@
     "vorfeld",
     "wohn",
     "zusammenhang"
-   ],
-   [
-    "beschmiert",
-    "buero",
-    "raeum",
-    "riga",
-    "schoeneberg",
-    "strass"
    ],
    [
     "blog",
@@ -91,37 +115,6 @@
     "strass",
     "teilbesetzt",
     "teilraeum",
-    "wohn"
-   ],
-   [
-    "beginnt",
-    "bekanntest",
-    "einig",
-    "frueh",
-    "haeus",
-    "linksextrem",
-    "morg",
-    "polizeieinsatz",
-    "raeum",
-    "riga",
-    "strass",
-    "szen",
-    "wohnu"
-   ],
-   [
-    "dienstag",
-    "festnahm",
-    "friedrichshai",
-    "geraeumt",
-    "grosseinsatz",
-    "haus",
-    "polizei",
-    "protest",
-    "raeum",
-    "riga",
-    "strass",
-    "teilbesetzt",
-    "verletzt",
     "wohn"
    ],
    [
