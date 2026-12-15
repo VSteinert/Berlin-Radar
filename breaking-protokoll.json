@@ -3731,5 +3731,17 @@
   ],
   "berlin": 1,
   "bund": 4
+ },
+ {
+  "zeit": "2026-12-15T14:28:26+00:00",
+  "titel": "Räumung in Rigaer Straße 94 - Festnahmen und Verletzte",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Funke",
+   "RTL"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
