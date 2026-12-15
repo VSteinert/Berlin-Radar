@@ -3679,5 +3679,17 @@
   ],
   "berlin": 1,
   "bund": 3
+ },
+ {
+  "zeit": "2026-12-15T09:00:43+00:00",
+  "titel": "Rigaer Straße 94: Festnahmen bei Wohnungsräumungen in besetztem Haus in Berlin",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Deutschlandradio",
+   "Holtzbrinck/DvH",
+   "Springer"
+  ],
+  "berlin": 0,
+  "bund": 3
  }
 ]
