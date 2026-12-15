@@ -22,6 +22,14 @@
   "redaktionen": 9,
   "_woerter": [
    [
+    "geraeumt",
+    "link",
+    "riga",
+    "strass",
+    "szeneobjekt",
+    "wohn"
+   ],
+   [
     "beendet",
     "besetzt",
     "flasch",
@@ -45,6 +53,21 @@
     "polizeieinsatz",
     "riga",
     "szeneobjekt"
+   ],
+   [
+    "bekanntest",
+    "festnahm",
+    "geraeumt",
+    "haeus",
+    "haus",
+    "linksextrem",
+    "raeum",
+    "riga",
+    "strass",
+    "szen",
+    "teilbesetzt",
+    "verletzt",
+    "wohn"
    ],
    [
     "begleitet",
@@ -189,35 +212,6 @@
     "teilraeum",
     "uebergeb",
     "wohn"
-   ],
-   [
-    "angreifer",
-    "attackiert",
-    "durchsucht",
-    "einsatz",
-    "einsatzkraeft",
-    "gerichtsvollzieh",
-    "ihre",
-    "polizei",
-    "raeum",
-    "riga",
-    "strass",
-    "weitet",
-    "wohn",
-    "woll"
-   ],
-   [
-    "armutszeugni",
-    "behauptet",
-    "freiraum",
-    "kreativ",
-    "link",
-    "rechtsverstaendni",
-    "riga",
-    "selbst",
-    "stellt",
-    "strass",
-    "szen"
    ]
   ],
   "seit": "2026-12-14T10:10:34+00:00"
