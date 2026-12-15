@@ -3796,5 +3796,19 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-15T19:10:45+00:00",
+  "titel": "Rigaer Straße 94: Vier Wohnungen geräumt - Polizei durchsucht Gebäude",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 4
  }
 ]
