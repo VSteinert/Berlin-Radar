@@ -3604,5 +3604,18 @@
   ],
   "berlin": 0,
   "bund": 4
+ },
+ {
+  "zeit": "2026-12-15T06:00:35+00:00",
+  "titel": "Räumung der Rigaer 94: Polizei zersägt die Tür – aus dem Haus fliegen Raketen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutschlandradio",
+   "Funke",
+   "Springer"
+  ],
+  "berlin": 1,
+  "bund": 3
  }
 ]
