@@ -3743,5 +3743,18 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-15T14:40:34+00:00",
+  "titel": "Berlin und Brandenburg richten Asyldokumentationsstelle ein",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Berliner Verlag",
+   "Funke"
+  ],
+  "berlin": 3,
+  "bund": 1
  }
 ]
