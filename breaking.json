@@ -87,16 +87,6 @@
     "verletzt"
    ],
    [
-    "einsatzlag",
-    "linksextrem",
-    "minist",
-    "riga",
-    "schwierig",
-    "strass",
-    "szen",
-    "zaehlt"
-   ],
-   [
     "beworf",
     "blog",
     "dienstag",
@@ -171,8 +161,7 @@
    ],
    [
     "ebnet",
-    "eigentuemer",
-    "folgt",
+    "eigentuem",
     "gefall",
     "gerichtsvollzieheri",
     "grossaufgebot",
@@ -182,14 +171,13 @@
     "miet",
     "polizei",
     "riga",
+    "rigaer94",
     "strass",
-    "trupp",
     "tuer",
-    "unte"
+    "unterbring"
    ],
    [
     "2000",
-    "beginnt",
     "besetz",
     "besetzt",
     "boell",
@@ -203,7 +191,17 @@
     "polizist",
     "raeum",
     "riga",
-    "teilraeum"
+    "teil",
+    "teilraeum",
+    "vollzieht"
+   ],
+   [
+    "haus",
+    "linksextrem",
+    "polizei",
+    "raeumt",
+    "szen",
+    "wohn"
    ]
   ],
   "seit": "2026-12-14T10:10:34+00:00"
