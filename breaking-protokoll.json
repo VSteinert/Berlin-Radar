@@ -3717,5 +3717,19 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-15T13:40:41+00:00",
+  "titel": "Linkes Szeneobjekt: Böller und Feuerlöschpulver gegen Polizei - acht Verletzte",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "FAZ",
+   "RTL",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 4
  }
 ]
