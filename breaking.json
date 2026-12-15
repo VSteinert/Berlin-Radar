@@ -1,9 +1,9 @@
 {
  "thema": {
-  "titel": "Berlin-Friedrichshain - Räumungseinsatz in der Rigaer Straße 94; Polizei meldet mehr als 30 Festnahmen",
-  "quelle": "Deutschlandfunk",
-  "link": "https://www.deutschlandfunk.de/raeumungseinsatz-in-der-rigaer-strasse-94-polizei-meldet-mehr-als-30-festnahmen-100.html",
-  "zeit": "2026-12-15T09:07:52+00:00",
+  "titel": "Polizei räumt in Berlin Wohnungen eines Hauses der linksextremen Szene",
+  "quelle": "Tagesschau",
+  "link": "https://www.tagesschau.de/video/video-1701328.html",
+  "zeit": "2026-12-15T06:37:48+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Kurier",
@@ -18,34 +18,6 @@
   ],
   "redaktionen": 8,
   "_woerter": [
-   [
-    "besetzt",
-    "festnahm",
-    "friedrichshai",
-    "gebaeudekomplex",
-    "meldet",
-    "polizei",
-    "raeumt",
-    "raeumungseinsatz",
-    "riga",
-    "strass",
-    "teilweis"
-   ],
-   [
-    "besetzt",
-    "festgenomm",
-    "festnahm",
-    "geraeumt",
-    "grosseinsatz",
-    "haus",
-    "laeuft",
-    "mensch",
-    "riga",
-    "strass",
-    "teilweis",
-    "wohn",
-    "wohnungsraeum"
-   ],
    [
     "beamt",
     "bewohn",
@@ -64,6 +36,53 @@
     "treppenhau",
     "verletzt",
     "wehr"
+   ],
+   [
+    "bewohn",
+    "bilder",
+    "friedrichshai",
+    "gegenueb",
+    "haus",
+    "polizist",
+    "riga",
+    "steh",
+    "strass",
+    "teilbesetzt",
+    "teilraeum",
+    "wohn"
+   ],
+   [
+    "demonstrier",
+    "dienstagmorg",
+    "friedrichshai",
+    "geraeumt",
+    "grosseinsatz",
+    "haus",
+    "hundert",
+    "polizei",
+    "protest",
+    "raeum",
+    "reisst",
+    "riga",
+    "strass",
+    "teilbesetzt",
+    "tuer",
+    "wohn"
+   ],
+   [
+    "begonn",
+    "dage",
+    "demonstrier",
+    "einsatz",
+    "friedrichshai",
+    "geraeumt",
+    "hundert",
+    "mensch",
+    "polizist",
+    "raeum",
+    "riga",
+    "wohn",
+    "zahlreich"
    ],
    [
     "darauf",
@@ -105,6 +124,32 @@
     "strass",
     "tuer",
     "viertel"
+   ],
+   [
+    "2000",
+    "beginnt",
+    "besetz",
+    "besetzt",
+    "boell",
+    "dach",
+    "durchsetz",
+    "flieg",
+    "grosseinsatz",
+    "haus",
+    "hausprojekt",
+    "polizei",
+    "polizist",
+    "raeum",
+    "riga",
+    "teilraeum"
+   ],
+   [
+    "haus",
+    "linksextrem",
+    "polizei",
+    "raeumt",
+    "szen",
+    "wohn"
    ],
    [
     "besetzt",
