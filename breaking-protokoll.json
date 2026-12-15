@@ -3641,5 +3641,30 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-15T08:00:36+00:00",
+  "titel": "Linkes Szeneobjekt: Räumungseinsatz in linker Hochburg - mehr als 30 Festnahmen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Berliner Verlag",
+   "Springer"
+  ],
+  "berlin": 1,
+  "bund": 3
+ },
+ {
+  "zeit": "2026-12-15T08:00:36+00:00",
+  "titel": "Berlin: Räumung der »Rigaer 94« hat begonnen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Deutschlandradio",
+   "Funke",
+   "Spiegel"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
