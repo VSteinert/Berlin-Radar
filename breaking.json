@@ -21,36 +21,17 @@
   "redaktionen": 8,
   "_woerter": [
    [
-    "begonn",
-    "beobachtet",
-    "brandenburg",
-    "einsatzlag",
-    "haus",
-    "innenminist",
-    "linksextrem",
-    "minist",
-    "polizei",
-    "raeum",
-    "riga",
-    "schwierig",
-    "strass",
-    "szen",
-    "zaehlt"
-   ],
-   [
-    "bekanntest",
+    "besetzt",
     "festnahm",
-    "haeus",
-    "laeuft",
-    "linksextrem",
-    "mehrer",
-    "morg",
-    "polizeieinsatz",
-    "raeum",
+    "friedrichshai",
+    "gebaeudekomplex",
+    "meldet",
+    "polizei",
+    "raeumt",
+    "raeumungseinsatz",
     "riga",
     "strass",
-    "szen",
-    "verletzt"
+    "teilweis"
    ],
    [
     "dienstag",
@@ -70,17 +51,50 @@
     "wohn"
    ],
    [
-    "besetzt",
-    "festnahm",
-    "friedrichshai",
-    "gebaeudekomplex",
-    "meldet",
+    "begonn",
+    "beobachtet",
+    "brandenburg",
+    "einsatzlag",
+    "haus",
+    "innenminist",
+    "linksextrem",
+    "minist",
     "polizei",
+    "raeum",
+    "riga",
+    "schwierig",
+    "strass",
+    "szen",
+    "zaehlt"
+   ],
+   [
+    "angerueckt",
+    "besetzt",
+    "boell",
+    "festnahm",
+    "flieg",
+    "friedrichshai",
+    "gerichtsvollzieheri",
+    "grossaufgebot",
+    "haus",
+    "polizei",
+    "polizist",
     "raeumt",
-    "raeumungseinsatz",
     "riga",
     "strass",
-    "teilweis"
+    "stund",
+    "teilraeum",
+    "verletzt"
+   ],
+   [
+    "einsatzlag",
+    "linksextrem",
+    "minist",
+    "riga",
+    "schwierig",
+    "strass",
+    "szen",
+    "zaehlt"
    ],
    [
     "beworf",
@@ -141,25 +155,6 @@
     "wohn"
    ],
    [
-    "angriff",
-    "begleitet",
-    "bekanntest",
-    "betritt",
-    "bewegt",
-    "einig",
-    "etwa",
-    "gerichtsvollzieheri",
-    "haeus",
-    "link",
-    "protest",
-    "raeum",
-    "riga",
-    "strass",
-    "szen",
-    "szeneobjekt",
-    "vollzog"
-   ],
-   [
     "begonn",
     "dage",
     "demonstrier",
@@ -173,6 +168,24 @@
     "riga",
     "wohn",
     "zahlreich"
+   ],
+   [
+    "ebnet",
+    "eigentuemer",
+    "folgt",
+    "gefall",
+    "gerichtsvollzieheri",
+    "grossaufgebot",
+    "haus",
+    "hausprojekt",
+    "linksradikal",
+    "miet",
+    "polizei",
+    "riga",
+    "strass",
+    "trupp",
+    "tuer",
+    "unte"
    ],
    [
     "2000",
@@ -191,14 +204,6 @@
     "raeum",
     "riga",
     "teilraeum"
-   ],
-   [
-    "haus",
-    "linksextrem",
-    "polizei",
-    "raeumt",
-    "szen",
-    "wohn"
    ]
   ],
   "seit": "2026-12-14T10:10:34+00:00"
