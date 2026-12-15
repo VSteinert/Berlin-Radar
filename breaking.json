@@ -1,9 +1,9 @@
 {
  "thema": {
-  "titel": "Polizei räumt in Berlin Wohnungen eines Hauses der linksextremen Szene",
-  "quelle": "Tagesschau",
-  "link": "https://www.tagesschau.de/video/video-1701328.html",
-  "zeit": "2026-12-15T06:37:48+00:00",
+  "titel": "Teilräumung der Rigaer Straße 94 in Bildern",
+  "quelle": "rbb24",
+  "link": "https://www.rbb24.de/panorama/beitrag/2026/12/teilraeumung-rigaer-strasse-94-besetztes-haus-polizei-berlin.html",
+  "zeit": "2026-12-15T10:22:00+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Kurier",
@@ -15,7 +15,6 @@
    "Welt",
    "Zeit",
    "n-tv",
-   "rbb24",
    "taz"
   ],
   "redaktionen": 8,
@@ -49,23 +48,6 @@
     "teilbesetzt",
     "verletzt",
     "wohn"
-   ],
-   [
-    "begonn",
-    "beobachtet",
-    "brandenburg",
-    "einsatzlag",
-    "haus",
-    "innenminist",
-    "linksextrem",
-    "minist",
-    "polizei",
-    "raeum",
-    "riga",
-    "schwierig",
-    "strass",
-    "szen",
-    "zaehlt"
    ],
    [
     "angerueckt",
@@ -104,31 +86,6 @@
     "riga",
     "strass",
     "teilraeum"
-   ],
-   [
-    "brandenburg",
-    "gross",
-    "haus",
-    "theater",
-    "wiedereroeffnet"
-   ],
-   [
-    "attack",
-    "beschmiert",
-    "besetzt",
-    "buero",
-    "haus",
-    "lass",
-    "polizei",
-    "raeum",
-    "raeumt",
-    "riga",
-    "schoeneberg",
-    "strass",
-    "vermut",
-    "vorfeld",
-    "wohn",
-    "zusammenhang"
    ],
    [
     "bewohn",
@@ -175,33 +132,6 @@
     "strass",
     "tuer",
     "unterbring"
-   ],
-   [
-    "2000",
-    "besetz",
-    "besetzt",
-    "boell",
-    "dach",
-    "durchsetz",
-    "flieg",
-    "grosseinsatz",
-    "haus",
-    "hausprojekt",
-    "polizei",
-    "polizist",
-    "raeum",
-    "riga",
-    "teil",
-    "teilraeum",
-    "vollzieht"
-   ],
-   [
-    "haus",
-    "linksextrem",
-    "polizei",
-    "raeumt",
-    "szen",
-    "wohn"
    ]
   ],
   "seit": "2026-12-14T10:10:34+00:00"
