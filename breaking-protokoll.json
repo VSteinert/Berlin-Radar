@@ -3617,5 +3617,17 @@
   ],
   "berlin": 1,
   "bund": 3
+ },
+ {
+  "zeit": "2026-12-15T06:40:34+00:00",
+  "titel": "Wetter: Regen und graue Wolken: So wird das Wetter bis Donnerstag",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Deutschlandradio",
+   "Funke"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
