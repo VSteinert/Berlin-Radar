@@ -21,17 +21,19 @@
   "redaktionen": 8,
   "_woerter": [
    [
-    "besetzt",
+    "bekanntest",
     "festnahm",
-    "friedrichshai",
-    "gebaeudekomplex",
-    "meldet",
-    "polizei",
-    "raeumt",
-    "raeumungseinsatz",
+    "haeus",
+    "laeuft",
+    "linksextrem",
+    "mehrer",
+    "morg",
+    "polizeieinsatz",
+    "raeum",
     "riga",
     "strass",
-    "teilweis"
+    "szen",
+    "verletzt"
    ],
    [
     "dienstag",
@@ -49,6 +51,36 @@
     "teilbesetzt",
     "verletzt",
     "wohn"
+   ],
+   [
+    "besetzt",
+    "festnahm",
+    "friedrichshai",
+    "gebaeudekomplex",
+    "meldet",
+    "polizei",
+    "raeumt",
+    "raeumungseinsatz",
+    "riga",
+    "strass",
+    "teilweis"
+   ],
+   [
+    "blog",
+    "dienstag",
+    "einsatz",
+    "entwickl",
+    "friedrichshai",
+    "ganz",
+    "gerichtsvollzieheri",
+    "laeuft",
+    "live",
+    "raeum",
+    "riga",
+    "strass",
+    "teilraeum",
+    "unterbricht",
+    "zwischenfaell"
    ],
    [
     "begonn",
@@ -85,25 +117,6 @@
     "stund",
     "teilraeum",
     "verletzt"
-   ],
-   [
-    "beworf",
-    "blog",
-    "dienstag",
-    "entwickl",
-    "friedrichshai",
-    "ganz",
-    "kritisiert",
-    "laeuft",
-    "live",
-    "miet",
-    "morg",
-    "politik",
-    "polizisti",
-    "raeum",
-    "riga",
-    "strass",
-    "teilraeum"
    ],
    [
     "attack",
