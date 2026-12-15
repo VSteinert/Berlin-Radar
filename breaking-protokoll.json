@@ -3666,5 +3666,18 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-15T08:30:43+00:00",
+  "titel": "Polizeieinsatz in der Rigaer Straße 94 - Räumung beginnt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Berliner Verlag",
+   "Springer"
+  ],
+  "berlin": 1,
+  "bund": 3
  }
 ]
