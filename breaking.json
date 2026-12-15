@@ -1,16 +1,16 @@
 {
  "thema": {
-  "titel": "Berlin-Friedrichshain - Räumungseinsatz in der Rigaer Straße 94 beginnt",
-  "quelle": "Deutschlandfunk",
-  "link": "https://www.deutschlandfunk.de/raeumungseinsatz-in-der-rigaer-strasse-94-beginnt-100.html",
-  "zeit": "2026-12-15T07:17:26+00:00",
+  "titel": "Polizeieinsatz in der Rigaer Straße 94 - Räumung beginnt",
+  "quelle": "Tagesschau",
+  "link": "https://www.tagesschau.de/inland/regional/berlin/berlin-rigaer-strasse-94-raeumung-100.html",
+  "zeit": "2026-12-15T07:33:22+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Kurier",
    "Berliner Morgenpost",
    "Berliner Zeitung",
+   "Deutschlandfunk",
    "Spiegel",
-   "Tagesschau",
    "Tagesspiegel",
    "Welt",
    "n-tv",
@@ -18,6 +18,19 @@
   ],
   "redaktionen": 8,
   "_woerter": [
+   [
+    "beginnt",
+    "begonn",
+    "besetzt",
+    "friedrichshai",
+    "gebaeudekomplex",
+    "polizeieinsatz",
+    "raeum",
+    "raeumungseinsatz",
+    "riga",
+    "strass",
+    "teilweis"
+   ],
    [
     "beginnt",
     "bekanntest",
@@ -34,17 +47,23 @@
     "wohn"
    ],
    [
-    "beginnt",
-    "begonn",
-    "besetzt",
+    "bewohn",
+    "blog",
+    "dienstagmorg",
+    "einsatz",
+    "entwickl",
     "friedrichshai",
-    "gebaeudekomplex",
-    "polizeieinsatz",
+    "haustu",
+    "laeuft",
+    "live",
+    "offe",
+    "polizist",
     "raeum",
-    "raeumungseinsatz",
     "riga",
     "strass",
-    "teilweis"
+    "teilraeum",
+    "verletzt",
+    "wehr"
    ],
    [
     "darauf",
@@ -209,28 +228,6 @@
     "schwerpunkt",
     "strass",
     "teilraeum",
-    "wohn"
-   ],
-   [
-    "angekuendigt",
-    "benachbart",
-    "bleibt",
-    "einsatz",
-    "gerichtsvollzieherinn",
-    "geschloss",
-    "grosseinsat",
-    "grundschul",
-    "herau",
-    "hotspot",
-    "linksextrem",
-    "polizei",
-    "pruef",
-    "pyro",
-    "raeumpanz",
-    "reisst",
-    "riga",
-    "treff",
-    "tuer",
     "wohn"
    ]
   ],
