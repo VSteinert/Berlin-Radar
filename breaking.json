@@ -1,9 +1,9 @@
 {
  "thema": {
-  "titel": "Rigaer Straße 94: Vier Wohnungen geräumt - Polizei durchsucht Gebäude",
+  "titel": "Teilräumung der Rigaer Straße 94 in Bildern",
   "quelle": "rbb24",
-  "link": "https://www.rbb24.de/panorama/beitrag/2026/12/termin-raeumung-wohnungen-rigaer-strasse-94-polizei-berlin.html",
-  "zeit": "2026-12-15T17:54:23+00:00",
+  "link": "https://www.rbb24.de/panorama/beitrag/2026/12/teilraeumung-rigaer-strasse-94-besetztes-haus-polizei-berlin.html",
+  "zeit": "2026-12-15T18:26:49+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Kurier",
@@ -20,6 +20,22 @@
   ],
   "redaktionen": 9,
   "_woerter": [
+   [
+    "begleitet",
+    "dienstag",
+    "durchsucht",
+    "gebaeud",
+    "geraeumt",
+    "gescheh",
+    "haus",
+    "polizei",
+    "riga",
+    "sollt",
+    "strass",
+    "teil",
+    "teilbesetzt",
+    "wohn"
+   ],
    [
     "abend",
     "acht",
@@ -63,36 +79,6 @@
     "riga",
     "szeneobjekt",
     "uebergeb",
-    "wohn"
-   ],
-   [
-    "acht",
-    "besetzt",
-    "friedrichshai",
-    "gebaeudekomplex",
-    "polizist",
-    "raeum",
-    "raeumungseinsatz",
-    "riga",
-    "strass",
-    "teilweis",
-    "verletzt",
-    "word"
-   ],
-   [
-    "begleitet",
-    "dienstag",
-    "durchsucht",
-    "gebaeud",
-    "geraeumt",
-    "gescheh",
-    "haus",
-    "polizei",
-    "riga",
-    "sollt",
-    "strass",
-    "teil",
-    "teilbesetzt",
     "wohn"
    ],
    [
