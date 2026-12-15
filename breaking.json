@@ -37,13 +37,17 @@
     "wohn"
    ],
    [
-    "betritt",
-    "gerichtsvollzieheri",
-    "link",
-    "raeum",
+    "besetzt",
+    "festnahm",
+    "friedrichshai",
+    "gebaeudekomplex",
+    "meldet",
+    "polizei",
+    "raeumt",
+    "raeumungseinsatz",
     "riga",
     "strass",
-    "szeneobjekt"
+    "teilweis"
    ],
    [
     "blog",
@@ -66,19 +70,6 @@
     "teilraeum"
    ],
    [
-    "besetzt",
-    "festnahm",
-    "friedrichshai",
-    "gebaeudekomplex",
-    "meldet",
-    "polizei",
-    "raeumt",
-    "raeumungseinsatz",
-    "riga",
-    "strass",
-    "teilweis"
-   ],
-   [
     "bewohn",
     "bilder",
     "friedrichshai",
@@ -91,38 +82,6 @@
     "teilbesetzt",
     "teilraeum",
     "wohn"
-   ],
-   [
-    "beginnt",
-    "bekanntest",
-    "einig",
-    "frueh",
-    "haeus",
-    "linksextrem",
-    "morg",
-    "polizeieinsatz",
-    "raeum",
-    "riga",
-    "strass",
-    "szen",
-    "wohnu"
-   ],
-   [
-    "barrikad",
-    "begonn",
-    "bekanntest",
-    "festnahm",
-    "frueh",
-    "haeus",
-    "hochburg",
-    "link",
-    "morg",
-    "polizei",
-    "raeum",
-    "raeumungseinsatz",
-    "szen",
-    "szeneobjekt",
-    "trifft"
    ],
    [
     "begonn",
@@ -138,41 +97,6 @@
     "riga",
     "wohn",
     "zahlreich"
-   ],
-   [
-    "ebne",
-    "faellt",
-    "gerichtsvollzieheri",
-    "grossaufgebot",
-    "hausprojekt",
-    "kuendigt",
-    "linksradikal",
-    "polizei",
-    "riga",
-    "strass",
-    "tuer",
-    "verbarrikadiert",
-    "versucht"
-   ],
-   [
-    "darauf",
-    "einsatzkraeft",
-    "freiwillig",
-    "friedrichshai",
-    "frueh",
-    "kein",
-    "laeuft",
-    "morg",
-    "oeffn",
-    "polizei",
-    "raeum",
-    "riga",
-    "stadt",
-    "strass",
-    "szeneobjekt",
-    "tausend",
-    "tuer",
-    "vorbereitet"
    ],
    [
     "2000",
