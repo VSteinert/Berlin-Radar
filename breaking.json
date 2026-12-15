@@ -21,6 +21,45 @@
   "redaktionen": 8,
   "_woerter": [
    [
+    "besetzt",
+    "festnahm",
+    "friedrichshai",
+    "gebaeudekomplex",
+    "meldet",
+    "polizei",
+    "raeumt",
+    "raeumungseinsatz",
+    "riga",
+    "strass",
+    "teilweis"
+   ],
+   [
+    "attack",
+    "beschmiert",
+    "besetzt",
+    "buero",
+    "haus",
+    "lass",
+    "polizei",
+    "raeum",
+    "raeumt",
+    "riga",
+    "schoeneberg",
+    "strass",
+    "vermut",
+    "vorfeld",
+    "wohn",
+    "zusammenhang"
+   ],
+   [
+    "beschmiert",
+    "buero",
+    "raeum",
+    "riga",
+    "schoeneberg",
+    "strass"
+   ],
+   [
     "blog",
     "dienstag",
     "entwickl",
@@ -28,6 +67,7 @@
     "ganz",
     "gerichtsvollzieheri",
     "haus",
+    "helm",
     "kritisiert",
     "laeuft",
     "live",
@@ -54,6 +94,21 @@
     "wohn"
    ],
    [
+    "beginnt",
+    "bekanntest",
+    "einig",
+    "frueh",
+    "haeus",
+    "linksextrem",
+    "morg",
+    "polizeieinsatz",
+    "raeum",
+    "riga",
+    "strass",
+    "szen",
+    "wohnu"
+   ],
+   [
     "dienstag",
     "festnahm",
     "friedrichshai",
@@ -68,6 +123,25 @@
     "teilbesetzt",
     "verletzt",
     "wohn"
+   ],
+   [
+    "angriff",
+    "begleitet",
+    "bekanntest",
+    "betritt",
+    "bewegt",
+    "einig",
+    "etwa",
+    "gerichtsvollzieheri",
+    "haeus",
+    "link",
+    "protest",
+    "raeum",
+    "riga",
+    "strass",
+    "szen",
+    "szeneobjekt",
+    "vollzog"
    ],
    [
     "begonn",
