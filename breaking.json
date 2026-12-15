@@ -1,9 +1,9 @@
 {
  "thema": {
-  "titel": "Berlin-Friedrichshain - Räumungseinsatz in der Rigaer Straße 94 beginnt",
+  "titel": "Berlin-Friedrichshain - Räumungseinsatz in der Rigaer Straße 94; Polizei meldet mehr als 30 Festnahmen",
   "quelle": "Deutschlandfunk",
-  "link": "https://www.deutschlandfunk.de/raeumungseinsatz-in-der-rigaer-strasse-94-beginnt-100.html",
-  "zeit": "2026-12-15T07:39:58+00:00",
+  "link": "https://www.deutschlandfunk.de/raeumungseinsatz-in-der-rigaer-strasse-94-polizei-meldet-mehr-als-30-festnahmen-100.html",
+  "zeit": "2026-12-15T08:11:51+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Kurier",
@@ -12,11 +12,25 @@
    "Spiegel",
    "Tagesspiegel",
    "Welt",
+   "Zeit",
    "n-tv",
    "rbb24"
   ],
   "redaktionen": 8,
   "_woerter": [
+   [
+    "besetzt",
+    "festnahm",
+    "friedrichshai",
+    "gebaeudekomplex",
+    "meldet",
+    "polizei",
+    "raeumt",
+    "raeumungseinsatz",
+    "riga",
+    "strass",
+    "teilweis"
+   ],
    [
     "beamt",
     "bewohn",
@@ -37,17 +51,11 @@
     "wehr"
    ],
    [
-    "beginnt",
-    "begonn",
-    "besetzt",
-    "friedrichshai",
-    "gebaeudekomplex",
-    "polizeieinsatz",
-    "raeum",
+    "festnahm",
+    "hochburg",
+    "link",
     "raeumungseinsatz",
-    "riga",
-    "strass",
-    "teilweis"
+    "szeneobjekt"
    ],
    [
     "darauf",
@@ -91,24 +99,6 @@
     "viertel"
    ],
    [
-    "beginnt",
-    "begonn",
-    "bekanntest",
-    "einig",
-    "haeus",
-    "link",
-    "polizeieinsatz",
-    "polizeipanz",
-    "raeum",
-    "repo",
-    "riga",
-    "strass",
-    "szen",
-    "vorgefahr",
-    "welt",
-    "wohn"
-   ],
-   [
     "2000",
     "begonn",
     "besetzt",
@@ -131,48 +121,6 @@
     "strass",
     "stund",
     "tuer"
-   ],
-   [
-    "acht",
-    "aktiv",
-    "berichtet",
-    "friedrichshai",
-    "ganz",
-    "geraeumt",
-    "grossaufgebot",
-    "herm",
-    "link",
-    "meist",
-    "mobilisiert",
-    "protest",
-    "report",
-    "riga",
-    "strass",
-    "szen",
-    "vermummt",
-    "welt",
-    "wohn"
-   ],
-   [
-    "besetzt",
-    "dienstag",
-    "erst",
-    "erwartet",
-    "formiert",
-    "friedrichshai",
-    "gebaeudekomplex",
-    "gilt",
-    "haus",
-    "linksextr",
-    "plant",
-    "polizei",
-    "protest",
-    "raeum",
-    "riga",
-    "schwerpunkt",
-    "strass",
-    "teilraeum",
-    "wohn"
    ]
   ],
   "seit": "2026-12-14T10:10:34+00:00"
