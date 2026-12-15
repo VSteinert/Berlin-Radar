@@ -3578,5 +3578,18 @@
   ],
   "berlin": 0,
   "bund": 3
+ },
+ {
+  "zeit": "2026-12-15T02:50:40+00:00",
+  "titel": "Rigaer Straße 94 - Großaufgebot der Berliner Polizei für Teilräumung von linksextremem Szenetreff im Einsatz",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "Spiegel"
+  ],
+  "berlin": 0,
+  "bund": 4
  }
 ]
