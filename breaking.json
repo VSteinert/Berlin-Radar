@@ -21,6 +21,19 @@
   "redaktionen": 8,
   "_woerter": [
    [
+    "besetzt",
+    "festnahm",
+    "friedrichshai",
+    "gebaeudekomplex",
+    "meldet",
+    "polizei",
+    "raeumt",
+    "raeumungseinsatz",
+    "riga",
+    "strass",
+    "teilweis"
+   ],
+   [
     "dienstag",
     "festnahm",
     "friedrichshai",
@@ -36,34 +49,6 @@
     "teilbesetzt",
     "verletzt",
     "wohn"
-   ],
-   [
-    "besetzt",
-    "festnahm",
-    "friedrichshai",
-    "gebaeudekomplex",
-    "meldet",
-    "polizei",
-    "raeumt",
-    "raeumungseinsatz",
-    "riga",
-    "strass",
-    "teilweis"
-   ],
-   [
-    "bekanntest",
-    "festnahm",
-    "haeus",
-    "laeuft",
-    "linksextrem",
-    "mehrer",
-    "morg",
-    "polizeieinsatz",
-    "raeum",
-    "riga",
-    "strass",
-    "szen",
-    "verletzt"
    ],
    [
     "begonn",
@@ -153,25 +138,6 @@
     "wohn"
    ],
    [
-    "angriff",
-    "begleitet",
-    "bekanntest",
-    "betritt",
-    "bewegt",
-    "einig",
-    "etwa",
-    "gerichtsvollzieheri",
-    "haeus",
-    "link",
-    "protest",
-    "raeum",
-    "riga",
-    "strass",
-    "szen",
-    "szeneobjekt",
-    "vollzog"
-   ],
-   [
     "begonn",
     "dage",
     "demonstrier",
@@ -221,6 +187,14 @@
     "teil",
     "teilraeum",
     "vollzieht"
+   ],
+   [
+    "haus",
+    "linksextrem",
+    "polizei",
+    "raeumt",
+    "szen",
+    "wohn"
    ]
   ],
   "seit": "2026-12-14T10:10:34+00:00"
