@@ -22,6 +22,25 @@
   "redaktionen": 9,
   "_woerter": [
    [
+    "besetzt",
+    "einsatz",
+    "friedrichshai",
+    "gerichtsvollzieheri",
+    "haus",
+    "hochburg",
+    "link",
+    "polizei",
+    "raeumt",
+    "raeumungstitel",
+    "riga",
+    "stoe",
+    "strass",
+    "szeneviertel",
+    "teilweis",
+    "vollstreckt",
+    "wohn"
+   ],
+   [
     "acht",
     "besetzt",
     "friedrichshai",
@@ -34,6 +53,38 @@
     "teilweis",
     "verletzt",
     "word"
+   ],
+   [
+    "begleitet",
+    "dienstag",
+    "durchsucht",
+    "gebaeud",
+    "geraeumt",
+    "gescheh",
+    "haus",
+    "polizei",
+    "riga",
+    "sollt",
+    "strass",
+    "teil",
+    "teilbesetzt",
+    "wohn"
+   ],
+   [
+    "besetzt",
+    "durchsucht",
+    "eigentuem",
+    "festnahm",
+    "haus",
+    "mensch",
+    "polizei",
+    "riga",
+    "strass",
+    "teilweis",
+    "uebergeb",
+    "voruebergehend",
+    "wohn",
+    "wohnungsraeum"
    ],
    [
     "abend",
@@ -121,25 +172,6 @@
     "weitet",
     "wohn",
     "woll"
-   ],
-   [
-    "besetz",
-    "besetzt",
-    "dringt",
-    "gerichtsvollzieheri",
-    "gewaltsam",
-    "haus",
-    "hochburg",
-    "laeuft",
-    "linksextrem",
-    "polizei",
-    "polizeihelm",
-    "raeum",
-    "riga",
-    "szen",
-    "teil",
-    "wagt",
-    "widerstand"
    ]
   ],
   "seit": "2026-12-14T10:10:34+00:00"
