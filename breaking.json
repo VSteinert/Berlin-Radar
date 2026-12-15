@@ -20,6 +20,21 @@
   "_woerter": [
    [
     "besetzt",
+    "festgenomm",
+    "festnahm",
+    "geraeumt",
+    "grosseinsatz",
+    "haus",
+    "laeuft",
+    "mensch",
+    "riga",
+    "strass",
+    "teilweis",
+    "wohn",
+    "wohnungsraeum"
+   ],
+   [
+    "besetzt",
     "festnahm",
     "friedrichshai",
     "gebaeudekomplex",
@@ -49,13 +64,6 @@
     "treppenhau",
     "verletzt",
     "wehr"
-   ],
-   [
-    "festnahm",
-    "hochburg",
-    "link",
-    "raeumungseinsatz",
-    "szeneobjekt"
    ],
    [
     "darauf",
