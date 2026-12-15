@@ -30,6 +30,14 @@
     "wohn"
    ],
    [
+    "geraeumt",
+    "link",
+    "riga",
+    "strass",
+    "szeneobjekt",
+    "wohn"
+   ],
+   [
     "beendet",
     "besetzt",
     "flasch",
@@ -196,22 +204,6 @@
     "teilraeum",
     "teur",
     "vorgegang"
-   ],
-   [
-    "abend",
-    "blog",
-    "dienstag",
-    "entwickl",
-    "friedrichshai",
-    "geraeumt",
-    "laeuft",
-    "live",
-    "polizei",
-    "riga",
-    "strass",
-    "teilraeum",
-    "uebergeb",
-    "wohn"
    ]
   ],
   "seit": "2026-12-14T10:10:34+00:00"
