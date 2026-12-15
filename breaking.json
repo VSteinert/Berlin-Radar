@@ -9,15 +9,42 @@
    "Berliner Kurier",
    "Berliner Morgenpost",
    "Berliner Zeitung",
+   "Deutschlandfunk",
    "Spiegel",
    "Tagesspiegel",
    "Welt",
    "Zeit",
    "n-tv",
-   "rbb24"
+   "rbb24",
+   "taz"
   ],
   "redaktionen": 8,
   "_woerter": [
+   [
+    "dienstag",
+    "festnahm",
+    "friedrichshai",
+    "geraeumt",
+    "grosseinsatz",
+    "haus",
+    "polizei",
+    "protest",
+    "raeum",
+    "riga",
+    "strass",
+    "teilbesetzt",
+    "verletzt",
+    "wohn"
+   ],
+   [
+    "betritt",
+    "gerichtsvollzieheri",
+    "link",
+    "raeum",
+    "riga",
+    "strass",
+    "szeneobjekt"
+   ],
    [
     "blog",
     "dienstag",
@@ -39,6 +66,19 @@
     "teilraeum"
    ],
    [
+    "besetzt",
+    "festnahm",
+    "friedrichshai",
+    "gebaeudekomplex",
+    "meldet",
+    "polizei",
+    "raeumt",
+    "raeumungseinsatz",
+    "riga",
+    "strass",
+    "teilweis"
+   ],
+   [
     "bewohn",
     "bilder",
     "friedrichshai",
@@ -53,22 +93,36 @@
     "wohn"
    ],
    [
-    "demonstrier",
-    "dienstagmorg",
-    "friedrichshai",
-    "geraeumt",
-    "grosseinsatz",
-    "haus",
-    "hundert",
-    "polizei",
-    "protest",
+    "beginnt",
+    "bekanntest",
+    "einig",
+    "frueh",
+    "haeus",
+    "linksextrem",
+    "morg",
+    "polizeieinsatz",
     "raeum",
-    "reisst",
     "riga",
     "strass",
-    "teilbesetzt",
-    "tuer",
-    "wohn"
+    "szen",
+    "wohnu"
+   ],
+   [
+    "barrikad",
+    "begonn",
+    "bekanntest",
+    "festnahm",
+    "frueh",
+    "haeus",
+    "hochburg",
+    "link",
+    "morg",
+    "polizei",
+    "raeum",
+    "raeumungseinsatz",
+    "szen",
+    "szeneobjekt",
+    "trifft"
    ],
    [
     "begonn",
@@ -84,6 +138,21 @@
     "riga",
     "wohn",
     "zahlreich"
+   ],
+   [
+    "ebne",
+    "faellt",
+    "gerichtsvollzieheri",
+    "grossaufgebot",
+    "hausprojekt",
+    "kuendigt",
+    "linksradikal",
+    "polizei",
+    "riga",
+    "strass",
+    "tuer",
+    "verbarrikadiert",
+    "versucht"
    ],
    [
     "darauf",
@@ -104,27 +173,6 @@
     "tausend",
     "tuer",
     "vorbereitet"
-   ],
-   [
-    "2000",
-    "abgesperrt",
-    "aufgebroch",
-    "einsatz",
-    "friedrichshai",
-    "gilt",
-    "haustu",
-    "herau",
-    "kurz",
-    "mitternacht",
-    "polizist",
-    "raeum",
-    "raeumpanz",
-    "reisst",
-    "riga",
-    "sperrzon",
-    "strass",
-    "tuer",
-    "viertel"
    ],
    [
     "2000",
@@ -151,26 +199,6 @@
     "raeumt",
     "szen",
     "wohn"
-   ],
-   [
-    "besetzt",
-    "boell",
-    "dach",
-    "flieg",
-    "haus",
-    "herau",
-    "innenhof",
-    "linksextrem",
-    "polizei",
-    "raeum",
-    "raeumfahrzeug",
-    "raeumt",
-    "reisst",
-    "riga",
-    "rueckt",
-    "strass",
-    "tuer",
-    "verbarrikadiert"
    ]
   ],
   "seit": "2026-12-14T10:10:34+00:00"
