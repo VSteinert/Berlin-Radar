@@ -3,7 +3,7 @@
   "titel": "Berlin-Friedrichshain - Räumungseinsatz in der Rigaer Straße 94; Polizei meldet mehr als 30 Festnahmen",
   "quelle": "Deutschlandfunk",
   "link": "https://www.deutschlandfunk.de/raeumungseinsatz-in-der-rigaer-strasse-94-polizei-meldet-mehr-als-30-festnahmen-100.html",
-  "zeit": "2026-12-15T08:11:51+00:00",
+  "zeit": "2026-12-15T09:07:52+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Kurier",
@@ -20,6 +20,19 @@
   "_woerter": [
    [
     "besetzt",
+    "festnahm",
+    "friedrichshai",
+    "gebaeudekomplex",
+    "meldet",
+    "polizei",
+    "raeumt",
+    "raeumungseinsatz",
+    "riga",
+    "strass",
+    "teilweis"
+   ],
+   [
+    "besetzt",
     "festgenomm",
     "festnahm",
     "geraeumt",
@@ -32,19 +45,6 @@
     "teilweis",
     "wohn",
     "wohnungsraeum"
-   ],
-   [
-    "besetzt",
-    "festnahm",
-    "friedrichshai",
-    "gebaeudekomplex",
-    "meldet",
-    "polizei",
-    "raeumt",
-    "raeumungseinsatz",
-    "riga",
-    "strass",
-    "teilweis"
    ],
    [
     "beamt",
@@ -107,28 +107,24 @@
     "viertel"
    ],
    [
-    "2000",
-    "begonn",
     "besetzt",
     "boell",
     "dach",
-    "einsatz",
     "flieg",
-    "friedrichshai",
     "haus",
     "herau",
-    "lauf",
-    "naechst",
+    "innenhof",
+    "linksextrem",
     "polizei",
-    "polizist",
     "raeum",
     "raeumfahrzeug",
     "raeumt",
     "reisst",
     "riga",
+    "rueckt",
     "strass",
-    "stund",
-    "tuer"
+    "tuer",
+    "verbarrikadiert"
    ]
   ],
   "seit": "2026-12-14T10:10:34+00:00"
