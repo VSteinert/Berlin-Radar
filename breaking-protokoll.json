@@ -3756,5 +3756,19 @@
   ],
   "berlin": 3,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-15T14:50:39+00:00",
+  "titel": "Berlin-Friedrichshain - Acht verletzte Polizisten bei Räumungseinsatz in Rigaer Straße",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Deutschlandradio",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 5
  }
 ]
