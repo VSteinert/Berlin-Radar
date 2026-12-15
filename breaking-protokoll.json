@@ -3591,5 +3591,18 @@
   ],
   "berlin": 0,
   "bund": 4
+ },
+ {
+  "zeit": "2026-12-15T04:30:43+00:00",
+  "titel": "Erster Protest formiert sich – Teilräumung von besetztem Haus in Berlin erwartet",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutschlandradio",
+   "Spiegel",
+   "Springer"
+  ],
+  "berlin": 0,
+  "bund": 4
  }
 ]
