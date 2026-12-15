@@ -3770,5 +3770,19 @@
   ],
   "berlin": 0,
   "bund": 5
+ },
+ {
+  "zeit": "2026-12-15T15:40:34+00:00",
+  "titel": "Justizkooperation für Asylverfahren: Gemeinsam schneller werden",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Berliner Verlag",
+   "Funke",
+   "taz"
+  ],
+  "berlin": 4,
+  "bund": 1
  }
 ]
