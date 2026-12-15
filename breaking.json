@@ -1,15 +1,16 @@
 {
  "thema": {
-  "titel": "Polizei räumt in Berlin Wohnungen eines Hauses der linksextremen Szene",
+  "titel": "Räumung in Rigaer Straße 94 - Festnahmen und Verletzte",
   "quelle": "Tagesschau",
-  "link": "https://www.tagesschau.de/video/video-1701328.html",
-  "zeit": "2026-12-15T06:37:48+00:00",
+  "link": "https://www.tagesschau.de/inland/regional/berlin/berlin-rigaer-strasse-94-raeumung-100.html",
+  "zeit": "2026-12-15T12:37:39+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Kurier",
    "Berliner Morgenpost",
    "Berliner Zeitung",
    "Deutschlandfunk",
+   "FAZ",
    "Spiegel",
    "Tagesspiegel",
    "Welt",
@@ -21,12 +22,62 @@
   "redaktionen": 8,
   "_woerter": [
    [
-    "beschmiert",
-    "buero",
+    "besetzt",
+    "festnahm",
+    "friedrichshai",
+    "gebaeudekomplex",
+    "meldet",
+    "polizei",
+    "raeumt",
+    "raeumungseinsatz",
+    "riga",
+    "strass",
+    "teilweis"
+   ],
+   [
+    "beginnt",
+    "friedrichshai",
+    "polizei",
     "raeum",
     "riga",
-    "schoeneberg",
     "strass"
+   ],
+   [
+    "besetz",
+    "besetzt",
+    "dringt",
+    "gerichtsvollzieheri",
+    "gewaltsam",
+    "haus",
+    "hochburg",
+    "laeuft",
+    "linksextrem",
+    "miet",
+    "mittwoch",
+    "polizei",
+    "polizeischutz",
+    "raeum",
+    "riga",
+    "szen",
+    "teil",
+    "widerstand"
+   ],
+   [
+    "abbruch",
+    "angerueckt",
+    "droht",
+    "friedrichshai",
+    "gerichtsvo",
+    "gerichtsvollzieheri",
+    "grossaufgebot",
+    "haus",
+    "konnt",
+    "polizei",
+    "raeum",
+    "riga",
+    "strass",
+    "stund",
+    "teilraeum"
    ],
    [
     "bekanntest",
@@ -78,6 +129,25 @@
     "zwischenfaell"
    ],
    [
+    "anwalt",
+    "bevor",
+    "bewohn",
+    "einig",
+    "greift",
+    "grue",
+    "linksextrem",
+    "linkspartei",
+    "polizei",
+    "raeumt",
+    "regiert",
+    "riga",
+    "senat",
+    "strass",
+    "szen",
+    "verhandelt",
+    "wohn"
+   ],
+   [
     "begonn",
     "beobachtet",
     "brandenburg",
@@ -93,25 +163,6 @@
     "strass",
     "szen",
     "zaehlt"
-   ],
-   [
-    "angerueckt",
-    "besetzt",
-    "boell",
-    "festnahm",
-    "flieg",
-    "friedrichshai",
-    "gerichtsvollzieheri",
-    "grossaufgebot",
-    "haus",
-    "polizei",
-    "polizist",
-    "raeumt",
-    "riga",
-    "strass",
-    "stund",
-    "teilraeum",
-    "verletzt"
    ],
    [
     "attack",
@@ -166,14 +217,6 @@
     "teil",
     "teilraeum",
     "vollzieht"
-   ],
-   [
-    "haus",
-    "linksextrem",
-    "polizei",
-    "raeumt",
-    "szen",
-    "wohn"
    ]
   ],
   "seit": "2026-12-14T10:10:34+00:00"
