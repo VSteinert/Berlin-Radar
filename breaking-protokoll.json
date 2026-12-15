@@ -3566,5 +3566,17 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-15T02:10:35+00:00",
+  "titel": "Rigaer Straße: Linksextreme Hochburg: Polizei-Großeinsatz wegen Räumung",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Spiegel"
+  ],
+  "berlin": 0,
+  "bund": 3
  }
 ]
