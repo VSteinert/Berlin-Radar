@@ -3691,5 +3691,19 @@
   ],
   "berlin": 0,
   "bund": 3
+ },
+ {
+  "zeit": "2026-12-15T10:50:34+00:00",
+  "titel": "Berlin-Friedrichshain - Räumungseinsatz in der Rigaer Straße 94; Polizei meldet mehr als 30 Festnahmen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "RTL",
+   "Spiegel"
+  ],
+  "berlin": 1,
+  "bund": 4
  }
 ]
