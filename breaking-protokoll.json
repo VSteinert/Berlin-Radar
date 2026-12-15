@@ -3784,5 +3784,17 @@
   ],
   "berlin": 4,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-15T15:50:35+00:00",
+  "titel": "Berlins erster Queerbeauftragter hört auf – was ihm am meisten wehtut",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Funke",
+   "Springer"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
