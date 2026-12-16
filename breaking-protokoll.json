@@ -3975,5 +3975,18 @@
   ],
   "berlin": 3,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-16T18:10:39+00:00",
+  "titel": "Berliner Bezirksbürgermeister: Linker scheitert bei Bürgermeisterwahl in Berlin-Neukölln",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Berliner Verlag",
+   "Funke"
+  ],
+  "berlin": 3,
+  "bund": 1
  }
 ]
