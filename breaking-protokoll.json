@@ -3834,5 +3834,17 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-16T12:20:33+00:00",
+  "titel": "77. Internationale Filmfestspiele Berlin: Regisseur Gus Van Sant erhält Goldenen Ehrenbären der Berlinale",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
