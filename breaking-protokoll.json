@@ -3869,5 +3869,17 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-16T13:50:38+00:00",
+  "titel": "Berlinale - Goldener Ehrenbär für US-Filmregisseur Gus Van Sant",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutschlandradio",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
