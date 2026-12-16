@@ -3822,5 +3822,17 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-16T12:00:34+00:00",
+  "titel": "Berlinale 2027: Regisseur Gus Van Sant erhält Ehrenbär",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
