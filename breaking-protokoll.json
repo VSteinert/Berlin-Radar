@@ -3988,5 +3988,18 @@
   ],
   "berlin": 3,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-16T19:30:43+00:00",
+  "titel": "Umstrittener Linken-Politiker: Bürgermeisterkandidat Abed scheitert bei Wahl in Berlin-Neukölln",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Berliner Verlag",
+   "Holtzbrinck/DvH",
+   "RTL"
+  ],
+  "berlin": 3,
+  "bund": 1
  }
 ]
