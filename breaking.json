@@ -22,14 +22,6 @@
   "redaktionen": 9,
   "_woerter": [
    [
-    "geraeumt",
-    "link",
-    "riga",
-    "strass",
-    "szeneobjekt",
-    "wohn"
-   ],
-   [
     "beendet",
     "besetzt",
     "flasch",
@@ -45,21 +37,6 @@
     "strass",
     "szeneobjekt",
     "teil",
-    "wohn"
-   ],
-   [
-    "bekanntest",
-    "festnahm",
-    "geraeumt",
-    "haeus",
-    "haus",
-    "linksextrem",
-    "raeum",
-    "riga",
-    "strass",
-    "szen",
-    "teilbesetzt",
-    "verletzt",
     "wohn"
    ],
    [
@@ -175,22 +152,6 @@
     "wirft"
    ],
    [
-    "einsatz",
-    "hausprojekt",
-    "link",
-    "martialisch",
-    "motiviert",
-    "notwendig",
-    "politisch",
-    "polizeieinsatz",
-    "riga",
-    "rigaer94",
-    "strass",
-    "teilraeum",
-    "teur",
-    "vorgegang"
-   ],
-   [
     "abend",
     "blog",
     "dienstag",
@@ -221,6 +182,19 @@
     "weitet",
     "wohn",
     "woll"
+   ],
+   [
+    "armutszeugni",
+    "behauptet",
+    "freiraum",
+    "kreativ",
+    "link",
+    "rechtsverstaendni",
+    "riga",
+    "selbst",
+    "stellt",
+    "strass",
+    "szen"
    ]
   ],
   "seit": "2026-12-14T10:10:34+00:00"
