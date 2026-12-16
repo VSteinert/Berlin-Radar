@@ -7,11 +7,27 @@
   "breaking": true,
   "bestaetigt": [
    "Berliner Morgenpost",
+   "Deutschlandfunk",
    "Tagesspiegel",
    "Zeit"
   ],
-  "redaktionen": 4,
+  "redaktionen": 5,
   "_woerter": [
+   [
+    "berlinal",
+    "ehrenba",
+    "ehrenbaer",
+    "erhaelt",
+    "filmfestspiel",
+    "filmregisseur",
+    "fotograf",
+    "golden",
+    "kuenstlerisch",
+    "lebenswerk",
+    "musik",
+    "sant",
+    "teilt"
+   ],
    [
     "2027",
     "berlinal",
