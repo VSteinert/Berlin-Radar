@@ -35,6 +35,21 @@
     "wohn"
    ],
    [
+    "bekanntest",
+    "festnahm",
+    "geraeumt",
+    "haeus",
+    "haus",
+    "linksextrem",
+    "raeum",
+    "riga",
+    "strass",
+    "szen",
+    "teilbesetzt",
+    "verletzt",
+    "wohn"
+   ],
+   [
     "begleitet",
     "dienstag",
     "durchsucht",
@@ -105,24 +120,6 @@
     "teilbesetzt",
     "teilraeum",
     "wohn"
-   ],
-   [
-    "acht",
-    "demo",
-    "durchsucht",
-    "greift",
-    "haus",
-    "kaffe",
-    "link",
-    "polizeigewerkschaft",
-    "polizist",
-    "raeum",
-    "riga",
-    "soli",
-    "stand",
-    "strass",
-    "verletzt",
-    "wirft"
    ]
   ],
   "seit": "2026-12-14T10:10:34+00:00"
