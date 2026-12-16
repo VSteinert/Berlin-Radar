@@ -3950,5 +3950,17 @@
   ],
   "berlin": 0,
   "bund": 4
+ },
+ {
+  "zeit": "2026-12-16T17:44:55+00:00",
+  "titel": "Linken-Kandidat Abed nicht zum Neuköllner Bürgermeister gewählt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
