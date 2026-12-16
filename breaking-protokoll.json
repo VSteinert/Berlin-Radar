@@ -3810,5 +3810,17 @@
   ],
   "berlin": 1,
   "bund": 4
+ },
+ {
+  "zeit": "2026-12-16T08:40:37+00:00",
+  "titel": "Protest für die Rigaer 94: Demo endet vorzeitig – und chaotisch",
+  "ausgeloest": false,
+  "redaktionen": [
+   "RTL",
+   "Spiegel",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
