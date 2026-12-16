@@ -22,21 +22,16 @@
   "redaktionen": 9,
   "_woerter": [
    [
-    "beendet",
-    "besetzt",
-    "flasch",
-    "flieg",
-    "hand",
-    "haus",
-    "inzwisch",
-    "link",
-    "polizeieinsatz",
-    "polizist",
+    "blog",
+    "dienstagabend",
+    "entwickl",
+    "friedrichshai",
+    "geraeumt",
+    "live",
+    "polizei",
     "riga",
-    "stein",
     "strass",
-    "szeneobjekt",
-    "teil",
+    "uebergeb",
     "wohn"
    ],
    [
@@ -73,28 +68,6 @@
     "teilweis",
     "vollstreckt",
     "wohn"
-   ],
-   [
-    "angegriff",
-    "dari",
-    "einsaetz",
-    "ever",
-    "frie",
-    "gefahr",
-    "gewalt",
-    "landeschef",
-    "link",
-    "linksextrem",
-    "polizist",
-    "pyrotechnik",
-    "riga",
-    "sieht",
-    "stefa",
-    "stein",
-    "strass",
-    "szen",
-    "szeneobjekt",
-    "warnt"
    ],
    [
     "abend",
@@ -152,22 +125,6 @@
     "wirft"
    ],
    [
-    "abend",
-    "blog",
-    "dienstag",
-    "entwickl",
-    "friedrichshai",
-    "geraeumt",
-    "laeuft",
-    "live",
-    "polizei",
-    "riga",
-    "strass",
-    "teilraeum",
-    "uebergeb",
-    "wohn"
-   ],
-   [
     "angreifer",
     "attackiert",
     "durchsucht",
@@ -182,19 +139,6 @@
     "weitet",
     "wohn",
     "woll"
-   ],
-   [
-    "armutszeugni",
-    "behauptet",
-    "freiraum",
-    "kreativ",
-    "link",
-    "rechtsverstaendni",
-    "riga",
-    "selbst",
-    "stellt",
-    "strass",
-    "szen"
    ]
   ],
   "seit": "2026-12-14T10:10:34+00:00"
