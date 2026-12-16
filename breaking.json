@@ -1,32 +1,19 @@
 {
  "thema": {
-  "titel": "Statistik - Gender Pay Gap: Frauen verdienen 15 Prozent weniger als Männer",
-  "quelle": "Deutschlandfunk",
-  "link": "https://www.deutschlandfunk.de/gender-pay-gap-frauen-verdienen-15-prozent-weniger-als-maenner-100.html",
-  "zeit": "2026-12-16T15:32:17+00:00",
+  "titel": "Frauen in Berlin verdienen zehn Prozent weniger als Männer",
+  "quelle": "rbb24",
+  "link": "https://www.rbb24.de/wirtschaft/beitrag/2026/12/berlin-brandenburg-frauen-maenner-gehalt-gender-pay-gap.html",
+  "zeit": "2026-12-16T15:35:51+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Morgenpost",
+   "Deutschlandfunk",
    "Spiegel",
    "Süddeutsche",
-   "Zeit",
-   "rbb24"
+   "Zeit"
   ],
   "redaktionen": 6,
   "_woerter": [
-   [
-    "alter",
-    "brandenburg",
-    "bundesland",
-    "frau",
-    "maenn",
-    "prozent",
-    "qualifikatio",
-    "unterschied",
-    "verdien",
-    "wenig",
-    "zehn"
-   ],
    [
     "etwa",
     "frau",
@@ -39,6 +26,19 @@
     "verdien",
     "verkleinert",
     "wenig"
+   ],
+   [
+    "alter",
+    "brandenburg",
+    "bundesland",
+    "frau",
+    "maenn",
+    "prozent",
+    "qualifikatio",
+    "unterschied",
+    "verdien",
+    "wenig",
+    "zehn"
    ],
    [
     "altersbereich",
