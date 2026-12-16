@@ -3896,5 +3896,20 @@
   ],
   "berlin": 1,
   "bund": 5
+ },
+ {
+  "zeit": "2026-12-16T15:10:39+00:00",
+  "titel": "Statistik - Gender Pay Gap: Frauen verdienen 15 Prozent weniger als Männer",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Deutschlandradio",
+   "Funke",
+   "Holtzbrinck/DvH",
+   "Spiegel",
+   "Süddeutsche"
+  ],
+  "berlin": 1,
+  "bund": 5
  }
 ]
