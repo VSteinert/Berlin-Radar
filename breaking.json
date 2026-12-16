@@ -1,9 +1,9 @@
 {
  "thema": {
-  "titel": "Teilräumung der Rigaer Straße 94 in Bildern",
-  "quelle": "rbb24",
-  "link": "https://www.rbb24.de/panorama/beitrag/2026/12/teilraeumung-rigaer-strasse-94-besetztes-haus-polizei-berlin.html",
-  "zeit": "2026-12-15T18:26:49+00:00",
+  "titel": "Räumung in Rigaer Straße 94 - Festnahmen und Verletzte",
+  "quelle": "Tagesschau",
+  "link": "https://www.tagesschau.de/inland/regional/berlin/berlin-rigaer-strasse-94-raeumung-100.html",
+  "zeit": "2026-12-15T22:11:56+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Kurier",
@@ -12,11 +12,11 @@
    "Deutschlandfunk",
    "FAZ",
    "Spiegel",
-   "Tagesschau",
    "Tagesspiegel",
    "Welt",
    "Zeit",
    "n-tv",
+   "rbb24",
    "taz"
   ],
   "redaktionen": 9,
@@ -105,20 +105,6 @@
     "strass",
     "uebergibt",
     "verletzt",
-    "wohn"
-   ],
-   [
-    "bewohn",
-    "bilder",
-    "friedrichshai",
-    "gegenueb",
-    "haus",
-    "polizist",
-    "riga",
-    "steh",
-    "strass",
-    "teilbesetzt",
-    "teilraeum",
     "wohn"
    ]
   ],
