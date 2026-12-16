@@ -3911,5 +3911,18 @@
   ],
   "berlin": 1,
   "bund": 5
+ },
+ {
+  "zeit": "2026-12-16T15:30:35+00:00",
+  "titel": "Noch bevor die Linke in Berlin regiert, könnte ihr größtes Projekt schon gescheitert sein",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Holtzbrinck/DvH",
+   "Spiegel",
+   "Springer"
+  ],
+  "berlin": 0,
+  "bund": 4
  }
 ]
