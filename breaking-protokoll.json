@@ -3881,5 +3881,20 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-16T15:00:36+00:00",
+  "titel": "So viel verdienen Frauen in Berlin und Brandenburg weniger als Männer",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Deutschlandradio",
+   "Funke",
+   "Holtzbrinck/DvH",
+   "Spiegel",
+   "Süddeutsche"
+  ],
+  "berlin": 1,
+  "bund": 5
  }
 ]
