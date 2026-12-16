@@ -3962,5 +3962,18 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-16T18:00:38+00:00",
+  "titel": "Linken-Kandidat Ahmed Abed scheitert bei Bürgermeisterwahl in Berlin-Neukölln",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Berliner Verlag",
+   "Funke"
+  ],
+  "berlin": 3,
+  "bund": 1
  }
 ]
