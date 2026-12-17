@@ -4050,5 +4050,17 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-17T13:20:34+00:00",
+  "titel": "Ahmed Abed erlebt Wahlniederlage in Neukölln: Linke macht Hikel schwere Vorwürfe",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Berliner Verlag",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
