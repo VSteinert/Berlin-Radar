@@ -4074,5 +4074,17 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-17T20:40:33+00:00",
+  "titel": "Berlin: Christoph Keller ist neuer Bezirksbürgermeister von Mitte",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Holtzbrinck/DvH",
+   "taz"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
