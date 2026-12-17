@@ -4026,5 +4026,17 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-17T11:20:41+00:00",
+  "titel": "Pleite für Eralp: Berliner Linke – Rot-Grün-Rot-Gegner von der SPD muss weiter regieren",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Berliner Verlag",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
