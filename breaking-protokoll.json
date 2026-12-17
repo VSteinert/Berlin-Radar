@@ -4038,5 +4038,17 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-17T12:13:58+00:00",
+  "titel": "Personalien: Linker Bürgermeister in Friedrichshain-Kreuzberg",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Berliner Verlag"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
