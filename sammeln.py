@@ -482,6 +482,14 @@ def main():
 
     fehler = []
 
+    # Klatsch, Promi-Geschichten, Horoskope, Rezepte und Ratgeber-Listen gehoeren nicht ins Radar.
+    # Gilt fuer alle Presse-Reiter, nicht fuer Behoerden (Amtlich).
+    kl = plan.get("klatsch", {})
+    ist_klatsch = stichwort_pruefer(kl.get("woerter", ["zzzz"]))
+    klatsch_adr = kl.get("adressen", [])
+    berlin_bezug = stichwort_pruefer(plan.get("breaking", {}).get("berlin_orte", ["Berlin*"]))
+    aussortiert = []
+
     def hole(quelle, rubrik_name):
         """Liest einen Feed. Gibt None zurueck, wenn die Quelle nicht antwortet."""
         try:
@@ -501,6 +509,13 @@ def main():
                 nur_gesehen = True
             if zeit < grenze:
                 continue
+            if rubrik_name != "Amtlich":
+                if ist_klatsch(e["titel"]) or any(t in e["link"] for t in klatsch_adr):
+                    aussortiert.append(e["titel"])
+                    continue
+                # Boulevard-Quellen (z. B. Berliner Kurier): nur Meldungen, die Berlin in der Schlagzeile nennen
+                if quelle.get("nur_mit_berlin_bezug") and not berlin_bezug(e["titel"]):
+                    continue
             m = {"titel": e["titel"], "quelle": quelle["name"], "link": e["link"],
                  "zeit": zeit.isoformat(timespec="seconds"), "_text": e.get("text", "")}
             if quelle.get("warnung"):
@@ -563,6 +578,9 @@ def main():
         if r["id"] not in ("sport", "kultur"):
             for m in r["meldungen"]:
                 pool.setdefault(m["link"], m)
+
+    if aussortiert:
+        print(f"Klatsch aussortiert: {len(set(aussortiert))}")
 
     # 3. Primaerquellen: Behoerden, Parlamente, Gerichte, amtliche Warnungen
     amtlich = {}
