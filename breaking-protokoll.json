@@ -4098,5 +4098,17 @@
   ],
   "berlin": 3,
   "bund": 0
+ },
+ {
+  "zeit": "2026-12-18T14:50:48+00:00",
+  "titel": "Feuerwehreinsatz auf der Strecke: S-Bahn-Verkehr auf der Stadtbahn unterbrochen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 3,
+  "bund": 0
  }
 ]
