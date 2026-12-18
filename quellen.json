@@ -887,7 +887,7 @@
   },
   "buendeln_schwelle": 0.5,
   "klatsch": {
-    "_hinweis": "Schlagzeilen mit diesen Woertern oder Adressteilen kommen in keinen Presse-Reiter (Amtlich ausgenommen). 'Wort*' passt auf den Wortanfang.",
+    "_hinweis": "Schlagzeilen mit diesen Woertern oder Adressteilen kommen in keinen Presse-Reiter (Amtlich ausgenommen). 'Wort*' passt auf den Wortanfang. Ernste Geschichten über Prominente (Prozesse, Todesfälle, Vorwürfe) sollen drin bleiben, deshalb kein allgemeines 'Promi'.",
     "woerter": [
       "Bauer sucht Frau",
       "Dschungelcamp*",
@@ -908,9 +908,6 @@
       "Reality-Star*",
       "Realitystar*",
       "Reality-TV*",
-      "Promi",
-      "Promis",
-      "Promi-*",
       "Star-Paar*",
       "Traumpaar*",
       "Liebes-Aus",
@@ -925,7 +922,6 @@
       "Seitensprung*",
       "fremdgegangen",
       "fremdgehen",
-      "Rosenkrieg*",
       "Prinz Harry",
       "Herzogin Meghan",
       "Meghan Markle",
