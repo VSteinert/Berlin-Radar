@@ -4131,5 +4131,25 @@
   ],
   "berlin": 1,
   "bund": 11
+ },
+ {
+  "zeit": "2026-12-18T19:28:02+00:00",
+  "titel": "Dobrindt will Arbeitsgruppe zu AfD-Verbotsverfahren offenbar nicht einberufen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutsche Welle",
+   "FAZ",
+   "Funke",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 10
  }
 ]
