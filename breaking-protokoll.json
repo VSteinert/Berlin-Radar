@@ -4151,5 +4151,26 @@
   ],
   "berlin": 1,
   "bund": 10
+ },
+ {
+  "zeit": "2026-12-18T19:40:59+00:00",
+  "titel": "Bundesinnenminister - Dobrindt offenbar gegen Arbeitsgruppe zu AfD-Verbotsantrag, Kanzleramt kündigt Beratungen an",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutsche Welle",
+   "Deutschlandradio",
+   "FAZ",
+   "Funke",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 11
  }
 ]
