@@ -4086,5 +4086,17 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-18T14:07:46+00:00",
+  "titel": "Berlin: S-Bahn wegen Feuerwehreinsatz unterbrochen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 3,
+  "bund": 0
  }
 ]
