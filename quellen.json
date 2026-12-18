@@ -29,7 +29,8 @@
         {
           "name": "Berliner Kurier",
           "url": "https://www.berliner-kurier.de/feed.xml",
-          "nur_berlin": false
+          "nur_berlin": false,
+          "nur_mit_berlin_bezug": true
         },
         {
           "name": "taz",
@@ -884,5 +885,76 @@
       "Boxer*"
     ]
   },
-  "buendeln_schwelle": 0.5
+  "buendeln_schwelle": 0.5,
+  "klatsch": {
+    "_hinweis": "Schlagzeilen mit diesen Woertern oder Adressteilen kommen in keinen Presse-Reiter (Amtlich ausgenommen). 'Wort*' passt auf den Wortanfang.",
+    "woerter": [
+      "Bauer sucht Frau",
+      "Dschungelcamp*",
+      "Ich bin ein Star",
+      "Promi Big Brother",
+      "Sommerhaus der Stars",
+      "Germany's Next Topmodel",
+      "GNTM",
+      "DSDS",
+      "Der Bachelor",
+      "Bachelorette",
+      "Love Island",
+      "Temptation Island",
+      "Let's Dance",
+      "Das Supertalent",
+      "Are You The One",
+      "Kampf der Realitystars",
+      "Reality-Star*",
+      "Realitystar*",
+      "Reality-TV*",
+      "Promi",
+      "Promis",
+      "Promi-*",
+      "Star-Paar*",
+      "Traumpaar*",
+      "Liebes-Aus",
+      "Liebesaus",
+      "Ehe-Aus",
+      "Liebes-Comeback",
+      "Liebesglück",
+      "Babyglück",
+      "Baby-Glück",
+      "Babybauch*",
+      "frisch verliebt",
+      "Seitensprung*",
+      "fremdgegangen",
+      "fremdgehen",
+      "Rosenkrieg*",
+      "Prinz Harry",
+      "Herzogin Meghan",
+      "Meghan Markle",
+      "Prinzessin Kate",
+      "Kate Middleton",
+      "Royals",
+      "Horoskop*",
+      "Tageshoroskop*",
+      "Sternzeichen*",
+      "Mondkalender*",
+      "Numerologie*",
+      "Rezept für*",
+      "Rezeptidee*",
+      "Rezept-Tipp*",
+      "Backrezept*",
+      "Kochrezept*",
+      "Omas Rezept*",
+      "verraten, ob",
+      "Diese Zeichen verraten",
+      "Geschenkideen*"
+    ],
+    "adressen": [
+      "/promi",
+      "/stars/",
+      "/leute/",
+      "/horoskop",
+      "/rezepte/",
+      "/royals/",
+      "/unterhaltung/"
+    ]
+  }
 }
