@@ -4205,5 +4205,19 @@
   ],
   "berlin": 0,
   "bund": 4
+ },
+ {
+  "zeit": "2026-12-19T04:40:38+00:00",
+  "titel": "Breitscheidplatz: Anschlag am Berliner Breitscheidplatz jährt sich zum zehnten Mal",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutsche Welle",
+   "Deutschlandradio",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 0,
+  "bund": 5
  }
 ]
