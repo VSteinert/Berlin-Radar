@@ -23,10 +23,28 @@
    [
     "anschlag",
     "festgenomm",
+    "islamist",
+    "islamistisch",
+    "mann",
+    "polizei",
+    "sorg",
+    "szen",
+    "vorsorglich",
+    "weihnachtsmarkt"
+   ],
+   [
+    "auflag",
+    "fest",
+    "festgenomm",
     "gefaehrd",
-    "geplant",
-    "terroranschlag",
-    "zehn"
+    "islamistisch",
+    "jaehrig",
+    "mann",
+    "nimmt",
+    "polizei",
+    "polizeilich",
+    "verstoss",
+    "vorsorglich"
    ],
    [
     "erfolgt",
@@ -119,25 +137,6 @@
     "wolfsburg"
    ],
    [
-    "anschlag",
-    "behoerd",
-    "bereitet",
-    "breitscheidplatz",
-    "einig",
-    "faye",
-    "festnahm",
-    "gefaehrd",
-    "islamist",
-    "jaehr",
-    "plant",
-    "potenziell",
-    "stuf",
-    "weihnachtsmarkt",
-    "womoeglich",
-    "zehn",
-    "zeit"
-   ],
-   [
     "anhaeng",
     "anschlag",
     "behoerd",
@@ -194,21 +193,6 @@
    ],
    [
     "anschlag",
-    "breitscheidplatz",
-    "gedacht",
-    "gedaechtniskirch",
-    "jahrestag",
-    "name",
-    "opfer",
-    "rueckt",
-    "sicherheitsvorkehr",
-    "stuf",
-    "verewigt",
-    "weihnachtsmarkt",
-    "zehn"
-   ],
-   [
-    "anschlag",
     "faye",
     "fest",
     "festgenomm",
@@ -223,6 +207,27 @@
     "sorg",
     "verbot",
     "weihnachtsmaerkt"
+   ],
+   [
+    "anschlag",
+    "anschlagspla",
+    "besucht",
+    "dortmund",
+    "ermittl",
+    "faye",
+    "fest",
+    "information",
+    "islamist",
+    "moeglich",
+    "nehm",
+    "praeventivh",
+    "sorg",
+    "trotz",
+    "verbot",
+    "verhinder",
+    "weihnachtsmaerkt",
+    "weihnachtsmarkt",
+    "zeit"
    ]
   ],
   "seit": "2026-12-19T09:50:38+00:00"
