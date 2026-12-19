@@ -4,7 +4,7 @@
   "rubriken": [
     {
       "id": "berlin",
-      "name": "Berlin",
+      "name": "Stadt",
       "quellen": [
         {
           "name": "rbb24",
@@ -40,13 +40,215 @@
       ]
     },
     {
+      "id": "kiez",
+      "name": "Mein Kiez",
+      "art": "kiez"
+    },
+    {
+      "id": "ausgehen",
+      "name": "Ausgehen & Events",
+      "stichwoerter": [
+        "Konzert*",
+        "Club*",
+        "Clubs",
+        "Festival*",
+        "Party*",
+        "Partys",
+        "Rave*",
+        "Techno*",
+        "Berghain",
+        "Tresor",
+        "Ausstellung*",
+        "Museum*",
+        "Museen",
+        "Kino*",
+        "Film*",
+        "Theater*",
+        "Bühne*",
+        "Musical*",
+        "Comedy*",
+        "Lesung*",
+        "Weihnachtsmarkt*",
+        "Weihnachtsmärkte*",
+        "Silvester*",
+        "Flohmarkt*",
+        "Tipps",
+        "Wochenende*",
+        "Veranstaltung*",
+        "Event*",
+        "Bar",
+        "Bars",
+        "Kneipe*",
+        "Restaurant*",
+        "Neueröffnung*",
+        "Biergarten*",
+        "Open Air",
+        "Open-Air*",
+        "Karneval der Kulturen",
+        "Lange Nacht*",
+        "Berlinale*",
+        "Fashion Week",
+        "Tempodrom",
+        "Uber Arena",
+        "Waldbühne",
+        "Admiralspalast",
+        "Friedrichstadt-Palast",
+        "Volksbühne",
+        "Schaubühne",
+        "Philharmonie*",
+        "Staatsoper*",
+        "Zoo",
+        "Tierpark*",
+        "Freibad*",
+        "Eisbahn*",
+        "Oper",
+        "Opern*",
+        "Deutsche Oper",
+        "Komische Oper"
+      ],
+      "nur_berlin": true,
+      "ohne_stichwoerter": [
+        "Polizei*",
+        "Festnahme*",
+        "Messer*",
+        "Brand",
+        "Feuer",
+        "Tote*",
+        "Unfall*",
+        "Prozess*",
+        "Urteil*"
+      ]
+    },
+    {
+      "id": "wohnen",
+      "name": "Wohnen & Mieten",
+      "stichwoerter": [
+        "Miete*",
+        "Mieter*",
+        "Mietpreis*",
+        "Mietendeckel*",
+        "Mietspiegel*",
+        "Wohnung*",
+        "Wohnraum*",
+        "Wohnungsbau*",
+        "Wohnungsnot*",
+        "Wohnungsmarkt*",
+        "Neubau*",
+        "Eigenbedarf*",
+        "Zwangsräumung*",
+        "Räumung*",
+        "Vonovia",
+        "Deutsche Wohnen",
+        "Degewo",
+        "Gesobau",
+        "Howoge",
+        "Gewobag",
+        "WBM",
+        "Enteignung*",
+        "Vergesellschaftung*",
+        "Obdachlos*",
+        "Wohnungslos*",
+        "WG",
+        "WG-*",
+        "Makler*",
+        "Kaution*",
+        "Nebenkosten*",
+        "Heizkosten*",
+        "Sozialwohnung*",
+        "Wohnberechtigungsschein*",
+        "WBS",
+        "Leerstand*",
+        "Bauprojekt*",
+        "Hochhaus*",
+        "Quartier*",
+        "Kiezblock*"
+      ],
+      "nur_berlin": true
+    },
+    {
+      "id": "verkehr",
+      "name": "Verkehr",
+      "stichwoerter": [
+        "BVG*",
+        "S-Bahn*",
+        "U-Bahn*",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5",
+        "U6",
+        "U7",
+        "U8",
+        "U9",
+        "Ringbahn*",
+        "Tram*",
+        "Straßenbahn*",
+        "Bus",
+        "Busse*",
+        "Buslinie*",
+        "Nachtbus*",
+        "Bahnhof*",
+        "Hauptbahnhof*",
+        "Ostkreuz",
+        "Südkreuz",
+        "Gesundbrunnen",
+        "Deutsche Bahn",
+        "Bahn",
+        "Regionalbahn*",
+        "RE1",
+        "Autobahn*",
+        "A100",
+        "A 100",
+        "A111",
+        "Avus",
+        "Stadtautobahn*",
+        "Sperrung*",
+        "gesperrt",
+        "Baustelle*",
+        "Stau*",
+        "Umleitung*",
+        "Ersatzverkehr*",
+        "Schienenersatzverkehr*",
+        "Radweg*",
+        "Radfahrer*",
+        "Fahrrad*",
+        "Fahrradstraße*",
+        "Verkehrswende*",
+        "Tempo 30",
+        "Parkplatz*",
+        "Parkgebühr*",
+        "Parkraum*",
+        "E-Scooter*",
+        "Flughafen*",
+        "BER",
+        "Deutschlandticket*",
+        "Ticket*",
+        "Fahrpreis*",
+        "Streik*",
+        "Elsenbrücke",
+        "Ringbahnbrücke",
+        "Rudolf-Wissell-Brücke",
+        "Brücke*",
+        "Fahrgäste*",
+        "Taxi*",
+        "Uber",
+        "Bolt",
+        "Zug",
+        "Züge",
+        "Zugausfall*",
+        "Zugverkehr*"
+      ],
+      "nur_berlin": true
+    },
+    {
       "id": "gross",
-      "name": "Große Themen",
+      "name": "Am meisten berichtet",
       "art": "gross"
     },
     {
       "id": "politik",
-      "name": "Politik",
+      "name": "Politik-Nachrichten",
       "quellen": [
         {
           "name": "Tagesschau",
@@ -56,6 +258,16 @@
           "name": "Zeit",
           "url": "https://newsfeed.zeit.de/politik/index"
         }
+      ]
+    },
+    {
+      "id": "bundestag",
+      "name": "Bundestag & Regierung",
+      "art": "bund",
+      "aus_quellen": [
+        "Bundesregierung",
+        "Bundestag",
+        "Bundesrat"
       ]
     },
     {
@@ -105,7 +317,7 @@
     },
     {
       "id": "sicherheit",
-      "name": "Sicherheit",
+      "name": "Krieg & Sicherheit",
       "stichwoerter": [
         "NATO",
         "Nato",
@@ -132,7 +344,7 @@
     },
     {
       "id": "klima",
-      "name": "Klima",
+      "name": "Klima & Energie",
       "stichwoerter": [
         "Klima*",
         "CO2*",
@@ -161,7 +373,7 @@
     },
     {
       "id": "esg",
-      "name": "ESG",
+      "name": "Nachhaltigkeit & ESG",
       "stichwoerter": [
         "ESG",
         "Nachhaltigkeit*",
@@ -180,6 +392,88 @@
         "Tariftreue*",
         "Betriebsrat*",
         "Mitbestimmung*"
+      ]
+    },
+    {
+      "id": "geld",
+      "name": "Dein Geld",
+      "stichwoerter": [
+        "Mindestlohn*",
+        "Bafög*",
+        "BAföG",
+        "Bürgergeld*",
+        "Grundsicherung*",
+        "Wohngeld*",
+        "Kindergeld*",
+        "Elterngeld*",
+        "Rente*",
+        "Rentner*",
+        "Steuererklärung*",
+        "Gehalt*",
+        "Gehälter*",
+        "Lohn",
+        "Löhne*",
+        "Lohnerhöhung*",
+        "Tarif*",
+        "Inflation*",
+        "Preise",
+        "Preiserhöhung*",
+        "teurer",
+        "billiger",
+        "Strompreis*",
+        "Gaspreis*",
+        "Spritpreis*",
+        "Benzinpreis*",
+        "Lebensmittelpreis*",
+        "Deutschlandticket*",
+        "Krankenkasse*",
+        "Zusatzbeitrag*",
+        "Rundfunkbeitrag*",
+        "GEZ",
+        "Sparen",
+        "Sparer*",
+        "Zinsen",
+        "Tagesgeld*",
+        "Kredit*",
+        "Schulden*",
+        "Schufa*",
+        "Verbraucher*",
+        "Abzocke*",
+        "Stiftung Warentest",
+        "Minijob*",
+        "Midijob*",
+        "Teilzeit*",
+        "Ausbildungsvergütung*",
+        "Azubi-*",
+        "Jobs",
+        "Job",
+        "Arbeitsplätze*",
+        "Kündigung*",
+        "Entlassung*",
+        "Arbeitslos*",
+        "Arbeitsmarkt*",
+        "Fachkräfte*",
+        "Bewerbung*",
+        "Homeoffice*",
+        "Vier-Tage-Woche",
+        "Überstunden*",
+        "Urlaub*",
+        "Krypto*",
+        "Bitcoin*",
+        "ETF*",
+        "Aktie*",
+        "Paypal",
+        "Klarna",
+        "Steuer",
+        "Steuern",
+        "Steuerzahler*",
+        "Steuerreform*",
+        "Grundsteuer*",
+        "Steuerentlastung*"
+      ],
+      "ohne_stichwoerter": [
+        "Mord*",
+        "Angriff*"
       ]
     },
     {
@@ -228,7 +522,7 @@
     },
     {
       "id": "bildung",
-      "name": "Bildung",
+      "name": "Uni & Ausbildung",
       "stichwoerter": [
         "Bildung*",
         "Schule*",
@@ -269,7 +563,7 @@
     },
     {
       "id": "forschung",
-      "name": "Forschung",
+      "name": "Forschung, Tech & KI",
       "stichwoerter": [
         "Forschung*",
         "Forscher*",
@@ -369,8 +663,8 @@
       ]
     },
     {
-      "id": "raumfahrt",
-      "name": "Raumfahrt",
+      "id": "weltraum",
+      "name": "Weltraum",
       "stichwoerter": [
         "Raumfahrt*",
         "Weltraum*",
@@ -397,7 +691,38 @@
         "Raumfahrzeug*",
         "Raumkapsel*",
         "Artemis*",
-        "Weltall*"
+        "Weltall*",
+        "Astronom*",
+        "Sternwarte*",
+        "Planetarium*",
+        "Polarlicht*",
+        "Nordlicht*",
+        "Sternschnuppe*",
+        "Meteor*",
+        "Sonnenfinsternis*",
+        "Mondfinsternis*",
+        "Finsternis*",
+        "Supermond*",
+        "Blutmond*",
+        "Vollmond*",
+        "Komet*",
+        "Exoplanet*",
+        "Galaxie*",
+        "Galaxis",
+        "Milchstraße*",
+        "Schwarzes Loch",
+        "Schwarze Löcher",
+        "Urknall*",
+        "Sonnensturm*",
+        "Sonnenwind*",
+        "Planet*",
+        "Weltraumteleskop*",
+        "James Webb",
+        "Hubble",
+        "Mond",
+        "Raumfahrer*",
+        "Kosmonaut*",
+        "Gerst"
       ],
       "ohne_stichwoerter": [
         "Iran*",
@@ -410,8 +735,13 @@
       ]
     },
     {
+      "id": "sport_berlin",
+      "name": "Berliner Vereine",
+      "art": "berlin_sport"
+    },
+    {
       "id": "sport",
-      "name": "Sport",
+      "name": "Alles aus dem Sport",
       "quellen": [
         {
           "name": "Sportschau",
@@ -894,6 +1224,30 @@
       "Marathon*",
       "Boxen",
       "Boxer*"
+    ],
+    "vereine": [
+      "Union Berlin",
+      "1. FC Union",
+      "Unioner*",
+      "Eisernen",
+      "Köpenicker",
+      "Hertha*",
+      "Alba*",
+      "Eisbären*",
+      "Füchse*",
+      "BR Volleys",
+      "Volleys",
+      "Berlin Thunder",
+      "Viktoria Berlin",
+      "BFC Dynamo",
+      "Tennis Borussia",
+      "Berliner AK",
+      "Spandau 04",
+      "Wasserfreunde",
+      "Berlin-Marathon",
+      "Isstadion",
+      "Olympiastadion",
+      "Alte Försterei"
     ]
   },
   "buendeln_schwelle": 0.5,
@@ -962,6 +1316,285 @@
       "/rezepte/",
       "/royals/",
       "/unterhaltung/"
+    ]
+  },
+  "reiter": [
+    {
+      "id": "jetzt",
+      "name": "Jetzt",
+      "teile": [
+        "breaking",
+        "amtlich"
+      ]
+    },
+    {
+      "id": "live",
+      "name": "Live aus dem Netz",
+      "teile": [
+        "live"
+      ]
+    },
+    {
+      "id": "kiez",
+      "name": "Kiez & Ausgehen",
+      "teile": [
+        "kiez",
+        "ausgehen",
+        "kultur"
+      ]
+    },
+    {
+      "id": "berlin",
+      "name": "Berlin",
+      "teile": [
+        "berlin",
+        "wohnen",
+        "verkehr"
+      ]
+    },
+    {
+      "id": "sport",
+      "name": "Sport",
+      "teile": [
+        "sport_berlin",
+        "sport"
+      ]
+    },
+    {
+      "id": "geld",
+      "name": "Geld & Job",
+      "teile": [
+        "geld",
+        "wirtschaft",
+        "agrar"
+      ]
+    },
+    {
+      "id": "zukunft",
+      "name": "Zukunft",
+      "teile": [
+        "bildung",
+        "forschung",
+        "klima",
+        "esg"
+      ]
+    },
+    {
+      "id": "weltraum",
+      "name": "Weltraum",
+      "teile": [
+        "weltraum"
+      ]
+    },
+    {
+      "id": "politik",
+      "name": "Politik",
+      "teile": [
+        "bundestag",
+        "politik"
+      ]
+    },
+    {
+      "id": "welt",
+      "name": "Deutschland & Welt",
+      "teile": [
+        "gross",
+        "europa",
+        "sicherheit",
+        "china",
+        "afrika"
+      ]
+    }
+  ],
+  "bezirke": {
+    "Mitte": [
+      "Berlin-Mitte",
+      "Bezirk Mitte",
+      "Moabit",
+      "Wedding*",
+      "Gesundbrunnen",
+      "Tiergarten",
+      "Hansaviertel",
+      "Alexanderplatz",
+      "Hackescher Markt",
+      "Friedrichstraße",
+      "Unter den Linden",
+      "Potsdamer Platz",
+      "Brandenburger Tor",
+      "Leopoldplatz",
+      "Rosenthaler Platz",
+      "Spandauer Vorstadt",
+      "Fischerinsel",
+      "Invalidenstraße",
+      "Hauptbahnhof"
+    ],
+    "Friedrichshain-Kreuzberg": [
+      "Friedrichshain*",
+      "Kreuzberg*",
+      "Görlitzer Park",
+      "Görli",
+      "Kottbusser Tor",
+      "Kotti",
+      "Warschauer Straße",
+      "RAW-Gelände",
+      "Simon-Dach-Straße",
+      "Boxhagener Platz",
+      "Oranienstraße",
+      "Bergmannkiez",
+      "Hermannplatz",
+      "Mehringdamm",
+      "Revaler Straße",
+      "Rigaer Straße",
+      "Ostkreuz",
+      "Mediaspree",
+      "Schlesisches Tor",
+      "Wrangelkiez"
+    ],
+    "Pankow": [
+      "Pankow*",
+      "Prenzlauer Berg",
+      "Prenzlberg",
+      "Weißensee",
+      "Heinersdorf",
+      "Französisch Buchholz",
+      "Niederschönhausen",
+      "Rosenthal",
+      "Blankenburg",
+      "Karow",
+      "Buchholz",
+      "Mauerpark",
+      "Kollwitzplatz",
+      "Schönhauser Allee",
+      "Helmholtzplatz"
+    ],
+    "Charlottenburg-Wilmersdorf": [
+      "Charlottenburg*",
+      "Wilmersdorf*",
+      "Westend",
+      "Halensee",
+      "Grunewald",
+      "Schmargendorf",
+      "Ku'damm",
+      "Kurfürstendamm",
+      "Kantstraße",
+      "Bahnhof Zoo",
+      "Zoologischer Garten",
+      "Breitscheidplatz",
+      "Savignyplatz",
+      "Olympiastadion",
+      "Messe Berlin",
+      "Funkturm",
+      "Theodor-Heuss-Platz",
+      "Tauentzien*",
+      "KaDeWe"
+    ],
+    "Spandau": [
+      "Spandau*",
+      "Staaken",
+      "Siemensstadt",
+      "Haselhorst",
+      "Kladow",
+      "Gatow",
+      "Falkenhagener Feld",
+      "Wilhelmstadt",
+      "Hakenfelde",
+      "Heerstraße"
+    ],
+    "Steglitz-Zehlendorf": [
+      "Steglitz*",
+      "Zehlendorf*",
+      "Lichterfelde",
+      "Lankwitz",
+      "Dahlem",
+      "Wannsee",
+      "Nikolassee",
+      "Schlachtensee",
+      "Schloßstraße",
+      "Krumme Lanke"
+    ],
+    "Tempelhof-Schöneberg": [
+      "Tempelhof*",
+      "Schöneberg*",
+      "Friedenau",
+      "Mariendorf",
+      "Marienfelde",
+      "Lichtenrade",
+      "Tempelhofer Feld",
+      "Nollendorfplatz",
+      "Winterfeldtplatz",
+      "Südkreuz",
+      "Akazienkiez",
+      "Rote Insel"
+    ],
+    "Neukölln": [
+      "Neukölln*",
+      "Britz",
+      "Buckow",
+      "Rudow",
+      "Gropiusstadt",
+      "Sonnenallee",
+      "Karl-Marx-Straße",
+      "Hermannstraße",
+      "Rixdorf",
+      "Reuterkiez",
+      "Schillerkiez",
+      "Hasenheide",
+      "Weserstraße"
+    ],
+    "Treptow-Köpenick": [
+      "Treptow*",
+      "Köpenick*",
+      "Adlershof",
+      "Johannisthal",
+      "Baumschulenweg",
+      "Niederschöneweide",
+      "Oberschöneweide",
+      "Schöneweide",
+      "Friedrichshagen",
+      "Grünau",
+      "Müggelsee",
+      "Müggelheim",
+      "Rahnsdorf",
+      "Altglienicke",
+      "Bohnsdorf",
+      "Alt-Treptow",
+      "Plänterwald",
+      "Alte Försterei",
+      "Wuhlheide"
+    ],
+    "Marzahn-Hellersdorf": [
+      "Marzahn*",
+      "Hellersdorf*",
+      "Biesdorf",
+      "Kaulsdorf",
+      "Mahlsdorf",
+      "Gärten der Welt"
+    ],
+    "Lichtenberg": [
+      "Lichtenberg*",
+      "Hohenschönhausen",
+      "Friedrichsfelde",
+      "Karlshorst",
+      "Rummelsburg",
+      "Fennpfuhl",
+      "Alt-Hohenschönhausen",
+      "Neu-Hohenschönhausen",
+      "Frankfurter Allee",
+      "Tierpark",
+      "Malchow"
+    ],
+    "Reinickendorf": [
+      "Reinickendorf*",
+      "Tegel*",
+      "Wittenau",
+      "Märkisches Viertel",
+      "Frohnau",
+      "Hermsdorf",
+      "Heiligensee",
+      "Konradshöhe",
+      "Lübars",
+      "Waidmannslust",
+      "Borsigwalde"
     ]
   }
 }
