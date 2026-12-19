@@ -21,6 +21,32 @@
   "redaktionen": 9,
   "_woerter": [
    [
+    "anschlag",
+    "festgenomm",
+    "islamist",
+    "islamistisch",
+    "mann",
+    "polizei",
+    "sorg",
+    "szen",
+    "vorsorglich",
+    "weihnachtsmarkt"
+   ],
+   [
+    "auflag",
+    "fest",
+    "festgenomm",
+    "gefaehrd",
+    "islamistisch",
+    "jaehrig",
+    "mann",
+    "nimmt",
+    "polizei",
+    "polizeilich",
+    "verstoss",
+    "vorsorglich"
+   ],
+   [
     "erfolgt",
     "fest",
     "festgenomm",
@@ -53,20 +79,6 @@
     "vorsorglich",
     "weihnachtsmaerkt",
     "zehn"
-   ],
-   [
-    "auflag",
-    "fest",
-    "festgenomm",
-    "gefaehrd",
-    "islamistisch",
-    "jaehrig",
-    "mann",
-    "nimmt",
-    "polizei",
-    "polizeilich",
-    "verstoss",
-    "vorsorglich"
    ],
    [
     "anschlag",
@@ -105,25 +117,24 @@
     "zehn"
    ],
    [
-    "alarmbereitschaft",
-    "anschla",
-    "anschlag",
-    "breitscheidplatz",
-    "erhoeht",
+    "ausspaehver",
+    "besucht",
+    "betretungsverbot",
     "fest",
     "islamist",
-    "jaehrt",
+    "islamistisch",
+    "jaehrig",
     "moeglich",
     "nimmt",
     "polizei",
-    "sicherheitskraeft",
+    "szen",
     "terrorplaen",
-    "toedlich",
     "trotz",
     "verbot",
+    "vermutet",
+    "weihnachtsmaerkt",
     "weihnachtsmarkt",
-    "woch",
-    "zehnt"
+    "wolfsburg"
    ],
    [
     "anhaeng",
@@ -217,22 +228,6 @@
     "weihnachtsmaerkt",
     "weihnachtsmarkt",
     "zeit"
-   ],
-   [
-    "anschlag",
-    "breitscheidplatz",
-    "bundeskanzl",
-    "gedenkt",
-    "islamistisch",
-    "meldet",
-    "merz",
-    "opfer",
-    "sicher",
-    "terroranschlag",
-    "verspricht",
-    "weihnachtsmaerkt",
-    "weihnachtsmarkt",
-    "zehn"
    ]
   ],
   "seit": "2026-12-19T09:50:38+00:00"
