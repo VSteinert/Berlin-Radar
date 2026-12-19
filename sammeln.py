@@ -574,7 +574,7 @@ def main():
     ist_sport = stichwort_pruefer(bs.get("woerter", ["zzzz"]))
     berlin_sport = []
     for rubrik in plan["rubriken"]:
-        if "stichwoerter" in rubrik or rubrik.get("art") == "gross":  # wird weiter unten aus dem Pool gefuellt
+        if "stichwoerter" in rubrik or rubrik.get("art") in ("gross", "kiez", "berlin_sport", "bund"):  # wird weiter unten gefuellt
             rubriken.append({"id": rubrik["id"], "name": rubrik["name"], "meldungen": []})
             continue
         meldungen = []
@@ -605,10 +605,15 @@ def main():
             vergeben.discard(m["link"])
         rubriken.append({"id": rubrik["id"], "name": rubrik["name"], "meldungen": meldungen[:grenze_anzahl]})
 
+    # Berliner Vereine: Sport aus den Berlin-Feeds plus Meldungen der Sport-Feeds, die einen Berliner Verein nennen
+    ist_verein = stichwort_pruefer(bs.get("vereine", ["zzzz"]))
     for r in rubriken:
-        if r["id"] == "sport" and berlin_sport:
-            r["meldungen"] = sorted(r["meldungen"] + berlin_sport, key=lambda m: m["zeit"], reverse=True)[:maximal + 10]
-            print(f"Berliner Sport in den Reiter Sport verschoben: {len(berlin_sport)}")
+        if r["id"] == "sport":
+            vereine = [m for m in r["meldungen"] if ist_verein(m["titel"])]
+            for z in rubriken:
+                if z["id"] == "sport_berlin":
+                    z["meldungen"] = sorted(berlin_sport + vereine, key=lambda m: m["zeit"], reverse=True)[:maximal]
+                    print(f"Berliner Vereine: {len(berlin_sport)} aus Berlin-Feeds, {len(vereine)} aus Sport-Feeds")
 
     # 2. Der Presse-Pool: breite Quellen fuer die Themen-Reiter
     pool = {}
@@ -652,6 +657,8 @@ def main():
         # Nur die Schlagzeile zaehlt: Treffer im Vorspann brachten zu viele Fehltreffer
         treffer = [m for m in alle.values() if passt(m["titel"]) and not sperre(m["titel"])
                    and not eigene_sperre(m["titel"]) and not any(teil in m["link"] for teil in ohne_adr)]
+        if rubrik.get("nur_berlin"):  # Berlin-Unter-Reiter (Wohnen, Verkehr, Ausgehen): nur Meldungen mit Berlin-Bezug
+            treffer = [m for m in treffer if m.get("_nur_berlin") or m.get("_berlin") or berlin_bezug(m["titel"])]
         treffer.sort(key=lambda m: m["zeit"], reverse=True)
         ziel["meldungen"] = treffer[:rubrik.get("max", maximal)]
         print(f"Thema {rubrik['name']:20} {len(treffer)} Treffer")
@@ -663,7 +670,13 @@ def main():
             r["meldungen"] = grosse_themen(plan, pool, jetzt)
             print(f"Große Themen: {len(r['meldungen'])}")
     amtlich_berlin = [m for m in amtlich if m.get("_berlin")]
-    rubriken.insert(0, {"id": "amtlich", "name": "Amtlich", "meldungen": amtlich_berlin[:maximal]})
+    # Bundestag & Regierung: die bundesweiten Primaerquellen (Bundestag, Bundesregierung, Bundesrat)
+    for rubrik, ziel in zip(plan["rubriken"], rubriken):
+        if rubrik.get("art") == "bund":
+            namen = set(rubrik.get("aus_quellen", []))
+            ziel["meldungen"] = [m for m in amtlich if m["quelle"] in namen][:rubrik.get("max", maximal)]
+            print(f"{rubrik['name']}: {len(ziel['meldungen'])}")
+    rubriken.insert(0, {"id": "amtlich", "name": "Polizei, Feuerwehr & Ämter", "meldungen": amtlich_berlin[:maximal]})
     # Live aus dem Netz (Bluesky, Mastodon): unbestaetigt, getrennt von Breaking und Amtlich
     try:
         from live_netz import live_aus_dem_netz
@@ -681,6 +694,27 @@ def main():
         live = alt_rubriken.get("live", [])
         fehler.append({"rubrik": "Live aus dem Netz", "quelle": "alle", "grund": str(e)[:200]})
     rubriken.insert(1, {"id": "live", "name": "Live aus dem Netz", "meldungen": live})
+
+    # Mein Kiez: Berliner Meldungen (Presse, Behoerden, Live aus dem Netz), die einen Bezirk oder Ortsteil nennen.
+    # Die Seite filtert dann nach dem Bezirk, den man gewaehlt hat.
+    bezirk_pruefer = {name: stichwort_pruefer(orte + ([] if name == "Mitte" else [name]))
+                      for name, orte in plan.get("bezirke", {}).items()}
+    if bezirk_pruefer:
+        kiez, schon = [], set()
+        quellen_kiez = list(amtlich_berlin) + list(live) + [m for r in rubriken if r["id"] in ("berlin", "wohnen", "verkehr", "ausgehen") for m in r["meldungen"]]
+        for m in quellen_kiez:
+            if m["link"] in schon:
+                continue
+            text = m["titel"] + " " + m.get("_text", "")[:400]
+            treffer = [name for name, passt in bezirk_pruefer.items() if passt(text)]
+            if treffer:
+                schon.add(m["link"])
+                kiez.append(dict(m, bezirke=treffer))
+        kiez.sort(key=lambda m: m["zeit"], reverse=True)
+        for r in rubriken:
+            if r["id"] == "kiez":
+                r["meldungen"] = kiez[:150]
+                print(f"Mein Kiez: {len(kiez)} Meldungen mit Bezirk")
     rubriken.insert(0, {"id": "breaking", "name": "Breaking", "meldungen": breaking})
 
     # 6. Bezahlschranken erkennen. Viele Verlage schreiben in ihre Seiten fuer Suchmaschinen,
@@ -734,7 +768,8 @@ def main():
         print("Keine einzige Meldung geholt, alte daten.json bleibt stehen.", file=sys.stderr)
         sys.exit(1)
 
-    ergebnis = {"stand": jetzt.isoformat(timespec="seconds"), "rubriken": rubriken, "fehler": fehler}
+    ergebnis = {"stand": jetzt.isoformat(timespec="seconds"), "reiter": plan.get("reiter", []),
+                "rubriken": rubriken, "fehler": fehler}
     DATEN.write_text(json.dumps(ergebnis, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"Fertig: {gesamt} Meldungen, {len(fehler)} Quellen mit Fehler.")
     for m in breaking:

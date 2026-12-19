@@ -56,6 +56,12 @@
     padding: 5px 12px; border-radius: 999px; font-size: 14px;
   }
   nav a.aktiv { background: var(--ink); color: var(--bg); }
+  nav a.netz { box-shadow: inset 0 0 0 1.5px var(--accent); }
+  nav a.netz.aktiv { background: var(--accent); color: #fff; box-shadow: none; }
+  #unter { display: none; padding-top: 0; gap: 6px; }
+  #unter a { background: none; border: 1px solid var(--line); font-size: 13px; padding: 3px 10px; }
+  #unter a.aktiv { background: var(--chip); color: var(--ink); border-color: var(--ink); }
+  select.bezirk { margin: 0 0 8px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 15px; }
   main { padding-bottom: 60px; }
   #hinweis { display: none; margin: 14px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--chip); font-size: 14px; }
   section { scroll-margin-top: 110px; }
@@ -112,7 +118,8 @@
         <button id="neu-laden" type="button">Aktualisieren</button>
       </div>
     </div>
-    <nav id="nav" aria-label="Rubriken"></nav>
+    <nav id="nav" aria-label="Reiter"></nav>
+    <nav id="unter" aria-label="Unter-Reiter"></nav>
     <div id="auswahl-hinweis"></div>
   </div>
 </div>
@@ -129,11 +136,12 @@
     Schlagzeilen und Links aus den öffentlichen Nachrichten-Feeds der genannten Quellen. Die Texte stehen bei den Quellen.
     Privates Lernprojekt, keine Einnahmen. Die Schlagzeilen werden etwa alle 5 bis 10 Minuten neu eingesammelt.
     Breaking zeigt nur Berlin-Themen: amtliche Warnungen für Berlin, oder Themen, über die mindestens vier unabhängige Redaktionen berichten, davon zwei aus Berlin und zwei bundesweite. Medien desselben Verlags und übernommene Agenturmeldungen zählen jeweils nur einmal. Verlinkt wird, wenn möglich, die Primärquelle. Ein Breaking-Thema bleibt stehen, bis das nächste auslöst.
-    „Große Themen“ zeigt Geschichten aus Deutschland und der Welt, über die in den letzten 24 Stunden mindestens vier unabhängige Redaktionen berichten, sortiert nach der Zahl der Redaktionen.
-    „Amtlich“ zeigt die Berliner Primärquellen: Polizei, Feuerwehr, Bundespolizei, Senat, Warnungen.
+    „Am meisten berichtet“ im Reiter „Deutschland &amp; Welt“ zeigt Geschichten aus Deutschland und der Welt, über die in den letzten 24 Stunden mindestens vier unabhängige Redaktionen berichten, sortiert nach der Zahl der Redaktionen.
+    „Polizei, Feuerwehr &amp; Ämter“ im Reiter „Jetzt“ zeigt die Berliner Primärquellen: Polizei, Feuerwehr, Bundespolizei, Senat, BVG, Warnungen. „Bundestag &amp; Regierung“ zeigt die Mitteilungen von Bundestag, Bundesregierung und Bundesrat.
+    „Mein Kiez“ ordnet Berliner Meldungen anhand der genannten Ortsteile und Orte einem Bezirk zu.
     „Live aus dem Netz“ zeigt unbestätigte Beiträge von Bluesky und Mastodon sowie Knall-Meldungen der Plattform LauterKnall, in denen Menschen in Berlin von Knall, Rauch, Sirenen, Stromausfall und Ähnlichem berichten. Eine KI sortiert vor, was nach einem akuten Ereignis klingt; sie kann sich irren. Sie fließen nie in Breaking ein.
     Artikel hinter einer Bezahlschranke sind ausgeblendet, soweit sie erkannt werden. <button class="schalter" id="plus-schalter" type="button">Bezahl-Artikel einblenden</button>
-    Die Themen-Reiter werden per Stichwort aus allen Quellen gefüllt, einzelne Fehltreffer sind möglich.
+    Die Themen-Reiter werden per Stichwort aus allen Quellen gefüllt, einzelne Fehltreffer sind möglich. Wohnen, Verkehr und Ausgehen zeigen nur Meldungen mit Berlin-Bezug.
     <div class="fuss-links"><a href="index.html">Über das Projekt</a> · <a href="whitepaper.html">Whitepaper</a> · <a href="kontakt.html">Kontakt &amp; Datenschutz</a></div>
   </footer>
 </main>
@@ -281,12 +289,39 @@
     return li;
   }
 
-  // Auswahl aus der Adresse lesen: "#berlin" = ein Thema, "#berlin+europa" = mehrere zusammen, leer = Start
+  // Ober-Reiter und ihre Unter-Reiter. Fehlt die Liste (alte daten.json), wird jede Rubrik ein eigener Reiter.
+  var BEZIRKE = ["Mitte", "Friedrichshain-Kreuzberg", "Pankow", "Charlottenburg-Wilmersdorf", "Spandau", "Steglitz-Zehlendorf",
+    "Tempelhof-Schöneberg", "Neukölln", "Treptow-Köpenick", "Marzahn-Hellersdorf", "Lichtenberg", "Reinickendorf"];
+  var bezirk = "";
+  try { bezirk = localStorage.getItem("radar-bezirk") || ""; } catch (e) {}
+  var FESTE_REIHENFOLGE = { breaking: true, live: true, gross: true };  // nicht nach Zeit sortieren
+
+  function rubrikNach() {
+    var x = {};
+    (daten && daten.rubriken || []).forEach(function (r) { x[r.id] = r; });
+    return x;
+  }
+  function oberReiter() {
+    var rub = rubrikNach();
+    var liste = (daten && daten.reiter && daten.reiter.length) ? daten.reiter
+      : (daten && daten.rubriken || []).map(function (r) { return { id: r.id, name: r.name, teile: [r.id] }; });
+    return liste.map(function (o) {
+      return { id: o.id, name: o.name, teile: (o.teile || []).filter(function (t) { return rub[t]; }) };
+    }).filter(function (o) { return o.teile.length; });
+  }
+
+  // Auswahl aus der Adresse: "#sport" = ein Reiter, "#geld/agrar" = ein Unter-Reiter, "#sport+welt" = mehrere zusammen.
+  // Alte Links auf einzelne Rubriken (z. B. "#europa") landen im passenden Reiter.
   function auswahl() {
-    var ids = (daten && daten.rubriken || []).map(function (r) { return r.id; });
-    return (location.hash || "").replace("#", "").split("+").filter(function (x, i, alle) {
-      return ids.indexOf(x) !== -1 && alle.indexOf(x) === i;
+    var ober = oberReiter(), erg = [];
+    (location.hash || "").replace("#", "").split("+").forEach(function (teil) {
+      var stueck = decodeURIComponent(teil).split("/"), o = null, t = null;
+      ober.forEach(function (x) { if (x.id === stueck[0]) o = x; });
+      if (o && stueck[1] && o.teile.indexOf(stueck[1]) !== -1) t = stueck[1];
+      if (!o) ober.forEach(function (x) { if (!o && x.teile.indexOf(stueck[0]) !== -1) { o = x; t = x.teile.length > 1 ? stueck[0] : null; } });
+      if (o && !erg.some(function (e) { return e.ober.id === o.id; })) erg.push({ ober: o, teil: t });
     });
+    return erg;
   }
 
   function sortiere(liste) {
@@ -297,7 +332,11 @@
   }
 
   function sichtbar(r) {
-    return (r.meldungen || []).filter(function (m) { return mitPlus || !m.plus; });
+    return (r.meldungen || []).filter(function (m) {
+      if (!mitPlus && m.plus) return false;
+      if (r.id === "kiez" && bezirk && (m.bezirke || []).indexOf(bezirk) === -1) return false;
+      return true;
+    });
   }
 
   function leerHinweis(sec, text) {
@@ -305,27 +344,90 @@
     leer.textContent = text; sec.appendChild(leer);
   }
 
-  function zeichne(frisch) {
-    var jetzt = Date.now(), gewaehlt = auswahl();
-    var nav = el("nav"), inhalt = el("inhalt");
-    nav.textContent = ""; inhalt.textContent = "";
+  function erklaerung(sec, text) {
+    var e = document.createElement("div"); e.className = "erklaerung"; e.textContent = text; sec.appendChild(e);
+  }
 
-    // Reiter: "Start" setzt zurueck, jedes Thema wird beim Antippen hinzugefuegt oder entfernt
-    var reiter = [{ id: "start", name: "Start" }].concat(daten.rubriken || []);
-    reiter.forEach(function (r) {
+  function bezirkWahl(sec) {
+    var wahl = document.createElement("select"); wahl.className = "bezirk"; wahl.setAttribute("aria-label", "Bezirk wählen");
+    [""].concat(BEZIRKE).forEach(function (b) {
+      var o = document.createElement("option"); o.value = b; o.textContent = b || "Alle Bezirke";
+      if (b === bezirk) o.selected = true;
+      wahl.appendChild(o);
+    });
+    wahl.addEventListener("change", function () {
+      bezirk = wahl.value;
+      try { localStorage.setItem("radar-bezirk", bezirk); } catch (e) {}
+      zeichne(null);
+    });
+    sec.appendChild(wahl);
+  }
+
+  function themenVon(m, r, mitThema) {
+    var t = mitThema ? [r.name] : [];
+    if (r.id === "kiez" && !bezirk && m.bezirke) t = t.concat(m.bezirke);
+    return t;
+  }
+
+  // Eine Rubrik als Abschnitt. grenze = wie viele Meldungen, mehrLink = Ziel fuer "Alle … →"
+  function abschnitt(r, titel, grenze, mehrLink, jetzt, frisch, mitZahl) {
+    var liste = sichtbar(r);
+    if (!FESTE_REIHENFOLGE[r.id]) liste = sortiere(liste);
+    var sec = document.createElement("section"); sec.className = r.id === "breaking" ? "breaking" : "";
+    var h = document.createElement("h2");
+    h.textContent = titel + (mitZahl ? " · " + liste.length + " Meldungen" : "");
+    sec.appendChild(h);
+    if (mitZahl && r.id === "gross") erklaerung(sec, "Die größten Geschichten aus Deutschland und der Welt der letzten 24 Stunden, sortiert danach, wie viele unabhängige Redaktionen darüber berichten. Berlin-Themen stehen in Breaking und Berlin.");
+    if (r.id === "live") erklaerung(sec, "Unbestätigte Beiträge von Bluesky und Mastodon sowie Knall-Meldungen von LauterKnall, keine Presse und keine Behörden. Melden viele Leute dasselbe in kurzer Zeit, steht oben eine Häufung.");
+    if (r.id === "kiez") { erklaerung(sec, "Meldungen aus Presse, Behörden und dem Netz, die deinen Bezirk oder einen Ortsteil darin nennen. Dein Bezirk wird auf diesem Gerät gemerkt."); bezirkWahl(sec); }
+    if (!liste.length) leerHinweis(sec, r.id === "live" ? "Gerade meldet niemand etwas Auffälliges."
+      : r.id === "kiez" && bezirk ? "Gerade keine Meldungen aus " + bezirk + "." : "Gerade keine Meldungen zu diesem Thema.");
+    var ul = document.createElement("ul");
+    liste.slice(0, grenze).forEach(function (m) { ul.appendChild(meldungZeile(m, jetzt, frisch, themenVon(m, r, false))); });
+    sec.appendChild(ul);
+    if (mehrLink && liste.length > grenze) {
+      var mehr = document.createElement("a"); mehr.className = "mehr"; mehr.href = mehrLink;
+      mehr.textContent = "Alle " + liste.length + " in " + r.name + " →";
+      sec.appendChild(mehr);
+    }
+    return sec;
+  }
+
+  function zeichne(frisch) {
+    var jetzt = Date.now(), gewaehlt = auswahl(), ober = oberReiter(), rub = rubrikNach();
+    var nav = el("nav"), unter = el("unter"), inhalt = el("inhalt");
+    nav.textContent = ""; unter.textContent = ""; inhalt.textContent = "";
+    var gewaehltIds = gewaehlt.map(function (g) { return g.ober.id; });
+
+    // Ober-Reiter: "Start" setzt zurueck, jeder Reiter wird beim Antippen hinzugefuegt oder entfernt
+    [{ id: "start", name: "Start" }].concat(ober).forEach(function (o) {
       var a = document.createElement("a");
-      var an = r.id === "start" ? !gewaehlt.length : gewaehlt.indexOf(r.id) !== -1;
-      var neu = r.id === "start" ? [] : (an ? gewaehlt.filter(function (x) { return x !== r.id; }) : gewaehlt.concat([r.id]));
+      var an = o.id === "start" ? !gewaehlt.length : gewaehltIds.indexOf(o.id) !== -1;
+      var neu = o.id === "start" ? [] : (an ? gewaehltIds.filter(function (x) { return x !== o.id; }) : gewaehltIds.concat([o.id]));
       a.href = neu.length ? "#" + neu.join("+") : "#start";
-      a.textContent = r.name;
-      if (an) { a.className = "aktiv"; a.setAttribute("aria-pressed", "true"); }
+      a.textContent = o.name;
+      if (o.id === "live") a.className = "netz";
+      if (an) { a.className += " aktiv"; a.setAttribute("aria-pressed", "true"); }
       nav.appendChild(a);
     });
     var aktiv = nav.querySelector(".aktiv");
     if (aktiv && aktiv.scrollIntoView) aktiv.scrollIntoView({ block: "nearest", inline: "center" });
-    el("auswahl-hinweis").textContent = gewaehlt.length
-      ? "Ausgewählt: " + gewaehlt.length + ". Weitere Themen antippen, um sie dazuzunehmen, oder ein gewähltes zum Abwählen."
-      : "Tipp: Mehrere Themen antippen, um sie zusammen in einer Liste zu sehen.";
+
+    // Unter-Reiter, wenn genau ein Ober-Reiter mit mehreren Teilen gewaehlt ist
+    var einer = gewaehlt.length === 1 ? gewaehlt[0] : null;
+    unter.style.display = einer && einer.ober.teile.length > 1 ? "flex" : "none";
+    if (einer && einer.ober.teile.length > 1) {
+      [null].concat(einer.ober.teile).forEach(function (t) {
+        var a = document.createElement("a");
+        a.href = "#" + einer.ober.id + (t ? "/" + t : "");
+        a.textContent = t ? rub[t].name : "Alles";
+        if (t === einer.teil) { a.className = "aktiv"; a.setAttribute("aria-pressed", "true"); }
+        unter.appendChild(a);
+      });
+    }
+    el("auswahl-hinweis").textContent = gewaehlt.length > 1
+      ? "Ausgewählt: " + gewaehlt.length + " Reiter. Weitere antippen, um sie dazuzunehmen, oder einen gewählten zum Abwählen."
+      : gewaehlt.length ? "" : "Tipp: Mehrere Reiter antippen, um sie zusammen in einer Liste zu sehen.";
 
     var begriffe = suche.toLowerCase().split(/\s+/).filter(Boolean);
     function trifft(m) {
@@ -333,12 +435,14 @@
       return begriffe.every(function (b) { return text.indexOf(b) !== -1; });
     }
     if (begriffe.length || gewaehlt.length > 1) {
-      var bereich = gewaehlt.length ? gewaehlt : (daten.rubriken || []).map(function (r) { return r.id; });
-      // Mehrere Themen: eine gemeinsame Liste, nach Zeit sortiert, jede Meldung mit ihrem Thema markiert
-      var namen = {}, gesammelt = {}, reihe = [];
-      (daten.rubriken || []).forEach(function (r) {
-        if (bereich.indexOf(r.id) === -1) return;
-        namen[r.id] = r.name;
+      // Suche oder mehrere Reiter: eine gemeinsame Liste, nach Zeit sortiert, jede Meldung mit ihrem Thema markiert
+      var bereich = [];
+      (gewaehlt.length ? gewaehlt : ober.map(function (o) { return { ober: o, teil: null }; })).forEach(function (g) {
+        (g.teil ? [g.teil] : g.ober.teile).forEach(function (t) { if (bereich.indexOf(t) === -1) bereich.push(t); });
+      });
+      var gesammelt = {}, reihe = [];
+      bereich.forEach(function (id) {
+        var r = rub[id];
         sichtbar(r).forEach(function (m) {
           if (begriffe.length && !trifft(m)) return;
           if (!gesammelt[m.link]) { gesammelt[m.link] = { m: m, themen: [] }; reihe.push(gesammelt[m.link]); }
@@ -349,49 +453,62 @@
       var sec = document.createElement("section");
       var h = document.createElement("h2");
       h.textContent = (begriffe.length ? "Suche „" + suche + "“" + (gewaehlt.length ? " in " : "") : "")
-        + gewaehlt.map(function (id) { return namen[id]; }).join(" + ") + " · " + sortiert.length + (begriffe.length ? " Treffer" : " Meldungen");
+        + gewaehlt.map(function (g) { return g.teil ? rub[g.teil].name : g.ober.name; }).join(" + ") + " · " + sortiert.length + (begriffe.length ? " Treffer" : " Meldungen");
       sec.appendChild(h);
-      if (!sortiert.length) leerHinweis(sec, begriffe.length ? "Keine Schlagzeile passt zu dieser Suche." : "Gerade keine Meldungen zu diesen Themen.");
+      if (!sortiert.length) leerHinweis(sec, begriffe.length ? "Keine Schlagzeile passt zu dieser Suche." : "Gerade keine Meldungen in diesen Reitern.");
       var ul = document.createElement("ul");
       sortiert.forEach(function (m) { ul.appendChild(meldungZeile(m, jetzt, frisch, gesammelt[m.link].themen)); });
       sec.appendChild(ul);
       inhalt.appendChild(sec);
+    } else if (einer) {
+      // Ein Reiter: entweder ein Unter-Reiter ganz oder alle Unter-Reiter untereinander
+      var teile = einer.teil ? [einer.teil] : einer.ober.teile;
+      var viele = teile.length > 1;
+      teile.forEach(function (t) {
+        var r = rub[t];
+        var grenze = viele && t !== "breaking" ? 8 : 1000;
+        inhalt.appendChild(abschnitt(r, viele || einer.ober.name !== r.name ? r.name : einer.ober.name, grenze,
+          "#" + einer.ober.id + "/" + t, jetzt, frisch, true));
+      });
     } else {
-      var tab = gewaehlt[0] || "start";
-      (daten.rubriken || []).forEach(function (r) {
-        if (tab !== "start" && tab !== r.id) return;
-        var liste = sichtbar(r);
-        if (r.id !== "breaking" && r.id !== "live" && r.id !== "gross") liste = sortiere(liste);  // feste Reihenfolge: Breaking, Haeufungen oben, Große Themen nach Zahl der Redaktionen
-        var sec = document.createElement("section"); sec.className = r.id === "breaking" ? "breaking" : "";
-        var h = document.createElement("h2");
-        h.textContent = r.name + (tab === "start" ? "" : " · " + liste.length + " Meldungen");
-        sec.appendChild(h);
-        if (r.id === "gross" && tab !== "start") {
-          var erg = document.createElement("div"); erg.className = "erklaerung";
-          erg.textContent = "Die größten Geschichten aus Deutschland und der Welt der letzten 24 Stunden, sortiert danach, wie viele unabhängige Redaktionen darüber berichten. Berlin-Themen stehen in Breaking und Berlin.";
-          sec.appendChild(erg);
+      // Start: Breaking ganz, dann je Reiter eine Vorschau
+      ober.forEach(function (o) {
+        var teile = o.teile.slice();
+        if (teile.indexOf("breaking") !== -1) {
+          inhalt.appendChild(abschnitt(rub.breaking, "Breaking", 1000, null, jetzt, frisch, false));
+          teile = teile.filter(function (t) { return t !== "breaking"; });
+          if (!teile.length) return;
         }
-        if (r.id === "live") {
-          var erk = document.createElement("div"); erk.className = "erklaerung";
-          erk.textContent = "Unbestätigte Beiträge von Bluesky und Mastodon sowie Knall-Meldungen von LauterKnall, keine Presse und keine Behörden. Melden viele Leute dasselbe in kurzer Zeit, steht oben eine Häufung.";
-          sec.appendChild(erk);
+        var kopf = rub[teile[0]];
+        if (teile.length === 1 || FESTE_REIHENFOLGE[kopf.id] || kopf.id === "kiez") {
+          var sec = abschnitt(kopf, o.name, VORSCHAU, null, jetzt, frisch, false);
+        } else {
+          // Vorschau aus allen Unter-Reitern zusammen, nach Zeit
+          var sec = document.createElement("section");
+          var h = document.createElement("h2"); h.textContent = o.name; sec.appendChild(h);
+          var gesehen = {}, reihe = [];
+          teile.forEach(function (t) {
+            sichtbar(rub[t]).forEach(function (m) {
+              if (gesehen[m.link]) return;
+              gesehen[m.link] = rub[t].name; reihe.push(m);
+            });
+          });
+          reihe = sortiere(reihe);
+          if (!reihe.length) leerHinweis(sec, "Gerade keine Meldungen.");
+          var ul = document.createElement("ul");
+          reihe.slice(0, VORSCHAU).forEach(function (m) { ul.appendChild(meldungZeile(m, jetzt, frisch, [gesehen[m.link]])); });
+          sec.appendChild(ul);
         }
-        if (!liste.length) leerHinweis(sec, r.id === "live" ? "Gerade meldet niemand etwas Auffälliges." : "Gerade keine Meldungen zu diesem Thema.");
-        var ul = document.createElement("ul");
-        var grenze = (tab === "start" && r.id !== "breaking") ? VORSCHAU : liste.length;
-        liste.slice(0, grenze).forEach(function (m) { ul.appendChild(meldungZeile(m, jetzt, frisch)); });
-        sec.appendChild(ul);
-        if (tab === "start" && liste.length > grenze) {
-          var mehr = document.createElement("a"); mehr.className = "mehr"; mehr.href = "#" + r.id;
-          mehr.textContent = "Alle " + liste.length + " in " + r.name + " →";
-          sec.appendChild(mehr);
-        }
+        var mehr = document.createElement("a"); mehr.className = "mehr"; mehr.href = "#" + o.id;
+        mehr.textContent = "Alles in " + o.name + " →";
+        sec.querySelectorAll("a.mehr").forEach(function (x) { x.remove(); });
+        sec.appendChild(mehr);
         inhalt.appendChild(sec);
       });
     }
     document.querySelectorAll(".sortierung button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.sort === sortierung); });
-    var versteckt = 0;
-    (daten.rubriken || []).forEach(function (r) { (r.meldungen || []).forEach(function (m) { if (m.plus) versteckt++; }); });
+    var versteckt = 0, gezaehlt = {};
+    (daten.rubriken || []).forEach(function (r) { (r.meldungen || []).forEach(function (m) { if (m.plus && !gezaehlt[m.link]) { gezaehlt[m.link] = 1; versteckt++; } }); });
     var sch = el("plus-schalter");
     sch.textContent = mitPlus ? "Bezahl-Artikel ausblenden" : "Bezahl-Artikel einblenden (" + versteckt + ")";
     zeigeStand();
