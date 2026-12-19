@@ -22,27 +22,16 @@
   "redaktionen": 10,
   "_woerter": [
    [
-    "erfolgt",
-    "festgenomm",
-    "festnahm",
-    "gefaehrd",
-    "gefasst",
-    "islamistisch",
-    "jaehrig",
-    "jahrestag",
-    "nacht",
-    "polizei",
-    "praeventivhaft",
-    "terroranschlag",
-    "zehnt"
-   ],
-   [
     "anschlag",
     "festgenomm",
-    "gefaehrd",
-    "geplant",
-    "terroranschlag",
-    "zehn"
+    "islamist",
+    "islamistisch",
+    "mann",
+    "polizei",
+    "sorg",
+    "szen",
+    "vorsorglich",
+    "weihnachtsmarkt"
    ],
    [
     "alarmbereitschaft",
@@ -226,6 +215,21 @@
     "weihnachtsmaerkt",
     "weihnachtsmarkt",
     "wolfsburg"
+   ],
+   [
+    "anschlag",
+    "breitscheidplatz",
+    "gedacht",
+    "gedaechtniskirch",
+    "jahrestag",
+    "name",
+    "opfer",
+    "rueckt",
+    "sicherheitsvorkehr",
+    "stuf",
+    "verewigt",
+    "weihnachtsmarkt",
+    "zehn"
    ]
   ],
   "seit": "2026-12-19T09:50:38+00:00"
