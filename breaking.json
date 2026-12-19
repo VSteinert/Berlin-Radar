@@ -36,14 +36,6 @@
    ],
    [
     "anschlag",
-    "breitscheidplatz",
-    "erinner",
-    "opfer",
-    "terroranschlag",
-    "zehn"
-   ],
-   [
-    "anschlag",
     "beklagt",
     "breitscheidplatz",
     "bundespraesident",
@@ -58,6 +50,29 @@
     "steinmei",
     "word",
     "zehnt"
+   ],
+   [
+    "anschlag",
+    "breitscheidplatz",
+    "erinner",
+    "opfer",
+    "terroranschlag",
+    "zehn"
+   ],
+   [
+    "anschlag",
+    "beklagt",
+    "breitscheidplatz",
+    "bundespraesident",
+    "jahrestag",
+    "mesch",
+    "richtet",
+    "staatsversag",
+    "steinmei",
+    "sterb",
+    "weihnachtsmarkt",
+    "zehnt",
+    "zwoelf"
    ],
    [
     "anschlag",
@@ -205,24 +220,6 @@
     "stuf",
     "verdacht",
     "zehn",
-    "zeit"
-   ],
-   [
-    "anhaeng",
-    "anschlag",
-    "behoerd",
-    "ermittl",
-    "fest",
-    "festgenomm",
-    "gefaehrd",
-    "information",
-    "islamistisch",
-    "mutmasslich",
-    "nehm",
-    "polizei",
-    "praeventivhaft",
-    "sorg",
-    "wochenzeit",
     "zeit"
    ]
   ],
