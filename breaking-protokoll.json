@@ -4192,5 +4192,18 @@
   ],
   "berlin": 1,
   "bund": 10
+ },
+ {
+  "zeit": "2026-12-19T04:10:36+00:00",
+  "titel": "Zehn Jahre nach Breitscheidplatz-Anschlag: Zwischen Trauer und Wut",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutsche Welle",
+   "Deutschlandradio"
+  ],
+  "berlin": 0,
+  "bund": 4
  }
 ]
