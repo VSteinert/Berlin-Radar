@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-01T05:40:33+00:00",
-  "titel": "Ticketverkauf für Wiedereröffnung des Pergamonmuseums beginnt",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Deutschlandradio"
-  ],
-  "berlin": 1,
-  "bund": 2
- },
- {
   "zeit": "2026-12-01T05:50:33+00:00",
   "titel": "Berlin - Seit heute Tickets für ersten Teil von saniertem Pergamonmuseum erhältlich",
   "ausgeloest": true,
@@ -4289,5 +4277,18 @@
   ],
   "berlin": 1,
   "bund": 7
+ },
+ {
+  "zeit": "2026-12-19T20:10:27+00:00",
+  "titel": "Berlin: Gedenken und Mahnung zehn Jahre nach Attentat am Breitscheidplatz",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutsche Welle",
+   "FAZ"
+  ],
+  "berlin": 0,
+  "bund": 4
  }
 ]
