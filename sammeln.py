@@ -412,7 +412,7 @@ def breaking_berechnen(plan, pool, amtlich, jetzt):
 
 
 def grosse_themen(plan, pool, jetzt):
-    """Reiter "Große Themen": Geschichten aus Deutschland und der Welt, ueber die viele unabhaengige
+    """Reiter "Deutschland & Welt" (id gross): Geschichten aus Deutschland und der Welt, ueber die viele unabhaengige
     Redaktionen berichten (z. B. ein Urteil in den USA, ein Regierungswechsel, eine Katastrophe).
     Gezaehlt wird wie bei Breaking: gleicher Verlag = eine Redaktion, Agenturmeldungen zusammen = eine.
     Berlin-Themen bleiben in Breaking und Berlin, Sport im Reiter Sport. Sortiert nach Zahl der Redaktionen."""
@@ -436,8 +436,8 @@ def grosse_themen(plan, pool, jetzt):
         gruppen = {redaktion(m) for m in t["meldungen"]}
         if len(gruppen) < cfg.get("min_redaktionen", 4):
             continue
-        # Berlin-Thema: mindestens zwei Redaktionen nennen Berlin oder einen Berliner Ort in der Schlagzeile
-        if len({redaktion(m) for m in t["meldungen"] if berlin_ort(m["titel"])}) >= bcfg.get("min_berlin_titel", 2):
+        # Berlin-Thema: eine Redaktion nennt Berlin oder einen Berliner Ort in der Schlagzeile (strenger als Breaking)
+        if len({redaktion(m) for m in t["meldungen"] if berlin_ort(m["titel"])}) >= cfg.get("min_berlin_titel", 1):
             continue
         # Verlinkt wird bevorzugt eine frei lesbare Quelle (oeffentlich-rechtlich), sonst die neueste
         frei = ("Tagesschau", "Deutschlandfunk", "Deutsche Welle", "rbb24")

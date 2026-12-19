@@ -129,7 +129,7 @@
     Schlagzeilen und Links aus den öffentlichen Nachrichten-Feeds der genannten Quellen. Die Texte stehen bei den Quellen.
     Privates Lernprojekt, keine Einnahmen. Die Schlagzeilen werden etwa alle 5 bis 10 Minuten neu eingesammelt.
     Breaking zeigt nur Berlin-Themen: amtliche Warnungen für Berlin, oder Themen, über die mindestens vier unabhängige Redaktionen berichten, davon zwei aus Berlin und zwei bundesweite. Medien desselben Verlags und übernommene Agenturmeldungen zählen jeweils nur einmal. Verlinkt wird, wenn möglich, die Primärquelle. Ein Breaking-Thema bleibt stehen, bis das nächste auslöst.
-    „Große Themen“ zeigt Geschichten aus Deutschland und der Welt, über die in den letzten 24 Stunden mindestens vier unabhängige Redaktionen berichten, sortiert nach der Zahl der Redaktionen.
+    „Deutschland & Welt“ zeigt Geschichten aus Deutschland und der Welt, über die in den letzten 24 Stunden mindestens vier unabhängige Redaktionen berichten, sortiert nach der Zahl der Redaktionen.
     „Amtlich“ zeigt die Berliner Primärquellen: Polizei, Feuerwehr, Bundespolizei, Senat, Warnungen.
     „Live aus dem Netz“ zeigt unbestätigte Beiträge von Bluesky und Mastodon sowie Knall-Meldungen der Plattform LauterKnall, in denen Menschen in Berlin von Knall, Rauch, Sirenen, Stromausfall und Ähnlichem berichten. Eine KI sortiert vor, was nach einem akuten Ereignis klingt; sie kann sich irren. Sie fließen nie in Breaking ein.
     Artikel hinter einer Bezahlschranke sind ausgeblendet, soweit sie erkannt werden. <button class="schalter" id="plus-schalter" type="button">Bezahl-Artikel einblenden</button>
@@ -368,7 +368,7 @@
         sec.appendChild(h);
         if (r.id === "gross" && tab !== "start") {
           var erg = document.createElement("div"); erg.className = "erklaerung";
-          erg.textContent = "Die größten Geschichten aus Deutschland und der Welt der letzten 24 Stunden, sortiert danach, wie viele unabhängige Redaktionen darüber berichten. Berlin-Themen stehen in Breaking und Berlin.";
+          erg.textContent = "Die größten Geschichten aus Deutschland und der Welt der letzten 24 Stunden, sortiert danach, wie viele unabhängige Redaktionen darüber berichten. Berlin-Themen stehen in Breaking und Berlin, nicht hier.";
           sec.appendChild(erg);
         }
         if (r.id === "live") {

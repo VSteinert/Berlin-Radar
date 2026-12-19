@@ -40,11 +40,6 @@
       ]
     },
     {
-      "id": "gross",
-      "name": "Große Themen",
-      "art": "gross"
-    },
-    {
       "id": "politik",
       "name": "Politik",
       "quellen": [
@@ -57,6 +52,11 @@
           "url": "https://newsfeed.zeit.de/politik/index"
         }
       ]
+    },
+    {
+      "id": "gross",
+      "name": "Deutschland & Welt",
+      "art": "gross"
     },
     {
       "id": "europa",
@@ -488,7 +488,18 @@
       "Berlin-Mitte",
       "Großer Tiergarten",
       "Flughafen BER",
-      "Berliner*"
+      "Berliner*",
+      "Breitscheidplatz*",
+      "Gedächtniskirche",
+      "Rotes Rathaus",
+      "Friedrichstraße",
+      "Kottbusser Tor",
+      "Hermannplatz",
+      "Görlitzer Park",
+      "Sonnenallee",
+      "Warschauer Straße",
+      "Ostkreuz",
+      "Kantstraße"
     ],
     "ohne_woerter": [
       "1. FC Union",
@@ -528,10 +539,11 @@
     "min_berlin_titel": 2
   },
   "grosse_themen": {
-    "_hinweis": "Reiter 'Große Themen': Geschichten aus Deutschland und der Welt, über die viele UNABHÄNGIGE Redaktionen berichten (gleicher Verlag = eine, Agenturmeldungen zusammen = eine). Berlin-Themen stehen in Breaking und Berlin, Sport im Reiter Sport.",
+    "_hinweis": "Reiter 'Deutschland & Welt': Geschichten aus Deutschland und der Welt, über die viele UNABHÄNGIGE Redaktionen berichten (gleicher Verlag = eine, Agenturmeldungen zusammen = eine). Berlin-Themen stehen in Breaking und Berlin, Sport im Reiter Sport. Ein Thema gilt schon als Berlin-Thema, wenn eine Redaktion einen Berliner Ort in der Schlagzeile nennt (min_berlin_titel).",
     "min_redaktionen": 4,
     "fenster_stunden": 24,
-    "max": 15
+    "max": 15,
+    "min_berlin_titel": 1
   },
   "pool": [
     {
