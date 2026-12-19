@@ -40,6 +40,11 @@
       ]
     },
     {
+      "id": "gross",
+      "name": "Große Themen",
+      "art": "gross"
+    },
+    {
       "id": "politik",
       "name": "Politik",
       "quellen": [
@@ -521,6 +526,12 @@
       "stunden": 2
     },
     "min_berlin_titel": 2
+  },
+  "grosse_themen": {
+    "_hinweis": "Reiter 'Große Themen': Geschichten aus Deutschland und der Welt, über die viele UNABHÄNGIGE Redaktionen berichten (gleicher Verlag = eine, Agenturmeldungen zusammen = eine). Berlin-Themen stehen in Breaking und Berlin, Sport im Reiter Sport.",
+    "min_redaktionen": 4,
+    "fenster_stunden": 24,
+    "max": 15
   },
   "pool": [
     {
