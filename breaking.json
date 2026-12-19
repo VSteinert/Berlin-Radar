@@ -33,6 +33,22 @@
     "weihnachtsmarkt"
    ],
    [
+    "auflag",
+    "erfol",
+    "fest",
+    "festgenomm",
+    "festnahm",
+    "gefaehrd",
+    "islamistisch",
+    "jaehrig",
+    "mann",
+    "nimmt",
+    "polizei",
+    "polizeilich",
+    "verstoss",
+    "vorlaeufig"
+   ],
+   [
     "anschlag",
     "aufgesucht",
     "auswert",
@@ -208,22 +224,6 @@
     "weihnachtsmaerkt",
     "weihnachtsmarkt",
     "zeit"
-   ],
-   [
-    "anschlag",
-    "breitscheidplatz",
-    "damal",
-    "dutzend",
-    "islamistisch",
-    "jaehrt",
-    "mensch",
-    "starb",
-    "terroranschlag",
-    "trau",
-    "verletzt",
-    "weihnachtsmarkt",
-    "zehn",
-    "zehnt"
    ]
   ],
   "seit": "2026-12-19T09:50:38+00:00"
