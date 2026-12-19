@@ -21,7 +21,18 @@
   "redaktionen": 9,
   "_woerter": [
    [
-    "ansch",
+    "anschlag",
+    "festgenomm",
+    "islamist",
+    "islamistisch",
+    "mann",
+    "polizei",
+    "sorg",
+    "szen",
+    "vorsorglich",
+    "weihnachtsmarkt"
+   ],
+   [
     "anschlag",
     "aufgesucht",
     "auswert",
@@ -33,12 +44,11 @@
     "klaer",
     "mann",
     "nimmt",
+    "plant",
     "polizei",
     "sein",
     "sorg",
-    "tage",
     "trotz",
-    "vergangen",
     "vorsorglich",
     "weihnachtsmaerkt"
    ],
@@ -69,21 +79,6 @@
     "reinickendorf",
     "verstoss",
     "vorlaeufig"
-   ],
-   [
-    "anschlag",
-    "festgenomm",
-    "gefaehrd",
-    "information",
-    "islamist",
-    "islamistisch",
-    "medienbericht",
-    "nacht",
-    "polizei",
-    "sorg",
-    "weihnachtsmarkt",
-    "wochenzeit",
-    "zeit"
    ],
    [
     "anschlag",
@@ -120,25 +115,6 @@
     "weihnachtsmarkt",
     "woch",
     "zehnt"
-   ],
-   [
-    "anschlag",
-    "behoerd",
-    "bereitet",
-    "breitscheidplatz",
-    "einig",
-    "faye",
-    "festnahm",
-    "gefaehrd",
-    "islamist",
-    "jaehr",
-    "plant",
-    "potenziell",
-    "stuf",
-    "weihnachtsmarkt",
-    "womoeglich",
-    "zehn",
-    "zeit"
    ],
    [
     "anhaeng",
@@ -197,21 +173,6 @@
    ],
    [
     "anschlag",
-    "breitscheidplatz",
-    "gedacht",
-    "gedaechtniskirch",
-    "jahrestag",
-    "name",
-    "opfer",
-    "rueckt",
-    "sicherheitsvorkehr",
-    "stuf",
-    "verewigt",
-    "weihnachtsmarkt",
-    "zehn"
-   ],
-   [
-    "anschlag",
     "faye",
     "fest",
     "festgenomm",
@@ -226,6 +187,43 @@
     "sorg",
     "verbot",
     "weihnachtsmaerkt"
+   ],
+   [
+    "anschlag",
+    "anschlagspla",
+    "besucht",
+    "dortmund",
+    "ermittl",
+    "faye",
+    "fest",
+    "information",
+    "islamist",
+    "moeglich",
+    "nehm",
+    "praeventivh",
+    "sorg",
+    "trotz",
+    "verbot",
+    "verhinder",
+    "weihnachtsmaerkt",
+    "weihnachtsmarkt",
+    "zeit"
+   ],
+   [
+    "anschlag",
+    "breitscheidplatz",
+    "damal",
+    "dutzend",
+    "islamistisch",
+    "jaehrt",
+    "mensch",
+    "starb",
+    "terroranschlag",
+    "trau",
+    "verletzt",
+    "weihnachtsmarkt",
+    "zehn",
+    "zehnt"
    ]
   ],
   "seit": "2026-12-19T09:50:38+00:00"
