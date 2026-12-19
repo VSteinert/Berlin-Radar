@@ -116,7 +116,16 @@
         "Tote*",
         "Unfall*",
         "Prozess*",
-        "Urteil*"
+        "Urteil*",
+        "Anschlag*",
+        "Anschlags*",
+        "Attentat*",
+        "Islamist*",
+        "Terror*",
+        "Ermittler*",
+        "Gefährdung*",
+        "Gedenk*",
+        "Trauer*"
       ]
     },
     {
@@ -163,7 +172,17 @@
         "Quartier*",
         "Kiezblock*"
       ],
-      "nur_berlin": true
+      "nur_berlin": true,
+      "ohne_stichwoerter": [
+        "Einbruch*",
+        "Wohnungseinbruch*",
+        "Einbrecher*",
+        "Haft",
+        "Festnahme*",
+        "festgenommen",
+        "Polizei*",
+        "Messer*"
+      ]
     },
     {
       "id": "verkehr",
@@ -239,7 +258,15 @@
         "Zugausfall*",
         "Zugverkehr*"
       ],
-      "nur_berlin": true
+      "nur_berlin": true,
+      "ohne_stichwoerter": [
+        "Angriff*",
+        "Messer*",
+        "Festnahme*",
+        "festgenommen",
+        "Raub*",
+        "Überfall*"
+      ]
     },
     {
       "id": "gross",
@@ -409,7 +436,6 @@
         "Rente*",
         "Rentner*",
         "Steuererklärung*",
-        "Gehalt*",
         "Gehälter*",
         "Lohn",
         "Löhne*",
@@ -448,12 +474,10 @@
         "Jobs",
         "Job",
         "Arbeitsplätze*",
-        "Kündigung*",
         "Entlassung*",
         "Arbeitslos*",
         "Arbeitsmarkt*",
         "Fachkräfte*",
-        "Bewerbung*",
         "Homeoffice*",
         "Vier-Tage-Woche",
         "Überstunden*",
@@ -469,7 +493,11 @@
         "Steuerzahler*",
         "Steuerreform*",
         "Grundsteuer*",
-        "Steuerentlastung*"
+        "Steuerentlastung*",
+        "Kündigungsschutz*",
+        "Gehalt",
+        "Gehälter*",
+        "Gehaltserhöhung*"
       ],
       "ohne_stichwoerter": [
         "Mord*",
