@@ -1,14 +1,15 @@
 {
  "thema": {
-  "titel": "Erinnerung an Breitscheidplatz-Attentat - Steinmeier beklagt Versagen des Staates",
-  "quelle": "Deutschlandfunk",
-  "link": "https://www.deutschlandfunk.de/steinmeier-beklagt-versagen-des-staates-100.html",
-  "zeit": "2026-12-19T19:13:24+00:00",
+  "titel": "10 Jahre nach Attentat auf Breitscheidplatz: Gedenken an Opfer",
+  "quelle": "Tagesschau",
+  "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1704234.html",
+  "zeit": "2026-12-19T19:16:47+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Kurier",
    "Berliner Morgenpost",
    "Deutsche Welle",
+   "Deutschlandfunk",
    "FAZ",
    "Handelsblatt",
    "Spiegel",
@@ -19,21 +20,8 @@
    "rbb24",
    "taz"
   ],
-  "redaktionen": 10,
+  "redaktionen": 11,
   "_woerter": [
-   [
-    "attentat",
-    "beklagt",
-    "breitscheidplatz",
-    "bundespraesident",
-    "erinner",
-    "gedenkfei",
-    "opfer",
-    "sagt",
-    "staat",
-    "steinmei",
-    "versag"
-   ],
    [
     "anschlag",
     "beklagt",
@@ -50,6 +38,41 @@
     "steinmei",
     "word",
     "zehnt"
+   ],
+   [
+    "attentat",
+    "beklagt",
+    "breitscheidplatz",
+    "bundespraesident",
+    "erinner",
+    "gedenkfei",
+    "opfer",
+    "sagt",
+    "staat",
+    "steinmei",
+    "versag"
+   ],
+   [
+    "attentat",
+    "breitscheidplatz",
+    "gedenk",
+    "opfer"
+   ],
+   [
+    "andacht",
+    "anschlag",
+    "beruehrend",
+    "breitscheidplatz",
+    "bundespraesident",
+    "erinner",
+    "find",
+    "kritisiert",
+    "opfer",
+    "redn",
+    "terroranschlag",
+    "weihnachtsmarkt",
+    "wort",
+    "zehn"
    ],
    [
     "anschlag",
@@ -182,45 +205,6 @@
     "trotz",
     "weihnachtsmaerkt",
     "zehn"
-   ],
-   [
-    "ausspaehversuch",
-    "besucht",
-    "betretungsverbot",
-    "dortmund",
-    "fest",
-    "islamist",
-    "islamistisch",
-    "jaehrig",
-    "moeglich",
-    "nimmt",
-    "polizei",
-    "szen",
-    "terrorplaen",
-    "trotz",
-    "verbot",
-    "vermutet",
-    "weihnachtsmaerkt",
-    "weihnachtsmarkt"
-   ],
-   [
-    "anschlag",
-    "anschlagsplan",
-    "behoerd",
-    "bereitet",
-    "breitscheidplatz",
-    "einig",
-    "faye",
-    "festgenomm",
-    "gefaehrd",
-    "islamist",
-    "jaehr",
-    "mutmasslich",
-    "potenziell",
-    "stuf",
-    "verdacht",
-    "zehn",
-    "zeit"
    ]
   ],
   "seit": "2026-12-19T09:50:38+00:00"
