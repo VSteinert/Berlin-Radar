@@ -1,16 +1,5 @@
 [
  {
-  "zeit": "2026-12-01T05:50:33+00:00",
-  "titel": "Berlin - Seit heute Tickets für ersten Teil von saniertem Pergamonmuseum erhältlich",
-  "ausgeloest": true,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Deutschlandradio",
-   "Funke"
-  ]
- },
- {
   "zeit": "2026-12-01T07:30:33+00:00",
   "titel": "„Riesige“ Schnittmengen: SPD-Mitglieder werben für rot-grün-rote Koalition in Berlin",
   "ausgeloest": false,
@@ -4290,5 +4279,17 @@
   ],
   "berlin": 0,
   "bund": 4
+ },
+ {
+  "zeit": "2026-12-19T22:00:02+00:00",
+  "titel": "Breitscheidplatz Berlin: Politiker und Hinterbliebene gedenken Opfern des Anschlags",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Holtzbrinck/DvH",
+   "Spiegel"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
