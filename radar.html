@@ -129,6 +129,7 @@
     Schlagzeilen und Links aus den öffentlichen Nachrichten-Feeds der genannten Quellen. Die Texte stehen bei den Quellen.
     Privates Lernprojekt, keine Einnahmen. Die Schlagzeilen werden etwa alle 5 bis 10 Minuten neu eingesammelt.
     Breaking zeigt nur Berlin-Themen: amtliche Warnungen für Berlin, oder Themen, über die mindestens vier unabhängige Redaktionen berichten, davon zwei aus Berlin und zwei bundesweite. Medien desselben Verlags und übernommene Agenturmeldungen zählen jeweils nur einmal. Verlinkt wird, wenn möglich, die Primärquelle. Ein Breaking-Thema bleibt stehen, bis das nächste auslöst.
+    „Große Themen“ zeigt Geschichten aus Deutschland und der Welt, über die in den letzten 24 Stunden mindestens vier unabhängige Redaktionen berichten, sortiert nach der Zahl der Redaktionen.
     „Amtlich“ zeigt die Berliner Primärquellen: Polizei, Feuerwehr, Bundespolizei, Senat, Warnungen.
     „Live aus dem Netz“ zeigt unbestätigte Beiträge von Bluesky und Mastodon sowie Knall-Meldungen der Plattform LauterKnall, in denen Menschen in Berlin von Knall, Rauch, Sirenen, Stromausfall und Ähnlichem berichten. Eine KI sortiert vor, was nach einem akuten Ereignis klingt; sie kann sich irren. Sie fließen nie in Breaking ein.
     Artikel hinter einer Bezahlschranke sind ausgeblendet, soweit sie erkannt werden. <button class="schalter" id="plus-schalter" type="button">Bezahl-Artikel einblenden</button>
@@ -239,6 +240,7 @@
     if (Array.isArray(m.bestaetigt) && m.bestaetigt.length) {
       var bs = document.createElement("div");
       bs.textContent = "Bestätigt von " + m.bestaetigt.join(", ") + (m.redaktionen ? " (" + m.redaktionen + " unabhängige Redaktionen)" : "");
+      if (m.gross) bs.textContent = "Berichtet von " + m.bestaetigt.join(", ") + " (" + m.redaktionen + " unabhängige Redaktionen)";
       if (m.fruehwarnung) bs.textContent = "Bisher bei " + m.bestaetigt.join(", ") + ", noch unter der Breaking-Schwelle";
       if (m.seit) { var s = new Date(m.seit); bs.textContent += " · Breaking seit " + s.toLocaleString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); }
       meta.appendChild(bs);
@@ -359,11 +361,16 @@
       (daten.rubriken || []).forEach(function (r) {
         if (tab !== "start" && tab !== r.id) return;
         var liste = sichtbar(r);
-        if (r.id !== "breaking" && r.id !== "live") liste = sortiere(liste);  // feste Reihenfolge: Breaking, Haeufungen oben
+        if (r.id !== "breaking" && r.id !== "live" && r.id !== "gross") liste = sortiere(liste);  // feste Reihenfolge: Breaking, Haeufungen oben, Große Themen nach Zahl der Redaktionen
         var sec = document.createElement("section"); sec.className = r.id === "breaking" ? "breaking" : "";
         var h = document.createElement("h2");
         h.textContent = r.name + (tab === "start" ? "" : " · " + liste.length + " Meldungen");
         sec.appendChild(h);
+        if (r.id === "gross" && tab !== "start") {
+          var erg = document.createElement("div"); erg.className = "erklaerung";
+          erg.textContent = "Die größten Geschichten aus Deutschland und der Welt der letzten 24 Stunden, sortiert danach, wie viele unabhängige Redaktionen darüber berichten. Berlin-Themen stehen in Breaking und Berlin.";
+          sec.appendChild(erg);
+        }
         if (r.id === "live") {
           var erk = document.createElement("div"); erk.className = "erklaerung";
           erk.textContent = "Unbestätigte Beiträge von Bluesky und Mastodon sowie Knall-Meldungen von LauterKnall, keine Presse und keine Behörden. Melden viele Leute dasselbe in kurzer Zeit, steht oben eine Häufung.";

@@ -411,6 +411,47 @@ def breaking_berechnen(plan, pool, amtlich, jetzt):
     return warnungen + ([aktuell] if aktuell else []) + frueh[:2]
 
 
+def grosse_themen(plan, pool, jetzt):
+    """Reiter "Große Themen": Geschichten aus Deutschland und der Welt, ueber die viele unabhaengige
+    Redaktionen berichten (z. B. ein Urteil in den USA, ein Regierungswechsel, eine Katastrophe).
+    Gezaehlt wird wie bei Breaking: gleicher Verlag = eine Redaktion, Agenturmeldungen zusammen = eine.
+    Berlin-Themen bleiben in Breaking und Berlin, Sport im Reiter Sport. Sortiert nach Zahl der Redaktionen."""
+    cfg = plan.get("grosse_themen", {})
+    bcfg = plan.get("breaking", {})
+    red = plan.get("redaktionen", {})
+    agentur = bcfg.get("agentur_muster", [])
+    fenster = jetzt - timedelta(hours=cfg.get("fenster_stunden", 24))
+    berlin_ort = stichwort_pruefer(bcfg.get("berlin_orte", ["Berlin*"]))
+    sperr_woerter = bcfg.get("ohne_woerter", []) + plan.get("themen_ohne_woerter", [])
+    sperre = stichwort_pruefer([w if w.endswith("*") else w + "*" for w in sperr_woerter] or ["zzzz"])
+    ohne_adr = bcfg.get("ohne_adressen", [])
+
+    def redaktion(m):
+        return "Agentur" if any(teil in m["link"] for teil in agentur) else red[m["quelle"]]["gruppe"]
+
+    presse = [m for m in pool.values() if m["quelle"] in red and datetime.fromisoformat(m["zeit"]) >= fenster
+              and not any(teil in m["link"] for teil in ohne_adr) and not sperre(m["titel"])]
+    ergebnis = []
+    for t in themen_finden(presse):
+        gruppen = {redaktion(m) for m in t["meldungen"]}
+        if len(gruppen) < cfg.get("min_redaktionen", 4):
+            continue
+        # Berlin-Thema: mindestens zwei Redaktionen nennen Berlin oder einen Berliner Ort in der Schlagzeile
+        if len({redaktion(m) for m in t["meldungen"] if berlin_ort(m["titel"])}) >= bcfg.get("min_berlin_titel", 2):
+            continue
+        # Verlinkt wird bevorzugt eine frei lesbare Quelle (oeffentlich-rechtlich), sonst die neueste
+        frei = ("Tagesschau", "Deutschlandfunk", "Deutsche Welle", "rbb24")
+        nach_zeit = sorted(t["meldungen"], key=lambda m: m["zeit"], reverse=True)
+        haupt = sorted(nach_zeit, key=lambda m: m["quelle"] not in frei)[0]
+        neueste = nach_zeit[0]["zeit"]
+        ergebnis.append({"titel": haupt["titel"], "quelle": haupt["quelle"], "link": haupt["link"], "zeit": neueste,
+                         "gross": True, "redaktionen": len(gruppen),
+                         "bestaetigt": sorted({m["quelle"] for m in t["meldungen"]} - {haupt["quelle"]}),
+                         "_text": haupt.get("_text", "")})
+    ergebnis.sort(key=lambda e: (e["redaktionen"], e["zeit"]), reverse=True)
+    return ergebnis[:cfg.get("max", 15)]
+
+
 def bezahl_artikel(seite):
     """Liest aus den Artikel-Daten fuer Suchmaschinen (JSON-LD), ob der Haupt-Artikel frei lesbar ist."""
     artikel_typen = {"newsarticle", "article", "reportagenewsarticle", "analysisnewsarticle", "opinionnewsarticle"}
@@ -533,7 +574,7 @@ def main():
     ist_sport = stichwort_pruefer(bs.get("woerter", ["zzzz"]))
     berlin_sport = []
     for rubrik in plan["rubriken"]:
-        if "stichwoerter" in rubrik:  # Themen-Rubrik, wird weiter unten aus dem Pool gefuellt
+        if "stichwoerter" in rubrik or rubrik.get("art") == "gross":  # wird weiter unten aus dem Pool gefuellt
             rubriken.append({"id": rubrik["id"], "name": rubrik["name"], "meldungen": []})
             continue
         meldungen = []
@@ -617,6 +658,10 @@ def main():
 
     # 5. Breaking und Amtlich (Amtlich = Berliner Primaerquellen: Polizei, Feuerwehr, Senat, Warnungen)
     breaking = breaking_berechnen(plan, pool, amtlich, jetzt)
+    for r in rubriken:
+        if r["id"] == "gross":
+            r["meldungen"] = grosse_themen(plan, pool, jetzt)
+            print(f"Große Themen: {len(r['meldungen'])}")
     amtlich_berlin = [m for m in amtlich if m.get("_berlin")]
     rubriken.insert(0, {"id": "amtlich", "name": "Amtlich", "meldungen": amtlich_berlin[:maximal]})
     # Live aus dem Netz (Bluesky, Mastodon): unbestaetigt, getrennt von Breaking und Amtlich
@@ -675,7 +720,7 @@ def main():
 
     # 7. Gleiche Geschichten in einer Liste zu einem Eintrag buendeln (nicht in Breaking und Amtlich)
     for r in rubriken:
-        if r["id"] not in ("breaking", "amtlich", "live"):
+        if r["id"] not in ("breaking", "amtlich", "live", "gross"):
             vorher = len(r["meldungen"])
             r["meldungen"] = buendeln(r["meldungen"], plan.get("buendeln_schwelle", 0.5))
             if vorher != len(r["meldungen"]):
