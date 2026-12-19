@@ -18,8 +18,41 @@
    "rbb24",
    "taz"
   ],
-  "redaktionen": 8,
+  "redaktionen": 9,
   "_woerter": [
+   [
+    "ansch",
+    "anschlag",
+    "aufgesucht",
+    "auswert",
+    "betretungsverbot",
+    "fest",
+    "gefaehrd",
+    "handy",
+    "islamistisch",
+    "klaer",
+    "mann",
+    "nimmt",
+    "polizei",
+    "sein",
+    "sorg",
+    "tage",
+    "trotz",
+    "vergangen",
+    "vorsorglich",
+    "weihnachtsmaerkt"
+   ],
+   [
+    "anschlag",
+    "fest",
+    "gefaehrd",
+    "geplant",
+    "islamistisch",
+    "moeglich",
+    "nimmt",
+    "polizei",
+    "vorsorglich"
+   ],
    [
     "auflag",
     "erfol",
@@ -36,17 +69,6 @@
     "reinickendorf",
     "verstoss",
     "vorlaeufig"
-   ],
-   [
-    "anschlag",
-    "fest",
-    "gefaehrd",
-    "geplant",
-    "islamistisch",
-    "moeglich",
-    "nimmt",
-    "polizei",
-    "vorsorglich"
    ],
    [
     "anschlag",
@@ -204,27 +226,6 @@
     "sorg",
     "verbot",
     "weihnachtsmaerkt"
-   ],
-   [
-    "anschlag",
-    "anschlagspla",
-    "besucht",
-    "dortmund",
-    "ermittl",
-    "faye",
-    "fest",
-    "information",
-    "islamist",
-    "moeglich",
-    "nehm",
-    "praeventivh",
-    "sorg",
-    "trotz",
-    "verbot",
-    "verhinder",
-    "weihnachtsmaerkt",
-    "weihnachtsmarkt",
-    "zeit"
    ]
   ],
   "seit": "2026-12-19T09:50:38+00:00"
