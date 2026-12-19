@@ -23,14 +23,27 @@
    [
     "anschlag",
     "festgenomm",
-    "islamist",
+    "gefaehrd",
+    "geplant",
+    "terroranschlag",
+    "zehn"
+   ],
+   [
+    "anschlag",
+    "auflag",
+    "bleib",
+    "breitscheidplatz",
+    "fest",
+    "gefaehrd",
     "islamistisch",
-    "mann",
+    "merz",
+    "nimmt",
     "polizei",
-    "sorg",
-    "szen",
+    "sich",
+    "verstoss",
     "vorsorglich",
-    "weihnachtsmarkt"
+    "weihnachtsmaerkt",
+    "zehn"
    ],
    [
     "auflag",
@@ -67,17 +80,6 @@
     "weihnachtsmaerkt"
    ],
    [
-    "anschlag",
-    "fest",
-    "gefaehrd",
-    "geplant",
-    "islamistisch",
-    "moeglich",
-    "nimmt",
-    "polizei",
-    "vorsorglich"
-   ],
-   [
     "auflag",
     "erfol",
     "fest",
@@ -95,19 +97,20 @@
     "vorlaeufig"
    ],
    [
+    "alarmbereitschaft",
     "anschlag",
     "auflag",
-    "fest",
+    "besucht",
+    "erhoeht",
     "festgenomm",
+    "gedaechtniskirch",
     "gefaehrd",
     "geplant",
-    "habe",
-    "islamistisch",
-    "moeglich",
-    "nimmt",
-    "polizei",
-    "verstoss",
-    "vorsorglich"
+    "herrscht",
+    "terroranschlag",
+    "trotz",
+    "weihnachtsmaerkt",
+    "zehn"
    ],
    [
     "alarmbereitschaft",
@@ -129,6 +132,25 @@
     "weihnachtsmarkt",
     "woch",
     "zehnt"
+   ],
+   [
+    "anschlag",
+    "behoerd",
+    "bereitet",
+    "breitscheidplatz",
+    "einig",
+    "faye",
+    "festnahm",
+    "gefaehrd",
+    "islamist",
+    "jaehr",
+    "plant",
+    "potenziell",
+    "stuf",
+    "weihnachtsmarkt",
+    "womoeglich",
+    "zehn",
+    "zeit"
    ],
    [
     "anhaeng",
@@ -187,41 +209,18 @@
    ],
    [
     "anschlag",
-    "faye",
-    "fest",
-    "festgenomm",
-    "gefaehrd",
-    "islamistisch",
-    "mann",
-    "missachtet",
-    "nacht",
-    "nimmt",
-    "polizei",
-    "samstag",
-    "sorg",
-    "verbot",
-    "weihnachtsmaerkt"
-   ],
-   [
-    "anschlag",
-    "anschlagspla",
-    "besucht",
-    "dortmund",
-    "ermittl",
-    "faye",
-    "fest",
-    "information",
-    "islamist",
-    "moeglich",
-    "nehm",
-    "praeventivh",
-    "sorg",
-    "trotz",
-    "verbot",
-    "verhinder",
-    "weihnachtsmaerkt",
+    "breitscheidplatz",
+    "gedacht",
+    "gedaechtniskirch",
+    "jahrestag",
+    "name",
+    "opfer",
+    "rueckt",
+    "sicherheitsvorkehr",
+    "stuf",
+    "verewigt",
     "weihnachtsmarkt",
-    "zeit"
+    "zehn"
    ]
   ],
   "seit": "2026-12-19T09:50:38+00:00"
