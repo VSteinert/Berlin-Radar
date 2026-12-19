@@ -1,9 +1,9 @@
 {
  "thema": {
-  "titel": "Berlin-Reinickendorf: Polizei nimmt islamistischen Gefährder vorläufig fest",
-  "quelle": "rbb24",
-  "link": "https://www.rbb24.de/panorama/beitrag/2026/12/berlin-weihnachtsmarkt-islamismus-festnahme.html",
-  "zeit": "2026-12-19T15:01:44+00:00",
+  "titel": "Zehn Jahre nach Breitscheidplatz-Anschlag: Zwischen Trauer und Wut",
+  "quelle": "Tagesschau",
+  "link": "https://www.tagesschau.de/inland/breitscheidplatz-anschlag-zehn-jahre-100.html",
+  "zeit": "2026-12-19T04:00:25+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Kurier",
@@ -12,52 +12,15 @@
    "FAZ",
    "Handelsblatt",
    "Spiegel",
-   "Tagesschau",
    "Tagesspiegel",
    "Welt",
    "Zeit",
    "n-tv",
+   "rbb24",
    "taz"
   ],
   "redaktionen": 10,
   "_woerter": [
-   [
-    "anschlag",
-    "festgenomm",
-    "islamist",
-    "islamistisch",
-    "mann",
-    "polizei",
-    "sorg",
-    "szen",
-    "vorsorglich",
-    "weihnachtsmarkt"
-   ],
-   [
-    "alarmbereitschaft",
-    "anschlag",
-    "auflag",
-    "erhoeht",
-    "fest",
-    "gedaechtniskirch",
-    "gefaehrd",
-    "herrscht",
-    "islamist",
-    "nimmt",
-    "polizei",
-    "trotz",
-    "vorsorglich",
-    "weihnachtsmarkt",
-    "zehn"
-   ],
-   [
-    "anschlag",
-    "festgenomm",
-    "gefaehrd",
-    "geplant",
-    "terroranschlag",
-    "zehn"
-   ],
    [
     "erfolgt",
     "fest",
@@ -74,6 +37,14 @@
     "terroranschlag",
     "vorlaeufig",
     "zehnt"
+   ],
+   [
+    "anschlag",
+    "festgenomm",
+    "gefaehrd",
+    "geplant",
+    "terroranschlag",
+    "zehn"
    ],
    [
     "alarmbereitschaft",
@@ -221,6 +192,40 @@
     "terror",
     "weihnachtsmarkt",
     "zehnt"
+   ],
+   [
+    "anhaeng",
+    "ansch",
+    "anschlag",
+    "befuerchtet",
+    "besucht",
+    "betretungsverbot",
+    "ermittl",
+    "festgenomm",
+    "islamist",
+    "moeglich",
+    "mutmasslich",
+    "polizei",
+    "trotz",
+    "vermutet",
+    "weihnachtsmaerkt",
+    "weihnachtsmarkt",
+    "wolfsburg"
+   ],
+   [
+    "anschlag",
+    "breitscheidplatz",
+    "gedacht",
+    "gedaechtniskirch",
+    "jahrestag",
+    "name",
+    "opfer",
+    "rueckt",
+    "sicherheitsvorkehr",
+    "stuf",
+    "verewigt",
+    "weihnachtsmarkt",
+    "zehn"
    ]
   ],
   "seit": "2026-12-19T09:50:38+00:00"
