@@ -21,6 +21,34 @@
   "redaktionen": 8,
   "_woerter": [
    [
+    "auflag",
+    "erfol",
+    "fest",
+    "festgenomm",
+    "festnahm",
+    "gefaehrd",
+    "islamistisch",
+    "jaehrig",
+    "mann",
+    "nimmt",
+    "polizei",
+    "polizeilich",
+    "reinickendorf",
+    "verstoss",
+    "vorlaeufig"
+   ],
+   [
+    "anschlag",
+    "fest",
+    "gefaehrd",
+    "geplant",
+    "islamistisch",
+    "moeglich",
+    "nimmt",
+    "polizei",
+    "vorsorglich"
+   ],
+   [
     "anschlag",
     "festgenomm",
     "gefaehrd",
@@ -48,15 +76,6 @@
     "nimmt",
     "polizei",
     "verstoss",
-    "vorsorglich"
-   ],
-   [
-    "fest",
-    "gefaehrd",
-    "islamistisch",
-    "nimmt",
-    "polizei",
-    "terrorismu",
     "vorsorglich"
    ],
    [
@@ -206,22 +225,6 @@
     "weihnachtsmaerkt",
     "weihnachtsmarkt",
     "zeit"
-   ],
-   [
-    "anschlag",
-    "breitscheidplatz",
-    "bundeskanzl",
-    "gedenkt",
-    "islamistisch",
-    "meldet",
-    "merz",
-    "opfer",
-    "sicher",
-    "terroranschlag",
-    "verspricht",
-    "weihnachtsmaerkt",
-    "weihnachtsmarkt",
-    "zehn"
    ]
   ],
   "seit": "2026-12-19T09:50:38+00:00"
