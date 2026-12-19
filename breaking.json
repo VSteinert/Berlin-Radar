@@ -42,14 +42,6 @@
    ],
    [
     "anschlag",
-    "breitscheidplatz",
-    "gedenkt",
-    "opfer",
-    "terroranschlag",
-    "zehn"
-   ],
-   [
-    "anschlag",
     "attentat",
     "beruehrend",
     "breitscheidplatz",
@@ -62,22 +54,6 @@
     "opfer",
     "redn",
     "wort",
-    "zehn"
-   ],
-   [
-    "angehoerig",
-    "anschlag",
-    "breitscheidplatz",
-    "buergermeist",
-    "dafu",
-    "einsetz",
-    "forder",
-    "gedenkstel",
-    "macht",
-    "regierend",
-    "terroranschlag",
-    "versprech",
-    "wegn",
     "zehn"
    ],
    [
@@ -207,6 +183,26 @@
     "vermutet",
     "weihnachtsmaerkt",
     "weihnachtsmarkt"
+   ],
+   [
+    "anschlag",
+    "faye",
+    "feiertag",
+    "festgenomm",
+    "gefaehrd",
+    "gericht",
+    "gewahrsam",
+    "islamistisch",
+    "mann",
+    "missachtet",
+    "nacht",
+    "polizei",
+    "samstag",
+    "schickt",
+    "verbot",
+    "verhinder",
+    "weihnachtsmaerkt",
+    "zweit"
    ]
   ],
   "seit": "2026-12-19T09:50:38+00:00"
