@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-11-29T12:30:34+00:00",
-  "titel": "Schüsse in Wilmersdorf: Polizei ermittelt nach Anschlag auf Pflegedienst",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Funke"
-  ],
-  "berlin": 2,
-  "bund": 1
- },
- {
   "zeit": "2026-11-29T16:40:32+00:00",
   "titel": "Berliner Musiklehrer organisiert Sido-Konzert für seine Schüler",
   "ausgeloest": false,
@@ -4281,5 +4269,20 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-19T11:50:39+00:00",
+  "titel": "10. Jahrestag - Merz: Terroranschlag auf dem Breitscheidplatz hat tiefe Wunden gerissen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "Funke",
+   "Spiegel",
+   "Springer"
+  ],
+  "berlin": 1,
+  "bund": 5
  }
 ]
