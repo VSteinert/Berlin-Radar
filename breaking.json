@@ -1,18 +1,35 @@
 {
  "thema": {
-  "titel": "Zehn Jahre nach dem Anschlag: Gedenken am Breitscheidplatz",
-  "quelle": "rbb24",
-  "link": "https://www.rbb24.de/panorama/beitrag/2026/12/breitscheidplatz-attentat-10-jahrestag-gedenken-berlin.html",
-  "zeit": "2026-12-19T06:23:45+00:00",
+  "titel": "Zehn Jahre nach Breitscheidplatz-Anschlag: Zwischen Trauer und Wut",
+  "quelle": "Tagesschau",
+  "link": "https://www.tagesschau.de/inland/breitscheidplatz-anschlag-zehn-jahre-100.html",
+  "zeit": "2026-12-19T04:00:25+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Morgenpost",
+   "Deutschlandfunk",
    "Spiegel",
    "Tagesspiegel",
-   "Welt"
+   "Welt",
+   "rbb24"
   ],
-  "redaktionen": 5,
+  "redaktionen": 6,
   "_woerter": [
+   [
+    "anlaesslich",
+    "attentat",
+    "breitscheidplatz",
+    "bundeskanzl",
+    "erinnert",
+    "geriss",
+    "jahrestag",
+    "merz",
+    "opfer",
+    "terroranschlag",
+    "tief",
+    "weihnachtsmarkt",
+    "wund"
+   ],
    [
     "2016",
     "anschlag",
@@ -95,6 +112,22 @@
     "trink",
     "tritt",
     "waehler",
+    "zehn",
+    "zehnt"
+   ],
+   [
+    "anschlag",
+    "breitscheidplatz",
+    "damal",
+    "dutzend",
+    "islamistisch",
+    "jaehrt",
+    "mensch",
+    "starb",
+    "terroranschlag",
+    "trau",
+    "verletzt",
+    "weihnachtsmarkt",
     "zehn",
     "zehnt"
    ]
