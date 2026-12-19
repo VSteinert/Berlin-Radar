@@ -1,19 +1,5 @@
 [
  {
-  "zeit": "2026-11-30T11:20:34+00:00",
-  "titel": "Zustand der Zentralen Landesbibliothek: Bedrohtes Lesen",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Berliner Verlag",
-   "Funke",
-   "taz"
-  ],
-  "berlin": 4,
-  "bund": 1
- },
- {
   "zeit": "2026-11-30T12:20:33+00:00",
   "titel": "Auszeichnungen: Lehrerinnen aus Berlin und Potsdam bekommen Lehrkräftepreis",
   "ausgeloest": false,
@@ -4283,5 +4269,17 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-19T15:20:40+00:00",
+  "titel": "Rhein-Main-Liveblog: Ersthelfer auf Standstreifen der A66 angefahren und schwer verletzt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "FAZ"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
