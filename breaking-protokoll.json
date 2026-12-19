@@ -4219,5 +4219,18 @@
   ],
   "berlin": 0,
   "bund": 5
+ },
+ {
+  "zeit": "2026-12-19T05:10:35+00:00",
+  "titel": "Berlin - Gedenken an Terroranschlag auf den Weihnachtsmarkt an der Gedächtniskirche",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutsche Welle",
+   "Deutschlandradio"
+  ],
+  "berlin": 0,
+  "bund": 4
  }
 ]
