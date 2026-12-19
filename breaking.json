@@ -21,6 +21,15 @@
   "redaktionen": 8,
   "_woerter": [
    [
+    "brandenburg",
+    "fest",
+    "gefaehrd",
+    "islamistisch",
+    "nimmt",
+    "polizei",
+    "vorsorglich"
+   ],
+   [
     "anschlag",
     "festgenomm",
     "gefaehrd",
@@ -33,6 +42,46 @@
     "sorg",
     "weihnachtsmarkt",
     "wochenzeit",
+    "zeit"
+   ],
+   [
+    "alarmbereitschaft",
+    "anschla",
+    "anschlag",
+    "breitscheidplatz",
+    "erhoeht",
+    "fest",
+    "islamist",
+    "jaehrt",
+    "moeglich",
+    "nimmt",
+    "polizei",
+    "sicherheitskraeft",
+    "terrorplaen",
+    "toedlich",
+    "trotz",
+    "verbot",
+    "weihnachtsmarkt",
+    "woch",
+    "zehnt"
+   ],
+   [
+    "anschlag",
+    "behoerd",
+    "bereitet",
+    "breitscheidplatz",
+    "einig",
+    "faye",
+    "festnahm",
+    "gefaehrd",
+    "islamist",
+    "jaehr",
+    "plant",
+    "potenziell",
+    "stuf",
+    "weihnachtsmarkt",
+    "womoeglich",
+    "zehn",
     "zeit"
    ],
    [
@@ -72,6 +121,17 @@
     "zehnt"
    ],
    [
+    "2016",
+    "anschlag",
+    "attentaet",
+    "besuchermeng",
+    "breitscheidplatz",
+    "dezemb",
+    "steuert",
+    "weihnachtsmarkt",
+    "zehn"
+   ],
+   [
     "anhaeng",
     "ansch",
     "anschlag",
@@ -89,6 +149,21 @@
     "weihnachtsmaerkt",
     "weihnachtsmarkt",
     "wolfsburg"
+   ],
+   [
+    "anschlag",
+    "breitscheidplatz",
+    "gedacht",
+    "gedaechtniskirch",
+    "jahrestag",
+    "name",
+    "opfer",
+    "rueckt",
+    "sicherheitsvorkehr",
+    "stuf",
+    "verewigt",
+    "weihnachtsmarkt",
+    "zehn"
    ],
    [
     "anschlag",
@@ -131,18 +206,18 @@
    [
     "anschlag",
     "breitscheidplatz",
-    "damal",
-    "dutzend",
+    "bundeskanzl",
+    "gedenkt",
     "islamistisch",
-    "jaehrt",
-    "mensch",
-    "starb",
+    "meldet",
+    "merz",
+    "opfer",
+    "sicher",
     "terroranschlag",
-    "trau",
-    "verletzt",
+    "verspricht",
+    "weihnachtsmaerkt",
     "weihnachtsmarkt",
-    "zehn",
-    "zehnt"
+    "zehn"
    ]
   ],
   "seit": "2026-12-19T09:50:38+00:00"
