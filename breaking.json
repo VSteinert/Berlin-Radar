@@ -1,9 +1,9 @@
 {
  "thema": {
-  "titel": "Zehn Jahre nach Breitscheidplatz-Anschlag: Zwischen Trauer und Wut",
+  "titel": "Alarmbereitschaft in Berlin: Polizei nimmt Islamisten vorsorglich fest",
   "quelle": "Tagesschau",
-  "link": "https://www.tagesschau.de/inland/breitscheidplatz-anschlag-zehn-jahre-100.html",
-  "zeit": "2026-12-19T04:00:25+00:00",
+  "link": "https://www.tagesschau.de/inland/gesellschaft/festnahme-gefaehrder-islamist-100.html",
+  "zeit": "2026-12-19T15:33:42+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Kurier",
@@ -23,19 +23,17 @@
   "_woerter": [
    [
     "erfolgt",
-    "fest",
     "festgenomm",
     "festnahm",
     "gefaehrd",
+    "gefasst",
     "islamistisch",
     "jaehrig",
     "jahrestag",
     "nacht",
-    "nimmt",
     "polizei",
-    "reinickendorf",
+    "praeventivhaft",
     "terroranschlag",
-    "vorlaeufig",
     "zehnt"
    ],
    [
@@ -44,6 +42,23 @@
     "gefaehrd",
     "geplant",
     "terroranschlag",
+    "zehn"
+   ],
+   [
+    "alarmbereitschaft",
+    "anschlag",
+    "auflag",
+    "erhoeht",
+    "fest",
+    "gedaechtniskirch",
+    "gefaehrd",
+    "herrscht",
+    "islamist",
+    "nimmt",
+    "polizei",
+    "trotz",
+    "vorsorglich",
+    "weihnachtsmarkt",
     "zehn"
    ],
    [
@@ -211,21 +226,6 @@
     "weihnachtsmaerkt",
     "weihnachtsmarkt",
     "wolfsburg"
-   ],
-   [
-    "anschlag",
-    "breitscheidplatz",
-    "gedacht",
-    "gedaechtniskirch",
-    "jahrestag",
-    "name",
-    "opfer",
-    "rueckt",
-    "sicherheitsvorkehr",
-    "stuf",
-    "verewigt",
-    "weihnachtsmarkt",
-    "zehn"
    ]
   ],
   "seit": "2026-12-19T09:50:38+00:00"
