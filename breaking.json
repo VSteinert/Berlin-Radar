@@ -1,14 +1,13 @@
 {
  "thema": {
-  "titel": "Alarmbereitschaft in Berlin: Polizei nimmt Islamisten vorsorglich fest",
-  "quelle": "Tagesschau",
-  "link": "https://www.tagesschau.de/inland/gesellschaft/festnahme-gefaehrder-islamist-100.html",
-  "zeit": "2026-12-19T15:33:42+00:00",
+  "titel": "Berlin - Islamist aus Sorge vor Anschlag auf Weihnachtsmarkt festgenommen",
+  "quelle": "Deutschlandfunk",
+  "link": "https://www.deutschlandfunk.de/islamist-aus-sorge-vor-anschlag-auf-weihnachtsmarkt-festgenommen-104.html",
+  "zeit": "2026-12-19T18:27:56+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Kurier",
    "Berliner Morgenpost",
-   "Deutschlandfunk",
    "FAZ",
    "Handelsblatt",
    "Spiegel",
@@ -32,42 +31,6 @@
     "szen",
     "vorsorglich",
     "weihnachtsmarkt"
-   ],
-   [
-    "alarmbereitschaft",
-    "anschlag",
-    "auflag",
-    "erhoeht",
-    "fest",
-    "gedaechtniskirch",
-    "gefaehrd",
-    "herrscht",
-    "islamist",
-    "nimmt",
-    "polizei",
-    "trotz",
-    "vorsorglich",
-    "weihnachtsmarkt",
-    "zehn"
-   ],
-   [
-    "alarmbereitschaft",
-    "anschlag",
-    "auflag",
-    "besucht",
-    "erhoeht",
-    "ermittl",
-    "fest",
-    "gedaechtniskirch",
-    "gefaehrd",
-    "herrscht",
-    "nehm",
-    "sicherheit",
-    "sorg",
-    "terroranschlag",
-    "trotz",
-    "weihnachtsmaerkt",
-    "zehn"
    ],
    [
     "anschlag",
@@ -179,30 +142,12 @@
     "zehnt"
    ],
    [
-    "anhaeng",
-    "ansch",
-    "anschlag",
-    "befuerchtet",
-    "besucht",
-    "betretungsverbot",
-    "ermittl",
-    "festgenomm",
-    "islamist",
-    "moeglich",
-    "mutmasslich",
-    "polizei",
-    "trotz",
-    "vermutet",
-    "weihnachtsmaerkt",
-    "weihnachtsmarkt",
-    "wolfsburg"
-   ],
-   [
     "anschlag",
     "faye",
     "feiertag",
     "festgenomm",
     "gefaehrd",
+    "gericht",
     "gewahrsam",
     "islamistisch",
     "mann",
@@ -213,7 +158,8 @@
     "schickt",
     "verbot",
     "verhinder",
-    "weihnachtsmaerkt"
+    "weihnachtsmaerkt",
+    "zweit"
    ]
   ],
   "seit": "2026-12-19T09:50:38+00:00"
