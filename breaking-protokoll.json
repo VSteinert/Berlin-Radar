@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-01T08:20:35+00:00",
-  "titel": "Feuerwehr im Einsatz bei Großbrand in Tischlerei",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Funke",
-   "Holtzbrinck/DvH"
-  ],
-  "berlin": 3,
-  "bund": 0
- },
- {
   "zeit": "2026-12-01T08:40:34+00:00",
   "titel": "Großbrand in Tischlerei in Alt-Treptow: 115 Feuerwehrleute im Einsatz",
   "ausgeloest": false,
@@ -4294,5 +4282,17 @@
   ],
   "berlin": 1,
   "bund": 3
+ },
+ {
+  "zeit": "2026-12-20T09:30:43+00:00",
+  "titel": "Berliner Drugchecking: Fast jede zweite Probe verunreinigt oder zu hoch dosiert",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
