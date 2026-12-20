@@ -1,9 +1,9 @@
 {
  "thema": {
-  "titel": "Alarmbereitschaft in Berlin: Polizei nimmt Islamisten fest",
-  "quelle": "Tagesschau",
-  "link": "https://www.tagesschau.de/inland/gesellschaft/festnahme-gefaehrder-islamist-100.html",
-  "zeit": "2026-12-19T15:33:42+00:00",
+  "titel": "Zehn Jahre nach dem Anschlag: Gedenken am Breitscheidplatz",
+  "quelle": "rbb24",
+  "link": "https://www.rbb24.de/panorama/beitrag/2026/12/breitscheidplatz-attentat-10-jahrestag-gedenken-berlin.html",
+  "zeit": "2026-12-19T19:21:00+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Kurier",
@@ -13,11 +13,11 @@
    "FAZ",
    "Handelsblatt",
    "Spiegel",
+   "Tagesschau",
    "Tagesspiegel",
    "Welt",
    "Zeit",
    "n-tv",
-   "rbb24",
    "taz"
   ],
   "redaktionen": 11,
@@ -153,22 +153,6 @@
     "weihnachtsmaerkt",
     "weihnachtsmarkt",
     "zeit"
-   ],
-   [
-    "alarmbereitschaft",
-    "anschlag",
-    "auflag",
-    "erhoeht",
-    "fest",
-    "gedaechtniskirch",
-    "gefaehrd",
-    "herrscht",
-    "islamist",
-    "nimmt",
-    "polizei",
-    "trotz",
-    "weihnachtsmarkt",
-    "zehn"
    ]
   ],
   "seit": "2026-12-19T09:50:38+00:00"
