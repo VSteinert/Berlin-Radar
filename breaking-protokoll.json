@@ -1,21 +1,5 @@
 [
  {
-  "zeit": "2026-12-01T11:00:37+00:00",
-  "titel": "„Riesige“ Schnittmengen – Berliner SPD-Mitglieder werben mit offenem Brief für Rot-Grün-Rot",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Deutschlandradio",
-   "FAZ",
-   "RTL",
-   "Spiegel",
-   "Springer"
-  ],
-  "berlin": 1,
-  "bund": 6
- },
- {
   "zeit": "2026-12-01T11:50:34+00:00",
   "titel": "„Es bleibt nicht mehr die Zeit“ – 112 Forscher fordern die Verbrenner-Wende",
   "ausgeloest": false,
@@ -4286,6 +4270,18 @@
  {
   "zeit": "2026-12-20T14:20:37+00:00",
   "titel": "Gedenkveranstaltung in Magdeburg zwei Jahre nach Anschlag auf den Weihnachtsmarkt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio"
+  ],
+  "berlin": 0,
+  "bund": 3
+ },
+ {
+  "zeit": "2026-12-20T14:40:53+00:00",
+  "titel": "Sachsen-Anhalt - Magdeburg erinnert an die Opfer des Anschlags auf den Weihnachtsmarkt 2024",
   "ausgeloest": false,
   "redaktionen": [
    "ARD",
