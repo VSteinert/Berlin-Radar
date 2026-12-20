@@ -610,10 +610,15 @@ def main():
     for r in rubriken:
         if r["id"] == "sport":
             vereine = [m for m in r["meldungen"] if ist_verein(m["titel"])]
+            # Aus den Berlin-Feeds nur, was einen Berliner Verein oder Berlin nennt; der Rest (Darts-WM, Bob-Weltcup …)
+            # kommt zu "Alles aus dem Sport"
+            aus_berlin = [m for m in berlin_sport if ist_verein(m["titel"]) or berlin_bezug(m["titel"])]
+            rest = [m for m in berlin_sport if m not in aus_berlin]
+            r["meldungen"] = sorted(r["meldungen"] + rest, key=lambda m: m["zeit"], reverse=True)[:maximal + 10]
             for z in rubriken:
                 if z["id"] == "sport_berlin":
-                    z["meldungen"] = sorted(berlin_sport + vereine, key=lambda m: m["zeit"], reverse=True)[:maximal]
-                    print(f"Berliner Vereine: {len(berlin_sport)} aus Berlin-Feeds, {len(vereine)} aus Sport-Feeds")
+                    z["meldungen"] = sorted(aus_berlin + vereine, key=lambda m: m["zeit"], reverse=True)[:maximal]
+                    print(f"Berliner Vereine: {len(aus_berlin)} aus Berlin-Feeds, {len(vereine)} aus Sport-Feeds, {len(rest)} zu Sport")
 
     # 2. Der Presse-Pool: breite Quellen fuer die Themen-Reiter
     pool = {}
