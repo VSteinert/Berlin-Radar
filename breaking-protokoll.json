@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-01T10:30:33+00:00",
-  "titel": "Großbrand in Tischlerei: Feuerwehr in Alt-Treptow im Einsatz",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Funke"
-  ],
-  "berlin": 2,
-  "bund": 1
- },
- {
   "zeit": "2026-12-01T11:00:37+00:00",
   "titel": "„Riesige“ Schnittmengen – Berliner SPD-Mitglieder werben mit offenem Brief für Rot-Grün-Rot",
   "ausgeloest": false,
@@ -4291,6 +4279,18 @@
    "ARD",
    "Agentur",
    "Springer"
+  ],
+  "berlin": 0,
+  "bund": 3
+ },
+ {
+  "zeit": "2026-12-20T14:20:37+00:00",
+  "titel": "Gedenkveranstaltung in Magdeburg zwei Jahre nach Anschlag auf den Weihnachtsmarkt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio"
   ],
   "berlin": 0,
   "bund": 3
