@@ -1,18 +1,5 @@
 [
  {
-  "zeit": "2026-12-01T08:10:34+00:00",
-  "titel": "\"Gegenargumente aufgebauscht\" - Berliner SPD-Mitglieder werben für Rot-Grün-Rot",
-  "ausgeloest": true,
-  "redaktionen": [
-   "Deutschlandradio",
-   "FAZ",
-   "Funke",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel"
-  ]
- },
- {
   "zeit": "2026-12-01T08:20:35+00:00",
   "titel": "Feuerwehr im Einsatz bei Großbrand in Tischlerei",
   "ausgeloest": false,
@@ -4294,5 +4281,18 @@
   ],
   "berlin": 1,
   "bund": 6
+ },
+ {
+  "zeit": "2026-12-20T07:30:39+00:00",
+  "titel": "„Seit zehn Jahren ist für viele von Ihnen die Welt eine andere, eine dunklere“",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Funke",
+   "Spiegel",
+   "Springer"
+  ],
+  "berlin": 1,
+  "bund": 3
  }
 ]
