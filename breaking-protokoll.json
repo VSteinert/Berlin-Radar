@@ -1,18 +1,5 @@
 [
  {
-  "zeit": "2026-12-01T11:50:34+00:00",
-  "titel": "Offener Brief für Rot-Grün-Rot: Der Riss durch die SPD wird offensichtlich",
-  "ausgeloest": false,
-  "redaktionen": [
-   "Deutschlandradio",
-   "FAZ",
-   "Funke",
-   "Springer"
-  ],
-  "berlin": 1,
-  "bund": 3
- },
- {
   "zeit": "2026-12-01T13:00:43+00:00",
   "titel": "Kino - Schauspieler Willem Dafoe wird Jurypräsident bei der Berlinale 2027",
   "ausgeloest": false,
@@ -4282,6 +4269,18 @@
  {
   "zeit": "2026-12-20T15:40:38+00:00",
   "titel": "Magdeburg - Gedenken an die Opfer des Anschlags auf den Weihnachtsmarkt 2024",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio"
+  ],
+  "berlin": 0,
+  "bund": 3
+ },
+ {
+  "zeit": "2026-12-20T16:00:37+00:00",
+  "titel": "Magdeburg - Gedenken an Opfer des Anschlags auf den Weihnachtsmarkt 2024",
   "ausgeloest": false,
   "redaktionen": [
    "ARD",
