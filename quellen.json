@@ -1364,11 +1364,13 @@
     },
     {
       "id": "kiez",
-      "name": "Kiez & Ausgehen",
+      "name": "Kiez & Freizeit",
       "teile": [
         "kiez",
         "ausgehen",
-        "kultur"
+        "kultur",
+        "sport_berlin",
+        "sport"
       ]
     },
     {
@@ -1378,14 +1380,6 @@
         "berlin",
         "wohnen",
         "verkehr"
-      ]
-    },
-    {
-      "id": "sport",
-      "name": "Sport",
-      "teile": [
-        "sport_berlin",
-        "sport"
       ]
     },
     {
@@ -1404,22 +1398,8 @@
         "bildung",
         "forschung",
         "klima",
-        "esg"
-      ]
-    },
-    {
-      "id": "weltraum",
-      "name": "Weltraum",
-      "teile": [
+        "esg",
         "weltraum"
-      ]
-    },
-    {
-      "id": "politik",
-      "name": "Politik",
-      "teile": [
-        "bundestag",
-        "politik"
       ]
     },
     {
@@ -1427,6 +1407,8 @@
       "name": "Deutschland & Welt",
       "teile": [
         "gross",
+        "bundestag",
+        "politik",
         "europa",
         "sicherheit",
         "china",
