@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-01T13:00:43+00:00",
-  "titel": "Kino - Schauspieler Willem Dafoe wird Jurypräsident bei der Berlinale 2027",
-  "ausgeloest": false,
-  "redaktionen": [
-   "Agentur",
-   "Berliner Verlag",
-   "Deutschlandradio"
-  ],
-  "berlin": 1,
-  "bund": 2
- },
- {
   "zeit": "2026-12-01T14:20:35+00:00",
   "titel": "Schüsse in Schöneberg: Auch unbeteiligte 19-Jährige verletzt",
   "ausgeloest": true,
@@ -4286,6 +4274,18 @@
    "ARD",
    "Agentur",
    "Deutschlandradio"
+  ],
+  "berlin": 0,
+  "bund": 3
+ },
+ {
+  "zeit": "2026-12-21T08:30:39+00:00",
+  "titel": "Wohl Gespräche mit Ministerien: Emirate-Firma soll milliardenschweres Rechenzentrum in Berlin planen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Deutschlandradio",
+   "Holtzbrinck/DvH",
+   "RTL"
   ],
   "berlin": 0,
   "bund": 3
