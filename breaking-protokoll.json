@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-01T17:30:35+00:00",
-  "titel": "Achtjährige stirbt nach Unfall in Berlin - Ermittlungen gegen Busfahrer",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Funke"
-  ],
-  "berlin": 2,
-  "bund": 1
- },
- {
   "zeit": "2026-12-02T07:00:35+00:00",
   "titel": "Polizei schießt und verletzt Mann auf Balkon: Zwei Tote in Wohnung in Berlin-Spandau aufgefunden",
   "ausgeloest": true,
@@ -4293,5 +4281,20 @@
   ],
   "berlin": 1,
   "bund": 4
+ },
+ {
+  "zeit": "2026-12-21T11:30:39+00:00",
+  "titel": "Deutsche Telekom plant KI-Rechenzentrum auf ehemaligem US-Kasernengelände in Schweinfurt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutschlandradio",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer"
+  ],
+  "berlin": 1,
+  "bund": 5
  }
 ]
