@@ -1,17 +1,6 @@
 [
  {
   "zeit": "2026-12-01T14:20:35+00:00",
-  "titel": "Schüsse in Schöneberg: Auch unbeteiligte 19-Jährige verletzt",
-  "ausgeloest": true,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Holtzbrinck/DvH",
-   "Springer"
-  ]
- },
- {
-  "zeit": "2026-12-01T14:20:35+00:00",
   "titel": "Berlinale-Jurypräsident Willem Defoe: Er kann so schön fies lächeln",
   "ausgeloest": false,
   "redaktionen": [
@@ -4281,6 +4270,18 @@
  {
   "zeit": "2026-12-21T08:30:39+00:00",
   "titel": "Wohl Gespräche mit Ministerien: Emirate-Firma soll milliardenschweres Rechenzentrum in Berlin planen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Deutschlandradio",
+   "Holtzbrinck/DvH",
+   "RTL"
+  ],
+  "berlin": 0,
+  "bund": 3
+ },
+ {
+  "zeit": "2026-12-21T09:00:37+00:00",
+  "titel": "Medienbericht - Arabisches Unternehmen will Rechenzentrum in Berlin für mehrere Milliarden Euro bauen",
   "ausgeloest": false,
   "redaktionen": [
    "Deutschlandradio",
