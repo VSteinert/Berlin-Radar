@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-02T14:20:37+00:00",
-  "titel": "Serienvergewaltiger: Marvin S. zu zwölf Jahren Haft verurteilt",
-  "ausgeloest": false,
-  "redaktionen": [
-   "Berliner Verlag",
-   "FAZ",
-   "Spiegel"
-  ],
-  "berlin": 1,
-  "bund": 2
- },
- {
   "zeit": "2026-12-02T14:48:21+00:00",
   "titel": "Bluttat in Berlin-Spandau: Jetzt gibt es neue Erkenntnisse zum Balkon-Mann",
   "ausgeloest": false,
@@ -4302,6 +4290,18 @@
    "Agentur",
    "Funke",
    "Spiegel"
+  ],
+  "berlin": 1,
+  "bund": 2
+ },
+ {
+  "zeit": "2026-12-21T21:20:02+00:00",
+  "titel": "Polizei nimmt Dutzende Vermummte an Rigaer Straße 94 fest",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "FAZ"
   ],
   "berlin": 1,
   "bund": 2
