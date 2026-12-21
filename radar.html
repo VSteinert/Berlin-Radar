@@ -399,12 +399,11 @@
     nav.textContent = ""; unter.textContent = ""; inhalt.textContent = "";
     var gewaehltIds = gewaehlt.map(function (g) { return g.ober.id; });
 
-    // Ober-Reiter: "Start" setzt zurueck, jeder Reiter wird beim Antippen hinzugefuegt oder entfernt
+    // Ober-Reiter: "Start" setzt zurueck, jeder andere Reiter ersetzt die bisherige Auswahl (immer nur einer aktiv)
     [{ id: "start", name: "Start" }].concat(ober).forEach(function (o) {
       var a = document.createElement("a");
       var an = o.id === "start" ? !gewaehlt.length : gewaehltIds.indexOf(o.id) !== -1;
-      var neu = o.id === "start" ? [] : (an ? gewaehltIds.filter(function (x) { return x !== o.id; }) : gewaehltIds.concat([o.id]));
-      a.href = neu.length ? "#" + neu.join("+") : "#start";
+      a.href = "#" + o.id;
       a.textContent = o.name;
       if (o.id === "live") a.className = "netz";
       if (an) { a.className += " aktiv"; a.setAttribute("aria-pressed", "true"); }
@@ -425,9 +424,7 @@
         unter.appendChild(a);
       });
     }
-    el("auswahl-hinweis").textContent = gewaehlt.length > 1
-      ? "Ausgewählt: " + gewaehlt.length + " Reiter. Weitere antippen, um sie dazuzunehmen, oder einen gewählten zum Abwählen."
-      : gewaehlt.length ? "" : "Tipp: Mehrere Reiter antippen, um sie zusammen in einer Liste zu sehen.";
+    el("auswahl-hinweis").textContent = "";
 
     var begriffe = suche.toLowerCase().split(/\s+/).filter(Boolean);
     function trifft(m) {
