@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-02T10:12:50+00:00",
-  "titel": "Polizei ermittelt: Zwei Tote in Spandauer Wohnung - Verdächtiger auf Balkon",
-  "ausgeloest": false,
-  "redaktionen": [
-   "Berliner Verlag",
-   "Funke",
-   "RTL"
-  ],
-  "berlin": 2,
-  "bund": 1
- },
- {
   "zeit": "2026-12-02T12:40:36+00:00",
   "titel": "„Choreografie der Erniedrigung“: Zwölf Jahre Haft für Serienvergewaltiger aus Steglitz",
   "ausgeloest": false,
@@ -4297,5 +4285,20 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-21T13:20:39+00:00",
+  "titel": "Hightech-Agenda: Bayern und die Telekom bauen KI-Gigafactory bei Schweinfurt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutschlandradio",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Süddeutsche"
+  ],
+  "berlin": 1,
+  "bund": 5
  }
 ]
