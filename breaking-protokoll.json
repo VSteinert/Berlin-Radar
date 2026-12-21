@@ -1,19 +1,5 @@
 [
  {
-  "zeit": "2026-12-01T14:20:35+00:00",
-  "titel": "Berlinale-Jurypräsident Willem Defoe: Er kann so schön fies lächeln",
-  "ausgeloest": false,
-  "redaktionen": [
-   "Agentur",
-   "Deutschlandradio",
-   "Holtzbrinck/DvH",
-   "Spiegel",
-   "taz"
-  ],
-  "berlin": 0,
-  "bund": 5
- },
- {
   "zeit": "2026-12-01T15:20:36+00:00",
   "titel": "Böllern an Silvester: Auch Elif Eralp wünscht sich mehr Verbote in Berlin",
   "ausgeloest": false,
@@ -4290,5 +4276,18 @@
   ],
   "berlin": 0,
   "bund": 3
+ },
+ {
+  "zeit": "2026-12-21T09:20:38+00:00",
+  "titel": "Gigafactory: Telekom plant großes KI-Rechenzentrum in Bayern",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Deutschlandradio",
+   "Holtzbrinck/DvH",
+   "RTL"
+  ],
+  "berlin": 0,
+  "bund": 4
  }
 ]
