@@ -662,7 +662,7 @@ def main():
         # Nur die Schlagzeile zaehlt: Treffer im Vorspann brachten zu viele Fehltreffer
         treffer = [m for m in alle.values() if passt(m["titel"]) and not sperre(m["titel"])
                    and not eigene_sperre(m["titel"]) and not any(teil in m["link"] for teil in ohne_adr)]
-        if rubrik.get("nur_berlin"):  # Berlin-Unter-Reiter (Wohnen, Verkehr, Ausgehen): nur Meldungen mit Berlin-Bezug
+        if rubrik.get("nur_berlin"):  # Berliner Themen (Wohnen, Verkehr, Ausgehen): nur Meldungen mit Berlin-Bezug
             treffer = [m for m in treffer if m.get("_nur_berlin") or m.get("_berlin") or berlin_bezug(m["titel"])]
         treffer.sort(key=lambda m: m["zeit"], reverse=True)
         ziel["meldungen"] = treffer[:rubrik.get("max", maximal)]
@@ -681,7 +681,7 @@ def main():
             namen = set(rubrik.get("aus_quellen", []))
             ziel["meldungen"] = [m for m in amtlich if m["quelle"] in namen][:rubrik.get("max", maximal)]
             print(f"{rubrik['name']}: {len(ziel['meldungen'])}")
-    rubriken.insert(0, {"id": "amtlich", "name": "Polizei, Feuerwehr & Ämter", "meldungen": amtlich_berlin[:maximal]})
+    rubriken.insert(0, {"id": "amtlich", "name": "Amtlich", "meldungen": amtlich_berlin[:maximal]})
     # Live aus dem Netz (Bluesky, Mastodon): unbestaetigt, getrennt von Breaking und Amtlich
     try:
         from live_netz import live_aus_dem_netz
