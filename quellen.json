@@ -1348,10 +1348,16 @@
   },
   "reiter": [
     {
-      "id": "jetzt",
-      "name": "Jetzt",
+      "id": "breaking",
+      "name": "Breaking",
       "teile": [
-        "breaking",
+        "breaking"
+      ]
+    },
+    {
+      "id": "amtlich",
+      "name": "Amtlich",
+      "teile": [
         "amtlich"
       ]
     },
