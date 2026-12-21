@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-02T14:48:21+00:00",
-  "titel": "Bluttat in Berlin-Spandau: Jetzt gibt es neue Erkenntnisse zum Balkon-Mann",
-  "ausgeloest": false,
-  "redaktionen": [
-   "Berliner Verlag",
-   "Funke",
-   "RTL"
-  ],
-  "berlin": 2,
-  "bund": 1
- },
- {
   "zeit": "2026-12-02T15:20:37+00:00",
   "titel": "Zwei Menschen in Wohnung verstorben - Mordkommission ermittelt",
   "ausgeloest": true,
@@ -4305,5 +4293,16 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-21T21:56:58+00:00",
+  "titel": "Sicherheitsdienst räumt zwei weitere Wohnungen in der Rigaer Straße 94",
+  "ausgeloest": true,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "FAZ",
+   "Funke"
+  ]
  }
 ]
