@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-02T18:20:36+00:00",
-  "titel": "Bisante Umfrage: Mehrheit der SPD‑Anhänger favorisiert anderes Partei-Bündnis",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Funke"
-  ],
-  "berlin": 2,
-  "bund": 1
- },
- {
   "zeit": "2026-12-03T06:20:36+00:00",
   "titel": "Wetter - Nachts gebietsweise Regen, örtlich Glatteis - +6 bis -8 Grad",
   "ausgeloest": false,
@@ -4304,5 +4292,17 @@
    "FAZ",
    "Funke"
   ]
+ },
+ {
+  "zeit": "2026-12-22T12:05:26+00:00",
+  "titel": "Kriminalität: Überfall und Schüsse auf Geldtransporter in Moabit",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
