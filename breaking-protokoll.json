@@ -1,36 +1,5 @@
 [
  {
-  "zeit": "2026-12-03T14:10:37+00:00",
-  "titel": "Gericht: Berlin muss Radverkehr auf zwei Straßen besser schützen",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Berliner Verlag",
-   "Funke",
-   "Holtzbrinck/DvH"
-  ],
-  "berlin": 4,
-  "bund": 1
- },
- {
-  "zeit": "2026-12-03T14:20:42+00:00",
-  "titel": "Philipp Jahn, ARD Berlin, zur Reaktion von Außenminister Wadephul nach dem russischen Angriff nahe der deutschen Botschaft in Kiew",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Deutsche Welle",
-   "FAZ",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 0,
-  "bund": 8
- },
- {
   "zeit": "2026-12-03T14:30:38+00:00",
   "titel": "Boris Pistorius: Pistorius kritisiert auf Russisch Vorfall nahe deutscher Botschaft",
   "ausgeloest": false,
@@ -4298,5 +4267,34 @@
   ],
   "berlin": 0,
   "bund": 8
+ },
+ {
+  "zeit": "2026-12-22T15:40:40+00:00",
+  "titel": "Umgang mit der AfD: Mit seiner Unprofessionalität stärkt Merz die AfD",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 8
+ },
+ {
+  "zeit": "2026-12-22T15:40:40+00:00",
+  "titel": "Warum sich der Geldtransporter-Überfall für die Täter wohl nicht gelohnt hat",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Funke",
+   "Springer"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
