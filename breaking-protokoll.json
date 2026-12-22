@@ -1,18 +1,5 @@
 [
  {
-  "zeit": "2026-12-03T14:30:38+00:00",
-  "titel": "Berlin muss Radfahrer auf zwei Straßen besser schützen",
-  "ausgeloest": false,
-  "redaktionen": [
-   "Agentur",
-   "Berliner Verlag",
-   "Funke",
-   "Holtzbrinck/DvH"
-  ],
-  "berlin": 3,
-  "bund": 1
- },
- {
   "zeit": "2026-12-03T15:00:37+00:00",
   "titel": "„Potenzial für Eskalation“ – Putins Drohnenschlag setzt Berlin unter Zugzwang",
   "ausgeloest": false,
@@ -4291,5 +4278,16 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-22T17:11:01+00:00",
+  "titel": "Überfall auf Geldtransporter in Moabit – Polizei bittet um Hinweise",
+  "ausgeloest": true,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke",
+   "Springer"
+  ]
  }
 ]
