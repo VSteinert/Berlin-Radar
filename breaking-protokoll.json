@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-03T08:30:35+00:00",
-  "titel": "20-Jähriger mit schusssicherer Weste in Berlin-Tegel angeschossen",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Spiegel"
-  ],
-  "berlin": 1,
-  "bund": 2
- },
- {
   "zeit": "2026-12-03T09:20:34+00:00",
   "titel": "Vertretung in Kiew beschädigt: Berlin bestellt russischen Botschafter nach Drohnenabsturz ein",
   "ausgeloest": false,
@@ -4302,6 +4290,20 @@
    "Holtzbrinck/DvH"
   ],
   "berlin": 2,
+  "bund": 1
+ },
+ {
+  "zeit": "2026-12-22T12:50:45+00:00",
+  "titel": "Berlin-Moabit: Unbekannte rauben Geldtransporter aus",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Berliner Verlag",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 4,
   "bund": 1
  }
 ]
