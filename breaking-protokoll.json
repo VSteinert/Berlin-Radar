@@ -1,24 +1,5 @@
 [
  {
-  "zeit": "2026-12-03T09:20:34+00:00",
-  "titel": "Vertretung in Kiew beschädigt: Berlin bestellt russischen Botschafter nach Drohnenabsturz ein",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Deutschlandradio",
-   "FAZ",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 0,
-  "bund": 10
- },
- {
   "zeit": "2026-12-03T10:00:35+00:00",
   "titel": "Schießerei in Berlin-Tegel – mindestens zwei Verletzte",
   "ausgeloest": false,
@@ -4305,5 +4286,21 @@
   ],
   "berlin": 4,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-22T13:30:37+00:00",
+  "titel": "Streit um Umgang mit AfD: Wegner für gemeinsames Vorgehen von Bund und Ländern bei AfD",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 7
  }
 ]
