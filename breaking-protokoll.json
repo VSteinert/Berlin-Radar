@@ -1,24 +1,5 @@
 [
  {
-  "zeit": "2026-12-03T12:10:36+00:00",
-  "titel": "Ukraine-Krieg: Russischer Botschafter nach Vorfall in Kiew einbestellt",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Deutsche Welle",
-   "Deutschlandradio",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 0,
-  "bund": 10
- },
- {
   "zeit": "2026-12-03T12:20:36+00:00",
   "titel": "Krieg in der Ukraine: Drohneneinschlag vor deutscher Botschaft: Pistorius befürchtet „Potenzial für Eskalation“",
   "ausgeloest": false,
@@ -4299,5 +4280,20 @@
   ],
   "berlin": 3,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-22T15:00:55+00:00",
+  "titel": "Christoph Möllers: »Das ist halt die Kehrseite unserer politischen Handlungsarmut«",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 6
  }
 ]
