@@ -1,41 +1,5 @@
 [
  {
-  "zeit": "2026-12-03T12:20:36+00:00",
-  "titel": "Krieg in der Ukraine: Drohneneinschlag vor deutscher Botschaft: Pistorius befürchtet „Potenzial für Eskalation“",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Deutsche Welle",
-   "Deutschlandradio",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 0,
-  "bund": 9
- },
- {
-  "zeit": "2026-12-03T12:50:35+00:00",
-  "titel": "Schäden an deutscher Botschaft - Pistorius appelliert auf russisch an Kremlchef Putin",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Deutsche Welle",
-   "Deutschlandradio",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 0,
-  "bund": 9
- },
- {
   "zeit": "2026-12-03T13:40:43+00:00",
   "titel": "Urteil: Mehr Schutz für Radfahrer auf zwei Straßen in Berlin nötig",
   "ausgeloest": false,
@@ -4295,5 +4259,34 @@
   ],
   "berlin": 0,
   "bund": 6
+ },
+ {
+  "zeit": "2026-12-22T15:10:40+00:00",
+  "titel": "Berlin: 83-jähriger Radfahrer stirbt einige Tage nach Verkehrsunfall",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
+ },
+ {
+  "zeit": "2026-12-22T15:10:40+00:00",
+  "titel": "„Wir haben ja alle vom Kanzler mal ein Machtwort gefordert – jetzt spricht er es“",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 8
  }
 ]
