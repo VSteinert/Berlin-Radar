@@ -1,24 +1,5 @@
 [
  {
-  "zeit": "2026-12-03T11:10:40+00:00",
-  "titel": "Nach Angriff in Kiew: Bundesregierung bestellt russischen Botschafter ein",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Deutsche Welle",
-   "Deutschlandradio",
-   "FAZ",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 0,
-  "bund": 10
- },
- {
   "zeit": "2026-12-03T11:30:35+00:00",
   "titel": "Krieg gegen die Ukraine: Fünf Tote bei Drohnenangriff auf Einkaufszentrum in Kiew",
   "ausgeloest": false,
@@ -4292,6 +4273,24 @@
  {
   "zeit": "2026-12-22T14:00:41+00:00",
   "titel": "„Merz stellt sich mit dieser Aussage ganz klar gegen seine eigenen CDU-Ministerpräsidenten“",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 9
+ },
+ {
+  "zeit": "2026-12-22T14:09:03+00:00",
+  "titel": "Debatte über AfD-Verbot: Woidke sieht Gesprächsbedarf über AfD-Verbotsprüfung",
   "ausgeloest": false,
   "redaktionen": [
    "ARD",
