@@ -1,24 +1,5 @@
 [
  {
-  "zeit": "2026-12-03T10:40:36+00:00",
-  "titel": "+++ Ukraine-Krieg +++: Nach Angriffen auf Botschaft in Kiew: Bundesregierung bestellt russischen Botschafter ein",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Deutsche Welle",
-   "Deutschlandradio",
-   "FAZ",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 0,
-  "bund": 10
- },
- {
   "zeit": "2026-12-03T11:10:40+00:00",
   "titel": "Nach Angriff in Kiew: Bundesregierung bestellt russischen Botschafter ein",
   "ausgeloest": false,
@@ -4307,5 +4288,23 @@
   ],
   "berlin": 0,
   "bund": 8
+ },
+ {
+  "zeit": "2026-12-22T14:00:41+00:00",
+  "titel": "„Merz stellt sich mit dieser Aussage ganz klar gegen seine eigenen CDU-Ministerpräsidenten“",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 0,
+  "bund": 9
  }
 ]
