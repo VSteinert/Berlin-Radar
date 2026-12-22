@@ -1,16 +1,16 @@
 {
  "thema": {
-  "titel": "Sicherheitsdienst räumt zwei weitere Wohnungen in der Rigaer Straße 94",
-  "quelle": "rbb24",
-  "link": "https://www.rbb24.de/panorama/beitrag/2026/12/berlin-rigaer-strasse-94-raeumung-wohnungen-sicherheitsdienst.html",
-  "zeit": "2026-12-21T19:23:20+00:00",
+  "titel": "Polizei nimmt Dutzende Vermummte an Rigaer Straße 94 fest",
+  "quelle": "Tagesschau",
+  "link": "https://www.tagesschau.de/inland/regional/berlin/rbb-polizei-nimmt-dutzende-vermummte-an-rigaer-strasse-94-fest-102.html",
+  "zeit": "2026-12-21T21:12:58+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Morgenpost",
    "FAZ",
-   "Tagesschau",
    "Tagesspiegel",
-   "Zeit"
+   "Zeit",
+   "rbb24"
   ],
   "redaktionen": 5,
   "_woerter": [
@@ -99,20 +99,6 @@
     "vermummt",
     "versucht",
     "weiter"
-   ],
-   [
-    "geraeumt",
-    "grosseinsatz",
-    "montag",
-    "polizei",
-    "privat",
-    "raeumt",
-    "riga",
-    "sicherheitsdienst",
-    "strass",
-    "vergangen",
-    "woch",
-    "wohn"
    ]
   ],
   "seit": "2026-12-21T21:56:58+00:00"
