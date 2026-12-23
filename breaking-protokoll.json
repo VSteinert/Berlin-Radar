@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-04T16:40:34+00:00",
-  "titel": "Polizei Berlin: Mehr als 20 Durchsuchungen wegen mutmaßlicher Geldwäsche",
-  "ausgeloest": true,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Berliner Verlag",
-   "FAZ",
-   "Holtzbrinck/DvH"
-  ]
- },
- {
   "zeit": "2026-12-04T18:40:34+00:00",
   "titel": "Parteitag: „Ich glaub, es hackt“ – Grünen-Spitze fordert AfD-Verbotsverfahren und kritisiert Koalition",
   "ausgeloest": false,
@@ -4264,6 +4252,18 @@
    "Holtzbrinck/DvH"
   ],
   "berlin": 4,
+  "bund": 1
+ },
+ {
+  "zeit": "2026-12-23T23:14:15+00:00",
+  "titel": "Islamistischer Gefährder kommt in Berlin frei",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke"
+  ],
+  "berlin": 2,
   "bund": 1
  }
 ]
