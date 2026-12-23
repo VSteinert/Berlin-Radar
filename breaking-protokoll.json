@@ -1,19 +1,6 @@
 [
  {
   "zeit": "2026-12-03T19:20:34+00:00",
-  "titel": "Berlin-Hermsdorf: Mensch bei Unfall mit Bus lebensgefährlich verletzt",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Funke",
-   "Holtzbrinck/DvH"
-  ],
-  "berlin": 3,
-  "bund": 1
- },
- {
-  "zeit": "2026-12-03T19:20:34+00:00",
   "titel": "Drohneneinschlag bei deutscher Botschaft - Wadephul: Russland nimmt bei Angriffen Schäden an ausländischen Botschaften bewusst in Kauf",
   "ausgeloest": false,
   "redaktionen": [
@@ -4262,6 +4249,21 @@
    "Süddeutsche"
   ],
   "berlin": 0,
+  "bund": 5
+ },
+ {
+  "zeit": "2026-12-23T12:31:00+00:00",
+  "titel": "Luxushotel Adlon in Berlin steht zum Verkauf – zu diesem Mindestpreis",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "FAZ",
+   "Funke",
+   "Holtzbrinck/DvH",
+   "Spiegel",
+   "Süddeutsche"
+  ],
+  "berlin": 1,
   "bund": 5
  }
 ]
