@@ -1,64 +1,80 @@
 {
  "thema": {
-  "titel": "Überfall auf Geldtransporter in Moabit – Polizei bittet um Hinweise",
-  "quelle": "Polizei Berlin",
-  "link": "https://www.berlin.de/polizei/polizeimeldungen/2026/pressemitteilung.1755668.php",
-  "zeit": "2026-12-22T14:48:23+00:00",
+  "titel": "Mit Fußfessel - Berliner Polizei lässt in Gewahrsam genommenen Gefährder wieder frei",
+  "quelle": "Deutschlandfunk",
+  "link": "https://www.deutschlandfunk.de/berliner-polizei-laesst-in-gewahrsam-genommenen-gefaehrder-wieder-frei-102.html",
+  "zeit": "2026-12-23T17:14:37+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Morgenpost",
-   "Spiegel",
-   "Welt",
-   "Zeit",
+   "FAZ",
+   "Tagesspiegel",
    "rbb24"
   ],
-  "redaktionen": 4,
+  "redaktionen": 5,
   "_woerter": [
    [
-    "angreif",
-    "gefasst",
-    "geldtransport",
-    "kriminalitaet",
-    "ueberfall"
+    "frei",
+    "gefaehrd",
+    "islamistisch"
    ],
    [
-    "aufgefund",
-    "fluchtwag",
-    "geldtransport",
-    "ueberfall"
-   ],
-   [
-    "ausgebrannt",
-    "auto",
-    "dafu",
-    "entdeckt",
-    "fluchtauto",
-    "gefasst",
-    "gefund",
-    "geldtransport",
-    "mann",
-    "moabit",
-    "ueberfall",
-    "unbekannt",
-    "verdaechtig",
-    "verletzt"
-   ],
-   [
-    "ander",
-    "angreifer",
-    "beut",
-    "fahndet",
-    "gefloh",
-    "geldtransport",
-    "ihrer",
-    "moabit",
+    "frei",
+    "freigelass",
+    "fussfessel",
+    "gefaehrd",
+    "genommen",
+    "gewahrsam",
+    "islamistisch",
+    "laesst",
     "polizei",
-    "sucht",
-    "ueberfall",
-    "unbekannt",
-    "weiss"
+    "vergangen",
+    "vorsorglich",
+    "woch"
+   ],
+   [
+    "angeordnet",
+    "betretungsverbot",
+    "entlass",
+    "frei",
+    "fussfessel",
+    "gefaehrd",
+    "gewahrsam",
+    "islamistisch",
+    "jaehrig",
+    "missachtet",
+    "weihnachtsmaerkt",
+    "weil"
+   ],
+   [
+    "festgenommen",
+    "frei",
+    "fuss",
+    "gefaehrd",
+    "islamistisch",
+    "mann",
+    "terrorgefahr",
+    "unterbindungsgewahrsam",
+    "vorsorglich"
+   ],
+   [
+    "ableg",
+    "anforderung",
+    "besucht",
+    "durft",
+    "faye",
+    "fussfessel",
+    "gefaehrd",
+    "gelt",
+    "hohe",
+    "islamistisch",
+    "trag",
+    "trotz",
+    "verbot",
+    "verurteilt",
+    "weihnachtsmaerkt"
    ]
   ],
-  "seit": "2026-12-22T17:11:01+00:00"
+  "seit": "2026-12-23T17:20:58+00:00"
  }
 }

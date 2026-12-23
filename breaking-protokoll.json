@@ -1,18 +1,5 @@
 [
  {
-  "zeit": "2026-12-04T09:10:34+00:00",
-  "titel": "\"Mindestens fünf Tote\", Alexander Franz, ARD-aktuell, zum Zwischenfall an Atomanlage in Russland",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Deutschlandradio",
-   "Holtzbrinck/DvH",
-   "Spiegel"
-  ],
-  "berlin": 0,
-  "bund": 4
- },
- {
   "zeit": "2026-12-04T14:40:35+00:00",
   "titel": "Rapper Apsilon kündigt Auftritt mit Peter Fox in Berlin-Kreuzberg an",
   "ausgeloest": false,
@@ -4264,5 +4251,17 @@
   ],
   "berlin": 1,
   "bund": 3
+ },
+ {
+  "zeit": "2026-12-23T17:20:58+00:00",
+  "titel": "Mit Fußfessel - Berliner Polizei lässt in Gewahrsam genommenen Gefährder wieder frei",
+  "ausgeloest": true,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "FAZ",
+   "Funke"
+  ]
  }
 ]
