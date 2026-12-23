@@ -1,18 +1,5 @@
 [
  {
-  "zeit": "2026-12-04T16:20:35+00:00",
-  "titel": "Claudia Kornmeier, ARD Berlin, zum Bundesparteitag der Grünen in Berlin",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Deutschlandradio",
-   "Holtzbrinck/DvH",
-   "taz"
-  ],
-  "berlin": 0,
-  "bund": 4
- },
- {
   "zeit": "2026-12-04T16:40:34+00:00",
   "titel": "Polizei Berlin: Mehr als 20 Durchsuchungen wegen mutmaßlicher Geldwäsche",
   "ausgeloest": true,
@@ -4263,6 +4250,20 @@
    "Holtzbrinck/DvH"
   ],
   "berlin": 3,
+  "bund": 1
+ },
+ {
+  "zeit": "2026-12-23T19:37:07+00:00",
+  "titel": "Berlin: Autos nahe KaDeWe in Flammen – drei Wracks",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Berliner Verlag",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 4,
   "bund": 1
  }
 ]
