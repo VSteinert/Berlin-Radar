@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-04T14:40:35+00:00",
-  "titel": "Staatsanwaltschaft erlässt Haftbefehl nach Bluttat in Spandau",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Funke"
-  ],
-  "berlin": 2,
-  "bund": 1
- },
- {
   "zeit": "2026-12-04T15:40:37+00:00",
   "titel": "Berlin: Razzia gegen mutmaßliches Geldwäschenetzwerk im Clan-Umfeld",
   "ausgeloest": false,
@@ -4263,5 +4251,17 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-23T18:40:39+00:00",
+  "titel": "Autos brennen nahe Berliner Luxuskaufhaus KaDeWe – Großeinsatz der Feuerwehr",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Holtzbrinck/DvH",
+   "Springer"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
