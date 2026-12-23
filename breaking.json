@@ -7,6 +7,7 @@
   "breaking": true,
   "bestaetigt": [
    "Berliner Morgenpost",
+   "Spiegel",
    "Welt",
    "Zeit",
    "rbb24"
@@ -14,57 +15,48 @@
   "redaktionen": 4,
   "_woerter": [
    [
+    "angreif",
+    "gefasst",
     "geldtransport",
     "kriminalitaet",
-    "moabit",
-    "schuess",
     "ueberfall"
    ],
    [
-    "flieh",
+    "aufgefund",
+    "fluchtwag",
     "geldtransport",
-    "gelohnt",
-    "mitarbeit",
-    "moabit",
-    "moment",
-    "regier",
-    "solch",
-    "sollt",
-    "taet",
-    "ueberfall",
-    "unerkannt",
-    "wohl"
+    "ueberfall"
    ],
    [
-    "beut",
-    "bevor",
-    "dienstagvormittag",
-    "drang",
+    "ausgebrannt",
+    "auto",
+    "dafu",
+    "entdeckt",
+    "fluchtauto",
+    "gefasst",
+    "gefund",
     "geldtransport",
+    "mann",
     "moabit",
-    "raub",
-    "reizga",
-    "schuess",
-    "taet",
-    "ueberfall",
-    "unbekannt"
-   ],
-   [
-    "abgefeuert",
-    "eingesetzt",
-    "entkam",
-    "erlitt",
-    "geldkassett",
-    "geldtransport",
-    "griff",
-    "leicht",
-    "mitarbeit",
-    "moabit",
-    "reizga",
-    "schuess",
     "ueberfall",
     "unbekannt",
-    "verletz"
+    "verdaechtig",
+    "verletzt"
+   ],
+   [
+    "ander",
+    "angreifer",
+    "beut",
+    "fahndet",
+    "gefloh",
+    "geldtransport",
+    "ihrer",
+    "moabit",
+    "polizei",
+    "sucht",
+    "ueberfall",
+    "unbekannt",
+    "weiss"
    ]
   ],
   "seit": "2026-12-22T17:11:01+00:00"
