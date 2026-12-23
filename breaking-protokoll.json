@@ -1,23 +1,5 @@
 [
  {
-  "zeit": "2026-12-03T18:50:45+00:00",
-  "titel": "Ukraine-Krieg: Deutschland liefert Ukraine weitere Flugabwehrraketen",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Deutsche Welle",
-   "FAZ",
-   "Holtzbrinck/DvH",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 0,
-  "bund": 9
- },
- {
   "zeit": "2026-12-03T19:10:35+00:00",
   "titel": "Wadephul: Russland hat Beschädigung Botschaft bewusst in Kauf genommen",
   "ausgeloest": false,
@@ -4266,6 +4248,19 @@
    "Deutschlandradio",
    "FAZ",
    "Holtzbrinck/DvH"
+  ],
+  "berlin": 0,
+  "bund": 4
+ },
+ {
+  "zeit": "2026-12-23T11:40:38+00:00",
+  "titel": "Adlon – Berlin: Gesellschafter stimmen für Verkauf des Luxushotels",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "Spiegel"
   ],
   "berlin": 0,
   "bund": 4
