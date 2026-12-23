@@ -1,22 +1,5 @@
 [
  {
-  "zeit": "2026-12-03T17:00:39+00:00",
-  "titel": "Ukraine: Pistorius warnt Putin nach Drohnenangriff auf Kyjiw auf Russisch",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Deutsche Welle",
-   "FAZ",
-   "Holtzbrinck/DvH",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 0,
-  "bund": 8
- },
- {
   "zeit": "2026-12-03T18:10:46+00:00",
   "titel": "Ukraine-Krieg: Russischer Botschafter nach Drohnenabsturz einbestellt",
   "ausgeloest": false,
@@ -4279,5 +4262,17 @@
   ],
   "berlin": 1,
   "bund": 3
+ },
+ {
+  "zeit": "2026-12-23T11:10:40+00:00",
+  "titel": "Autonome Fahrten mit Uber durch Berlin? Schon 2027 soll das möglich sein",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "FAZ",
+   "Funke"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
