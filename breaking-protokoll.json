@@ -1,21 +1,5 @@
 [
  {
-  "zeit": "2026-12-03T16:40:36+00:00",
-  "titel": "„Die Russen erleiden immer wieder Niederlagen“",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Deutsche Welle",
-   "FAZ",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 0,
-  "bund": 7
- },
- {
   "zeit": "2026-12-03T17:00:39+00:00",
   "titel": "Ukraine: Pistorius warnt Putin nach Drohnenangriff auf Kyjiw auf Russisch",
   "ausgeloest": false,
@@ -4282,5 +4266,18 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-23T11:00:39+00:00",
+  "titel": "Autonome Fahrzeuge: Selbstfahrende Taxis in Berlin und Hamburg geplant",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "FAZ",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 1,
+  "bund": 3
  }
 ]
