@@ -1,18 +1,5 @@
 [
  {
-  "zeit": "2026-12-04T00:10:53+00:00",
-  "titel": "Straßenverkehr: 17-Jähriger bei Unfall schwer verletzt",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Funke",
-   "Holtzbrinck/DvH"
-  ],
-  "berlin": 3,
-  "bund": 1
- },
- {
   "zeit": "2026-12-04T06:50:33+00:00",
   "titel": "Auf Lokal in Neukölln geschossen: Berliner Polizei nimmt zwei Männer fest",
   "ausgeloest": false,
@@ -4264,5 +4251,17 @@
   ],
   "berlin": 1,
   "bund": 5
+ },
+ {
+  "zeit": "2026-12-23T16:00:44+00:00",
+  "titel": "Islamistischer Gefährder kommt in Berlin frei – Fußfessel angeordnet",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "FAZ",
+   "Funke"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
