@@ -1,24 +1,5 @@
 [
  {
-  "zeit": "2026-12-03T15:00:37+00:00",
-  "titel": "„Potenzial für Eskalation“ – Putins Drohnenschlag setzt Berlin unter Zugzwang",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Berliner Verlag",
-   "Deutsche Welle",
-   "Deutschlandradio",
-   "FAZ",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 0,
-  "bund": 10
- },
- {
   "zeit": "2026-12-03T16:40:36+00:00",
   "titel": "„Die Russen erleiden immer wieder Niederlagen“",
   "ausgeloest": false,
@@ -4289,5 +4270,17 @@
    "Funke",
    "Springer"
   ]
+ },
+ {
+  "zeit": "2026-12-23T09:54:53+00:00",
+  "titel": "Berlin: Geldtransporter in Moabit überfallen – Polizei sucht nach Angreifern",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Funke",
+   "Spiegel"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
