@@ -1,23 +1,5 @@
 [
  {
-  "zeit": "2026-12-03T18:10:46+00:00",
-  "titel": "Ukraine-Krieg: Russischer Botschafter nach Drohnenabsturz einbestellt",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Deutsche Welle",
-   "FAZ",
-   "Holtzbrinck/DvH",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 0,
-  "bund": 9
- },
- {
   "zeit": "2026-12-03T18:50:45+00:00",
   "titel": "Ukraine-Krieg: Deutschland liefert Ukraine weitere Flugabwehrraketen",
   "ausgeloest": false,
@@ -4274,5 +4256,18 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-23T11:30:48+00:00",
+  "titel": "Bericht - Autonomes Fahren: Hamburg will Robotaxis zulassen - Tests auch in Berlin geplant",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 0,
+  "bund": 4
  }
 ]
