@@ -1,21 +1,5 @@
 [
  {
-  "zeit": "2026-12-03T19:20:34+00:00",
-  "titel": "Drohneneinschlag bei deutscher Botschaft - Wadephul: Russland nimmt bei Angriffen Schäden an ausländischen Botschaften bewusst in Kauf",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Deutsche Welle",
-   "Deutschlandradio",
-   "FAZ",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche"
-  ],
-  "berlin": 0,
-  "bund": 7
- },
- {
   "zeit": "2026-12-03T19:30:35+00:00",
   "titel": "Berlin-Hermsdorf: Mensch bei Unfall mit Bus lebensgefährlich verletzt",
   "ausgeloest": true,
@@ -4265,5 +4249,17 @@
   ],
   "berlin": 1,
   "bund": 5
+ },
+ {
+  "zeit": "2026-12-23T13:40:43+00:00",
+  "titel": "Fluchtwagen nach Überfall auf Geldtransporter aufgefunden",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Funke",
+   "Spiegel"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
