@@ -1,23 +1,18 @@
 {
  "thema": {
-  "titel": "Mit Fußfessel - Berliner Polizei lässt in Gewahrsam genommenen Gefährder wieder frei",
-  "quelle": "Deutschlandfunk",
-  "link": "https://www.deutschlandfunk.de/berliner-polizei-laesst-in-gewahrsam-genommenen-gefaehrder-wieder-frei-102.html",
-  "zeit": "2026-12-23T17:14:37+00:00",
+  "titel": "Islamistischer Gefährder kommt in Berlin frei",
+  "quelle": "rbb24",
+  "link": "https://www.rbb24.de/panorama/beitrag/2026/12/islamistischer-gefaehrder-kommt-in-berlin-frei.html",
+  "zeit": "2026-12-23T17:18:13+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Morgenpost",
+   "Deutschlandfunk",
    "FAZ",
-   "Tagesspiegel",
-   "rbb24"
+   "Tagesspiegel"
   ],
   "redaktionen": 5,
   "_woerter": [
-   [
-    "frei",
-    "gefaehrd",
-    "islamistisch"
-   ],
    [
     "frei",
     "freigelass",
@@ -31,6 +26,11 @@
     "vergangen",
     "vorsorglich",
     "woch"
+   ],
+   [
+    "frei",
+    "gefaehrd",
+    "islamistisch"
    ],
    [
     "angeordnet",

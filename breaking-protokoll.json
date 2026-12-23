@@ -1,18 +1,6 @@
 [
  {
   "zeit": "2026-12-04T14:40:35+00:00",
-  "titel": "Rapper Apsilon kündigt Auftritt mit Peter Fox in Berlin-Kreuzberg an",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Holtzbrinck/DvH"
-  ],
-  "berlin": 2,
-  "bund": 1
- },
- {
-  "zeit": "2026-12-04T14:40:35+00:00",
   "titel": "Staatsanwaltschaft erlässt Haftbefehl nach Bluttat in Spandau",
   "ausgeloest": false,
   "redaktionen": [
@@ -4263,5 +4251,17 @@
    "FAZ",
    "Funke"
   ]
+ },
+ {
+  "zeit": "2026-12-23T18:09:58+00:00",
+  "titel": "Feuerwehreinsatz: Nahe KaDeWe: Mehrere Autos brennen komplett aus",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
