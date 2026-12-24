@@ -1,19 +1,6 @@
 [
  {
   "zeit": "2026-12-04T20:20:33+00:00",
-  "titel": "Bundesparteitag in Berlin - Banaczak: \"Grüne müssen auf Menschen zugehen\"",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Deutschlandradio",
-   "Springer",
-   "taz"
-  ],
-  "berlin": 0,
-  "bund": 4
- },
- {
-  "zeit": "2026-12-04T20:20:33+00:00",
   "titel": "Im Laden versteckt: Kanadische Polizei fasst mutmaßlichen Pokémon-Karten-Dieb",
   "ausgeloest": false,
   "redaktionen": [
@@ -4258,5 +4245,17 @@
    "Deutschlandradio",
    "Funke"
   ]
+ },
+ {
+  "zeit": "2026-12-24T16:40:39+00:00",
+  "titel": "Hunderte Bedürftige feiern Weihnachten bei kostenlosem Essen in Berlin-Mitte",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
