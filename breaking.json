@@ -1,63 +1,103 @@
 {
  "thema": {
-  "titel": "Islamistischer Gefährder kommt in Berlin frei",
-  "quelle": "rbb24",
-  "link": "https://www.rbb24.de/panorama/beitrag/2026/12/islamistischer-gefaehrder-kommt-in-berlin-frei.html",
-  "zeit": "2026-12-23T17:18:13+00:00",
+  "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
+  "quelle": "Tagesschau",
+  "link": "https://www.tagesschau.de/wetter/deutschland/wettervorhersage-deutschland-100.html",
+  "zeit": "2026-12-24T08:30:48+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Morgenpost",
    "Deutschlandfunk",
-   "FAZ",
-   "Tagesspiegel"
+   "Tagesspiegel",
+   "Zeit",
+   "rbb24"
   ],
-  "redaktionen": 5,
+  "redaktionen": 4,
   "_woerter": [
    [
-    "frei",
-    "freigelass",
-    "fussfessel",
-    "gefaehrd",
-    "genommen",
-    "gewahrsam",
-    "islamistisch",
-    "laesst",
-    "polizei",
-    "vergangen",
-    "vorsorglich",
-    "woch"
+    "abschnitt",
+    "alpe",
+    "bedeckt",
+    "grad",
+    "heiligabend",
+    "nord",
+    "nordost",
+    "regnerisch",
+    "schauer",
+    "schneefall",
+    "trocken",
+    "verbreitet",
+    "wett"
    ],
    [
-    "frei",
-    "gefaehrd",
-    "islamistisch"
+    "heiligabend",
+    "rege",
+    "wett",
+    "wolk"
    ],
    [
-    "angeordnet",
-    "betretungsverbot",
-    "entlass",
-    "frei",
-    "fussfessel",
-    "gefaehrd",
-    "gewahrsam",
-    "islamistisch",
-    "jaehrig",
-    "missachtet",
-    "weihnachtsmaerkt",
-    "weil"
+    "bestimm",
+    "bleib",
+    "brandenburg",
+    "heiligabend",
+    "mild",
+    "rege",
+    "regenschau",
+    "temperatur",
+    "trueb",
+    "weihnacht",
+    "weiss",
+    "wetterlag",
+    "wolk"
    ],
    [
-    "festgenommen",
-    "frei",
-    "fuss",
-    "gefaehrd",
-    "islamistisch",
-    "mann",
-    "terrorgefahr",
-    "unterbindungsgewahrsam",
-    "vorsorglich"
+    "nordost",
+    "rege",
+    "wett",
+    "wind"
+   ],
+   [
+    "heiligabend",
+    "regio",
+    "trueb",
+    "ungemuetlich",
+    "wett"
+   ],
+   [
+    "aussicht",
+    "donnerstag",
+    "gebietsweis",
+    "kraeftig",
+    "kuest",
+    "mitt",
+    "rege",
+    "regenfaell",
+    "sonn",
+    "suedost",
+    "temperatur",
+    "wett",
+    "wind",
+    "wolk",
+    "wolkenverhang"
+   ],
+   [
+    "ausgeschloss",
+    "brandenburg",
+    "dicht",
+    "erwart",
+    "gewitt",
+    "heiligabend",
+    "mild",
+    "rege",
+    "sogar",
+    "statt",
+    "temperatur",
+    "trueb",
+    "weihnacht",
+    "weiss",
+    "wolk"
    ]
   ],
-  "seit": "2026-12-23T17:20:58+00:00"
+  "seit": "2026-12-24T10:48:07+00:00"
  }
 }

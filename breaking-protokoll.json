@@ -1,18 +1,5 @@
 [
  {
-  "zeit": "2026-12-04T19:58:50+00:00",
-  "titel": "Parteien - Grüne beginnen Bundesparteitag in Berlin - Neue Parteisatzung soll nach Rechtsstreit offiziell beschlossen werden",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Deutschlandradio",
-   "Holtzbrinck/DvH",
-   "taz"
-  ],
-  "berlin": 0,
-  "bund": 4
- },
- {
   "zeit": "2026-12-04T20:20:33+00:00",
   "titel": "Bundesparteitag in Berlin - Banaczak: \"Grüne müssen auf Menschen zugehen\"",
   "ausgeloest": false,
@@ -4260,5 +4247,16 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-24T10:48:07+00:00",
+  "titel": "Wetter Deutschland: Wolken, Temperaturen, Wind und Aussichten",
+  "ausgeloest": true,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "Funke"
+  ]
  }
 ]
