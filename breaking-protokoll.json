@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-04T19:20:34+00:00",
-  "titel": "Kriminalität: Mehr als 20 Durchsuchungen wegen mutmaßlicher Geldwäsche",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "FAZ"
-  ],
-  "berlin": 1,
-  "bund": 2
- },
- {
   "zeit": "2026-12-04T19:58:50+00:00",
   "titel": "Parteien - Grüne beginnen Bundesparteitag in Berlin - Neue Parteisatzung soll nach Rechtsstreit offiziell beschlossen werden",
   "ausgeloest": false,
@@ -4260,5 +4248,17 @@
   ],
   "berlin": 4,
   "bund": 0
+ },
+ {
+  "zeit": "2026-12-24T09:40:46+00:00",
+  "titel": "Geflüchtete und Wohnungslose unter einem Dach: Berlin startet Pilotprojekt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Berliner Verlag"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
