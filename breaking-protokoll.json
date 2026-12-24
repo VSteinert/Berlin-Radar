@@ -1,23 +1,5 @@
 [
  {
-  "zeit": "2026-12-04T18:40:34+00:00",
-  "titel": "Parteitag: „Ich glaub, es hackt“ – Grünen-Spitze fordert AfD-Verbotsverfahren und kritisiert Koalition",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "FAZ",
-   "Funke",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 1,
-  "bund": 8
- },
- {
   "zeit": "2026-12-04T19:20:34+00:00",
   "titel": "Kriminalität: Mehr als 20 Durchsuchungen wegen mutmaßlicher Geldwäsche",
   "ausgeloest": false,
@@ -4265,5 +4247,18 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-24T01:40:53+00:00",
+  "titel": "In Mitte, Neukölln und Reinickendorf: Berliner Polizei verhängt nur noch drei Böllerverbotszonen für Silvester – eine ist neu",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Berliner Verlag",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 4,
+  "bund": 0
  }
 ]
