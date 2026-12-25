@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-05T07:40:33+00:00",
-  "titel": "Berlin: Blitzer erfasst 7200 Verstöße in zwei Wochen",
-  "ausgeloest": false,
-  "redaktionen": [
-   "Agentur",
-   "FAZ",
-   "Spiegel"
-  ],
-  "berlin": 0,
-  "bund": 3
- },
- {
   "zeit": "2026-12-05T12:00:34+00:00",
   "titel": "Brennendes Miethaus: Feuerwehrleute bei Einsatz in Berlin-Kreuzberg mit Flaschen beworfen",
   "ausgeloest": false,
@@ -4237,6 +4225,19 @@
  {
   "zeit": "2026-12-25T11:09:13+00:00",
   "titel": "Koalitionsgespräche in Berlin: Elif Eralp sieht bei Verhandlungen noch \"dicke Brocken\"",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel"
+  ],
+  "berlin": 0,
+  "bund": 4
+ },
+ {
+  "zeit": "2026-12-25T11:43:49+00:00",
+  "titel": "Koalitionsverhandlungen in Berlin: Elif Eralp will Ausgaben senken und erwägt Steuererhöhungen",
   "ausgeloest": false,
   "redaktionen": [
    "Agentur",
