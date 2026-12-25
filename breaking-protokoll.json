@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-05T12:00:34+00:00",
-  "titel": "Brennendes Miethaus: Feuerwehrleute bei Einsatz in Berlin-Kreuzberg mit Flaschen beworfen",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Funke"
-  ],
-  "berlin": 2,
-  "bund": 1
- },
- {
   "zeit": "2026-12-05T12:15:01+00:00",
   "titel": "Brand in Kreuzberg",
   "ausgeloest": true,
@@ -4247,5 +4235,17 @@
   ],
   "berlin": 0,
   "bund": 4
+ },
+ {
+  "zeit": "2026-12-25T20:40:38+00:00",
+  "titel": "Islamistische Gefährderin in unmittelbarer Nähe von Weihnachtsmarkt festgenommen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Funke",
+   "Holtzbrinck/DvH",
+   "Springer"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
