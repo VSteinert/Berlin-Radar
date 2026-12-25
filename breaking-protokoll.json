@@ -1,24 +1,5 @@
 [
  {
-  "zeit": "2026-12-04T20:30:33+00:00",
-  "titel": "\"Wir müssen an die Bäuche ran\": Grüne wollen AfD-Wählern die Hand reichen - mit runderneuertem Staat",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Deutschlandradio",
-   "FAZ",
-   "Funke",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 1,
-  "bund": 9
- },
- {
   "zeit": "2026-12-04T21:50:34+00:00",
   "titel": "Bundesparteitag in Berlin - Banaszak: \"Grüne müssen auf Menschen zugehen\"",
   "ausgeloest": false,
@@ -4257,5 +4238,17 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-25T11:00:38+00:00",
+  "titel": "Berlin: Spitzenlinke Elif Eralp will »jeden Hebel umlegen, um die soziale Infrastruktur zu erhalten«",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Holtzbrinck/DvH",
+   "Spiegel"
+  ],
+  "berlin": 0,
+  "bund": 3
  }
 ]
