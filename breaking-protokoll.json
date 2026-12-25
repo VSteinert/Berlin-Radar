@@ -1,16 +1,5 @@
 [
  {
-  "zeit": "2026-12-05T12:15:01+00:00",
-  "titel": "Brand in Kreuzberg",
-  "ausgeloest": true,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Funke",
-   "Springer"
-  ]
- },
- {
   "zeit": "2026-12-05T14:10:33+00:00",
   "titel": "Brand in Kreuzberg: Einsatzkräfte angegriffen – Mann kurzzeitig festgenommen",
   "ausgeloest": false,
@@ -4244,6 +4233,18 @@
    "Funke",
    "Holtzbrinck/DvH",
    "Springer"
+  ],
+  "berlin": 2,
+  "bund": 1
+ },
+ {
+  "zeit": "2026-12-25T23:34:39+00:00",
+  "titel": "Berlin: Fußfessel schlägt Alarm – Polizei überprüft Gefährderin",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Funke",
+   "Holtzbrinck/DvH"
   ],
   "berlin": 2,
   "bund": 1
