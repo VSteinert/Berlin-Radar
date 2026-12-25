@@ -1,22 +1,5 @@
 [
  {
-  "zeit": "2026-12-04T21:50:34+00:00",
-  "titel": "Bundesparteitag in Berlin - Banaszak: \"Grüne müssen auf Menschen zugehen\"",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Deutschlandradio",
-   "FAZ",
-   "Funke",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Springer"
-  ],
-  "berlin": 1,
-  "bund": 7
- },
- {
   "zeit": "2026-12-05T07:40:33+00:00",
   "titel": "Berlin: Blitzer erfasst 7200 Verstöße in zwei Wochen",
   "ausgeloest": false,
@@ -4250,5 +4233,18 @@
   ],
   "berlin": 0,
   "bund": 3
+ },
+ {
+  "zeit": "2026-12-25T11:09:13+00:00",
+  "titel": "Koalitionsgespräche in Berlin: Elif Eralp sieht bei Verhandlungen noch \"dicke Brocken\"",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel"
+  ],
+  "berlin": 0,
+  "bund": 4
  }
 ]
