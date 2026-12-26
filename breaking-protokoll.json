@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-05T17:50:37+00:00",
-  "titel": "Tina Handel, ARD Berlin, über den Bundesparteitag der Grünen",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Deutschlandradio",
-   "taz"
-  ],
-  "berlin": 0,
-  "bund": 3
- },
- {
   "zeit": "2026-12-05T18:00:34+00:00",
   "titel": "Parteitag: Brantner als Grünen-Co-Chefin mit 80 Prozent wiedergewählt",
   "ausgeloest": false,
@@ -4243,5 +4231,17 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-26T09:30:41+00:00",
+  "titel": "Mann aus Berlin in Therme in Bad Saarow durch Schüsse verletzt",
+  "ausgeloest": true,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke",
+   "Spiegel",
+   "Springer"
+  ]
  }
 ]
