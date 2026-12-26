@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-05T14:24:33+00:00",
-  "titel": "Vermummte überfallen Geburtstagsfeiern in Berlin-Kreuzberg",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Funke"
-  ],
-  "berlin": 2,
-  "bund": 1
- },
- {
   "zeit": "2026-12-05T17:28:52+00:00",
   "titel": "Berlin: Grüne Jugend setzt Forderung nach radikalerer Vermögensteuer gegen Parteispitze durch",
   "ausgeloest": false,
@@ -4248,5 +4236,17 @@
    "RTL",
    "Springer"
   ]
+ },
+ {
+  "zeit": "2026-12-26T07:20:39+00:00",
+  "titel": "Fußfessel schlug an: Islamistin soll sich Berliner Weihnachtsmarkt genähert haben",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Funke",
+   "RTL",
+   "Springer"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
