@@ -1,24 +1,5 @@
 [
  {
-  "zeit": "2026-12-05T20:50:34+00:00",
-  "titel": "Berlin - Grünen-Bundesparteitag: Brantner und Banaszak als Vorsitzende wiedergewählt",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Deutschlandradio",
-   "FAZ",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 0,
-  "bund": 10
- },
- {
   "zeit": "2026-12-05T23:20:33+00:00",
   "titel": "Parteitag der Grünen: Brantner und Banaszak als Grünenvorsitzende wiedergewählt",
   "ausgeloest": false,
@@ -4224,5 +4205,19 @@
   ],
   "berlin": 1,
   "bund": 5
+ },
+ {
+  "zeit": "2026-12-26T13:05:14+00:00",
+  "titel": "Islamistischer Gefährder in Berlin wieder frei",
+  "ausgeloest": true,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "Funke",
+   "Holtzbrinck/DvH",
+   "Spiegel",
+   "Springer"
+  ]
  }
 ]
