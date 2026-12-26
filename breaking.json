@@ -9,7 +9,8 @@
    "Berliner Morgenpost",
    "Spiegel",
    "Tagesspiegel",
-   "Welt"
+   "Welt",
+   "Zeit"
   ],
   "redaktionen": 6,
   "_woerter": [
@@ -27,6 +28,7 @@
     "taet",
     "therm",
     "verletzt",
+    "weihnacht",
     "weihnachtsfeiertag"
    ],
    [
@@ -44,6 +46,14 @@
     "therm",
     "verletzt",
     "weihnachtsabend"
+   ],
+   [
+    "mann",
+    "schuess",
+    "schw",
+    "suedoestlich",
+    "therm",
+    "verletzt"
    ],
    [
     "anschlus",
