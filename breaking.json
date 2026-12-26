@@ -1,42 +1,21 @@
 {
  "thema": {
-  "titel": "Mann aus Berlin in Therme in Bad Saarow durch Schüsse verletzt",
-  "quelle": "rbb24",
-  "link": "https://www.rbb24.de/panorama/beitrag/2026/12/schuesse-auf-berliner-in-therme-bad-saarow.html",
-  "zeit": "2026-12-26T10:31:00+00:00",
+  "titel": "Bad Saarow in Brandenburg: Mann durch Schüsse in Therme verletzt",
+  "quelle": "Tagesschau",
+  "link": "https://www.tagesschau.de/inland/regional/brandenburg/therme-bad-saarow-schuesse-100.html",
+  "zeit": "2026-12-26T13:34:54+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Morgenpost",
    "FAZ",
    "Spiegel",
-   "Tagesschau",
    "Tagesspiegel",
    "Welt",
-   "n-tv"
+   "n-tv",
+   "rbb24"
   ],
   "redaktionen": 8,
   "_woerter": [
-   [
-    "abend",
-    "bademaentel",
-    "beliebt",
-    "besuch",
-    "brandenburg",
-    "brandenburgisch",
-    "brutal",
-    "fluecht",
-    "mann",
-    "mehr",
-    "niedergeschoss",
-    "saarow",
-    "schiess",
-    "spaet",
-    "taet",
-    "therm",
-    "verbrechen",
-    "weihnachtsfeiertag",
-    "zeug"
-   ],
    [
     "brandenburg",
     "brandenburgisch",
@@ -63,6 +42,27 @@
     "therm",
     "verletzt",
     "word"
+   ],
+   [
+    "abend",
+    "bademaentel",
+    "beliebt",
+    "besuch",
+    "brandenburg",
+    "brandenburgisch",
+    "brutal",
+    "fluecht",
+    "mann",
+    "mehr",
+    "niedergeschoss",
+    "saarow",
+    "schiess",
+    "spaet",
+    "taet",
+    "therm",
+    "verbrechen",
+    "weihnachtsfeiertag",
+    "zeug"
    ],
    [
     "bademaentel",
