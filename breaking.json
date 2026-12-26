@@ -9,12 +9,26 @@
    "Berliner Morgenpost",
    "FAZ",
    "Spiegel",
+   "Tagesschau",
    "Tagesspiegel",
    "Welt",
    "Zeit"
   ],
   "redaktionen": 7,
   "_woerter": [
+   [
+    "brandenburg",
+    "brandenburgisch",
+    "freitagabend",
+    "jaehrig",
+    "mann",
+    "saarow",
+    "schuess",
+    "schw",
+    "therm",
+    "verletzt",
+    "word"
+   ],
    [
     "anschlus",
     "brandenburg",
@@ -28,14 +42,6 @@
     "therm",
     "verletzt",
     "word"
-   ],
-   [
-    "mann",
-    "schuess",
-    "schw",
-    "suedoestlich",
-    "therm",
-    "verletzt"
    ],
    [
     "bademaentel",
