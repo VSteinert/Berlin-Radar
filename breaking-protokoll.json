@@ -1,24 +1,5 @@
 [
  {
-  "zeit": "2026-12-05T18:40:35+00:00",
-  "titel": "Parteitag der Grünen: Franziska Brantner als Grünen-Co-Vorsitzende wiedergewählt",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Deutschlandradio",
-   "FAZ",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 0,
-  "bund": 10
- },
- {
   "zeit": "2026-12-05T18:50:32+00:00",
   "titel": "Parteitag der Grünen: Brantner und Banaszak als Grünen-Co-Vorsitzende wiedergewählt",
   "ausgeloest": false,
@@ -4231,6 +4212,18 @@
    "Funke",
    "Holtzbrinck/DvH",
    "Springer"
+  ],
+  "berlin": 1,
+  "bund": 2
+ },
+ {
+  "zeit": "2026-12-26T12:50:39+00:00",
+  "titel": "Explosion: Granaten in Büro in Berlin geworfen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "FAZ"
   ],
   "berlin": 1,
   "bund": 2
