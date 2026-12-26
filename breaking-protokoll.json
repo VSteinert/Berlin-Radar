@@ -1,21 +1,5 @@
 [
  {
-  "zeit": "2026-12-05T18:00:34+00:00",
-  "titel": "Parteitag: Brantner als Grünen-Co-Chefin mit 80 Prozent wiedergewählt",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Deutschlandradio",
-   "FAZ",
-   "Holtzbrinck/DvH",
-   "Springer",
-   "taz"
-  ],
-  "berlin": 0,
-  "bund": 7
- },
- {
   "zeit": "2026-12-05T18:10:33+00:00",
   "titel": "Berlin - Grünen-Bundesparteitag: Brantner als Co-Vorsitzende wiedergewählt",
   "ausgeloest": false,
@@ -4243,5 +4227,17 @@
    "Spiegel",
    "Springer"
   ]
+ },
+ {
+  "zeit": "2026-12-26T11:00:40+00:00",
+  "titel": "Mildes, aber sehr tristes Wetter in Berlin und Brandenburg",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
