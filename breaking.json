@@ -3,7 +3,7 @@
   "titel": "Mann aus Berlin in Therme in Bad Saarow durch Schüsse verletzt",
   "quelle": "rbb24",
   "link": "https://www.rbb24.de/panorama/beitrag/2026/12/schuesse-auf-berliner-in-therme-bad-saarow.html",
-  "zeit": "2026-12-26T09:16:35+00:00",
+  "zeit": "2026-12-26T10:10:09+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Morgenpost",
@@ -14,6 +14,39 @@
   ],
   "redaktionen": 6,
   "_woerter": [
+   [
+    "anschlus",
+    "brandenburg",
+    "freitagabend",
+    "jaehrig",
+    "mann",
+    "saarow",
+    "schuess",
+    "schw",
+    "spaet",
+    "therm",
+    "verletzt",
+    "word"
+   ],
+   [
+    "bademaentel",
+    "brandenburg",
+    "fluecht",
+    "freitagabend",
+    "gast",
+    "jaehrig",
+    "mann",
+    "moeglich",
+    "saarow",
+    "schiess",
+    "schuess",
+    "schw",
+    "taet",
+    "unbekannt",
+    "verletzt",
+    "wellnessanlag",
+    "word"
+   ],
    [
     "abgegeb",
     "bademaentel",
@@ -32,10 +65,11 @@
     "weihnachtsfeiertag"
    ],
    [
+    "angeschoss",
     "bademaentel",
-    "bislang",
-    "ermittelt",
+    "brandenburg",
     "fluecht",
+    "gaest",
     "jaehrig",
     "maenn",
     "mann",
@@ -46,20 +80,6 @@
     "therm",
     "verletzt",
     "weihnachtsabend"
-   ],
-   [
-    "anschlus",
-    "brandenburg",
-    "freitagabend",
-    "jaehrig",
-    "mann",
-    "saarow",
-    "schuess",
-    "schw",
-    "spaet",
-    "therm",
-    "verletzt",
-    "word"
    ],
    [
     "alter",
