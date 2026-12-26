@@ -1,34 +1,5 @@
 [
  {
-  "zeit": "2026-12-05T19:13:24+00:00",
-  "titel": "Grünen-Vorsitzende Brantner und Banaszak wiedergewählt",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "FAZ",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Springer",
-   "taz"
-  ],
-  "berlin": 0,
-  "bund": 8
- },
- {
-  "zeit": "2026-12-05T20:50:34+00:00",
-  "titel": "Berlin-Premiere „Dune: Part Three“: Frieren auf dem Wüstenplaneten",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Funke"
-  ],
-  "berlin": 2,
-  "bund": 1
- },
- {
   "zeit": "2026-12-05T20:50:34+00:00",
   "titel": "Berlin - Grünen-Bundesparteitag: Brantner und Banaszak als Vorsitzende wiedergewählt",
   "ausgeloest": false,
@@ -4224,5 +4195,34 @@
    "Spiegel",
    "Springer"
   ]
+ },
+ {
+  "zeit": "2026-12-26T13:00:40+00:00",
+  "titel": "Mann aus Berlin in Therme in Bad Saarow durch Schüsse verletzt",
+  "ausgeloest": true,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "FAZ",
+   "Funke",
+   "Holtzbrinck/DvH",
+   "Spiegel",
+   "Springer"
+  ]
+ },
+ {
+  "zeit": "2026-12-26T13:00:40+00:00",
+  "titel": "Berlin: Islamistischer Gefährder nach sieben Tagen entlassen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "Holtzbrinck/DvH",
+   "Spiegel",
+   "Springer"
+  ],
+  "berlin": 1,
+  "bund": 5
  }
 ]
