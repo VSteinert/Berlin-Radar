@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-05T14:10:33+00:00",
-  "titel": "Brand in Kreuzberg: Einsatzkräfte angegriffen – Mann kurzzeitig festgenommen",
-  "ausgeloest": false,
-  "redaktionen": [
-   "Agentur",
-   "Funke",
-   "Springer"
-  ],
-  "berlin": 1,
-  "bund": 2
- },
- {
   "zeit": "2026-12-05T14:24:33+00:00",
   "titel": "Vermummte überfallen Geburtstagsfeiern in Berlin-Kreuzberg",
   "ausgeloest": false,
@@ -4248,5 +4236,17 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-26T01:10:41+00:00",
+  "titel": "Ihre Fußfessel löste aus: Islamistische Gefährderin in unmittelbarer Nähe von Berliner Weihnachtsmarkt festgenommen",
+  "ausgeloest": true,
+  "redaktionen": [
+   "Agentur",
+   "Funke",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Springer"
+  ]
  }
 ]
