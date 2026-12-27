@@ -1,18 +1,5 @@
 [
  {
-  "zeit": "2026-12-07T10:00:34+00:00",
-  "titel": "Einst in Berlin-Pankow gestohlen: Hund Casper kehrt nach Jahren zum Herrchen zurück",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Berliner Verlag",
-   "RTL",
-   "Spiegel"
-  ],
-  "berlin": 1,
-  "bund": 3
- },
- {
   "zeit": "2026-12-07T11:40:34+00:00",
   "titel": "Tarifabschluss: Mehr Geld für Beschäftigte der Metall- und Elektroindustrie",
   "ausgeloest": false,
@@ -4217,5 +4204,17 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-27T08:40:37+00:00",
+  "titel": "Regierungsbildung in Berlin: Verhandlungen gehen in die Schlussphase",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Funke",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
