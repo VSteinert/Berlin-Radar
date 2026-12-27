@@ -1,18 +1,5 @@
 [
  {
-  "zeit": "2026-12-07T17:50:35+00:00",
-  "titel": "Justiz - BGH bestätigt Urteil in Berliner Stasi-Mordprozess",
-  "ausgeloest": false,
-  "redaktionen": [
-   "Deutschlandradio",
-   "FAZ",
-   "Holtzbrinck/DvH",
-   "Spiegel"
-  ],
-  "berlin": 0,
-  "bund": 4
- },
- {
   "zeit": "2026-12-07T18:20:42+00:00",
   "titel": "Berlin: Mordurteil gegen früheren Stasi-Offizier rechtskräftig - Choreografie einer Hinrichtung",
   "ausgeloest": false,
@@ -4219,5 +4206,16 @@
   ],
   "berlin": 3,
   "bund": 0
+ },
+ {
+  "zeit": "2026-12-27T12:40:38+00:00",
+  "titel": "Mann aus Berlin in Therme in Bad Saarow durch Schüsse verletzt",
+  "ausgeloest": true,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke",
+   "RTL"
+  ]
  }
 ]
