@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-07T13:20:34+00:00",
-  "titel": "Ärger um Altkleidercontainer: Senat hat keinen Plan für Berlin",
-  "ausgeloest": false,
-  "redaktionen": [
-   "Agentur",
-   "Berliner Verlag",
-   "Funke"
-  ],
-  "berlin": 2,
-  "bund": 1
- },
- {
   "zeit": "2026-12-07T14:40:34+00:00",
   "titel": "Woche startet in Berlin und Brandenburg mit überfrierender Nässe",
   "ausgeloest": true,
@@ -4216,5 +4204,17 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-27T09:30:37+00:00",
+  "titel": "Tausende Gegenstände bleiben in Fundbüros liegen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
