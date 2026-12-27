@@ -1,16 +1,5 @@
 [
  {
-  "zeit": "2026-12-07T16:20:33+00:00",
-  "titel": "Junge Mutter mit ihrem Neugeborenen vermisst – Polizei bittet um Mithilfe",
-  "ausgeloest": true,
-  "redaktionen": [
-   "Agentur",
-   "Berliner Verlag",
-   "Funke",
-   "Holtzbrinck/DvH"
-  ]
- },
- {
   "zeit": "2026-12-07T17:50:35+00:00",
   "titel": "Justiz - BGH bestätigt Urteil in Berliner Stasi-Mordprozess",
   "ausgeloest": false,
@@ -4218,5 +4207,17 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-27T12:07:11+00:00",
+  "titel": "Gebiss weg, Spüle weg, Riesen-Teddy weg: Was Berliner 2026 alles verloren haben",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Berliner Verlag",
+   "Funke"
+  ],
+  "berlin": 3,
+  "bund": 0
  }
 ]
