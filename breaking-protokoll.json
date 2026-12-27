@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-06T12:00:33+00:00",
-  "titel": "Feuerwehr löscht Feuer in Berlin-Lichtenberg",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Funke"
-  ],
-  "berlin": 2,
-  "bund": 1
- },
- {
   "zeit": "2026-12-07T10:00:34+00:00",
   "titel": "Einst in Berlin-Pankow gestohlen: Hund Casper kehrt nach Jahren zum Herrchen zurück",
   "ausgeloest": false,
@@ -4217,5 +4205,17 @@
    "Spiegel",
    "Springer"
   ]
+ },
+ {
+  "zeit": "2026-12-27T08:30:38+00:00",
+  "titel": "Gefunden in Bus und Bahn: Was 2026 in Berlin vergessen wurde",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
