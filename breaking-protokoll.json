@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-07T15:10:35+00:00",
-  "titel": "Wetter: Deutscher Wetterdienst warnt vor glatten Straßen und Wegen",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Funke",
-   "Spiegel"
-  ],
-  "berlin": 2,
-  "bund": 1
- },
- {
   "zeit": "2026-12-07T16:20:33+00:00",
   "titel": "Junge Mutter mit ihrem Neugeborenen vermisst – Polizei bittet um Mithilfe",
   "ausgeloest": true,
@@ -4217,6 +4205,18 @@
    "Funke"
   ],
   "berlin": 3,
+  "bund": 1
+ },
+ {
+  "zeit": "2026-12-27T10:47:21+00:00",
+  "titel": "Wegner ein Jahr nach Mega-Stromausfall: Kritische Infrastruktur besser geschützt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Berliner Verlag",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 2,
   "bund": 1
  }
 ]
