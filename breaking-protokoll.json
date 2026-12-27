@@ -1,19 +1,5 @@
 [
  {
-  "zeit": "2026-12-07T18:20:42+00:00",
-  "titel": "Berlin: Mordurteil gegen früheren Stasi-Offizier rechtskräftig - Choreografie einer Hinrichtung",
-  "ausgeloest": false,
-  "redaktionen": [
-   "Deutschlandradio",
-   "FAZ",
-   "Holtzbrinck/DvH",
-   "Spiegel",
-   "taz"
-  ],
-  "berlin": 0,
-  "bund": 5
- },
- {
   "zeit": "2026-12-07T18:54:55+00:00",
   "titel": "Polizei bittet um Mithilfe bei Suche: 23-jährige Berlinerin mit ihrem Säugling vermisst",
   "ausgeloest": false,
@@ -4216,6 +4202,17 @@
    "Agentur",
    "Funke",
    "RTL"
+  ]
+ },
+ {
+  "zeit": "2026-12-27T16:40:38+00:00",
+  "titel": "Keuchhusten-Fälle in Berlin vor allem bei Kindern stark gestiegen",
+  "ausgeloest": true,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke",
+   "Spiegel"
   ]
  }
 ]
