@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-08T11:00:36+00:00",
-  "titel": "John Ternus: Apple-Chef eröffnet in Berlin das erste App-Entwicklerzentrum in Europa",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Funke",
-   "Holtzbrinck/DvH"
-  ],
-  "berlin": 2,
-  "bund": 1
- },
- {
   "zeit": "2026-12-08T13:10:37+00:00",
   "titel": "Expo 2035: Berliner Senat will Weltausstellung ausrichten",
   "ausgeloest": false,
@@ -4230,5 +4218,19 @@
   ],
   "berlin": 0,
   "bund": 10
+ },
+ {
+  "zeit": "2026-12-28T18:50:38+00:00",
+  "titel": "Angriff auf Kuba: Hunderte Menschen protestieren vor US-Botschaft in Berlin",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Holtzbrinck/DvH",
+   "Springer",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 4
  }
 ]
