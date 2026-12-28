@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-08T07:30:34+00:00",
-  "titel": "Mob in Berlin-Mitte wirft Steine, beschmiert Häuser und zündet Pyro",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Funke"
-  ],
-  "berlin": 2,
-  "bund": 1
- },
- {
   "zeit": "2026-12-08T08:30:34+00:00",
   "titel": "Bewerbung für Weltausstellung 2035: Senat will die Expo nach Berlin holen",
   "ausgeloest": false,
@@ -4214,5 +4202,18 @@
    "Funke",
    "Holtzbrinck/DvH"
   ]
+ },
+ {
+  "zeit": "2026-12-28T16:30:39+00:00",
+  "titel": "Direkt neben Babykleidung: 43 Kugelbomben in Berliner Wohnung entdeckt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "FAZ",
+   "RTL",
+   "Spiegel"
+  ],
+  "berlin": 1,
+  "bund": 3
  }
 ]
