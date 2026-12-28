@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-08T13:56:01+00:00",
-  "titel": "Trotz Krankmeldung gearbeitet - Ehemaliger Berliner Polizist wegen Betrugs angeklagt",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Spiegel"
-  ],
-  "berlin": 1,
-  "bund": 2
- },
- {
   "zeit": "2026-12-08T14:20:34+00:00",
   "titel": "Reaktionen auf Siegmund-Wahl - \"Historische Zäsur\"",
   "ausgeloest": false,
@@ -4236,5 +4224,19 @@
   ],
   "berlin": 1,
   "bund": 5
+ },
+ {
+  "zeit": "2026-12-28T20:46:20+00:00",
+  "titel": "Angriff auf Kuba: Hunderte Menschen protestieren vor US-Botschaft in Berlin",
+  "ausgeloest": true,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Berliner Verlag",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Springer"
+  ]
  }
 ]
