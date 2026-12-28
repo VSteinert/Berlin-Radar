@@ -1,18 +1,5 @@
 [
  {
-  "zeit": "2026-12-08T06:00:34+00:00",
-  "titel": "Wetter in Berlin: Nach Frost und Glätte kommt nun der Regen",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Funke",
-   "Holtzbrinck/DvH"
-  ],
-  "berlin": 1,
-  "bund": 3
- },
- {
   "zeit": "2026-12-08T06:30:34+00:00",
   "titel": "Berlin - Merz entzündet viertes Chanukka-Licht am Brandenburger Tor",
   "ausgeloest": false,
@@ -4214,5 +4201,18 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-28T15:00:40+00:00",
+  "titel": "Berlin: Polizei entdeckt 43 Kugelbomben in Wohnung mit Baby",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "FAZ",
+   "Spiegel"
+  ],
+  "berlin": 1,
+  "bund": 3
  }
 ]
