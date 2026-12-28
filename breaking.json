@@ -8,10 +8,28 @@
   "bestaetigt": [
    "Berliner Morgenpost",
    "Berliner Zeitung",
+   "Spiegel",
    "Tagesspiegel"
   ],
   "redaktionen": 5,
   "_woerter": [
+   [
+    "ermittl",
+    "fiel",
+    "jaehrig",
+    "kriminalitaet",
+    "organisiert",
+    "pruef",
+    "saarow",
+    "schuess",
+    "steh",
+    "suedoestlich",
+    "therm",
+    "verbind",
+    "verletzt",
+    "vernomm",
+    "weihnachtsfeiertag"
+   ],
    [
     "clan",
     "ermittl",
@@ -69,22 +87,6 @@
     "totsch",
     "versucht",
     "weihnachtstag"
-   ],
-   [
-    "bericht",
-    "chefi",
-    "folg",
-    "frag",
-    "geschaeftsleit",
-    "kurort",
-    "mitarbeit",
-    "saarow",
-    "schiesserei",
-    "schuess",
-    "sicherheit",
-    "spricht",
-    "stell",
-    "therm"
    ]
   ],
   "seit": "2026-12-28T15:50:39+00:00"
