@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-08T06:30:34+00:00",
-  "titel": "Berlin - Merz entzündet viertes Chanukka-Licht am Brandenburger Tor",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Deutschlandradio",
-   "Holtzbrinck/DvH"
-  ],
-  "berlin": 1,
-  "bund": 2
- },
- {
   "zeit": "2026-12-08T06:40:41+00:00",
   "titel": "Merz entzündet Kerze beim Chanukka-Fest in Berlin",
   "ausgeloest": false,
@@ -4214,5 +4202,17 @@
   ],
   "berlin": 1,
   "bund": 3
+ },
+ {
+  "zeit": "2026-12-28T15:30:38+00:00",
+  "titel": "Bad Saarow: Schüsse in Therme – Ermittler prüfen Verbindung zu Berliner Clans",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
