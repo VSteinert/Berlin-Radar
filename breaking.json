@@ -24,19 +24,33 @@
   "_woerter": [
    [
     "angriff",
-    "anlas",
-    "dringlichkeitssitz",
+    "besorgt",
+    "deeskalatio",
+    "demokrat",
+    "forder",
+    "gezeigt",
+    "gross",
+    "kongres",
     "kuba",
-    "militaerschlag",
-    "nation",
-    "protest",
-    "russisch",
-    "sicherheitsrat",
-    "sondersitz",
-    "teilt",
-    "vereint",
-    "vertret",
-    "zusamm"
+    "laend",
+    "mehrheit",
+    "militaerisch",
+    "staat",
+    "trump",
+    "vorgeh"
+   ],
+   [
+    "angesicht",
+    "angriff",
+    "aufgeruf",
+    "deeskalatio",
+    "europaeisch",
+    "forder",
+    "kuba",
+    "laend",
+    "militaerisch",
+    "unio",
+    "vorgehen"
    ],
    [
     "angriff",
@@ -186,21 +200,6 @@
     "trump",
     "voll",
     "wertet"
-   ],
-   [
-    "angriff",
-    "athe",
-    "botschaft",
-    "demo",
-    "europa",
-    "europaeisch",
-    "hauptstaedt",
-    "kuba",
-    "mehrer",
-    "mensch",
-    "protestier",
-    "tausend",
-    "versammel"
    ]
   ],
   "seit": "2026-12-28T20:46:20+00:00"
