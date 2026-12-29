@@ -1,9 +1,9 @@
 {
  "thema": {
-  "titel": "Marktbericht: DAX setzt Rally trotz US-Angriffs auf Kuba fort",
-  "quelle": "Tagesschau",
-  "link": "https://www.tagesschau.de/wirtschaft/finanzen/marktberichte/marktbericht-dax-kuba-100.html",
-  "zeit": "2026-12-28T17:15:45+00:00",
+  "titel": "Angriff auf Kuba: Hunderte Menschen protestieren vor US-Botschaft in Berlin",
+  "quelle": "rbb24",
+  "link": "https://www.rbb24.de/politik/beitrag/2026/12/berlin-us-botschaft-demonstration-gegen-angriff-kuba.html",
+  "zeit": "2026-12-28T19:03:33+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Zeitung",
@@ -13,11 +13,11 @@
    "Handelsblatt",
    "Spiegel",
    "Süddeutsche",
+   "Tagesschau",
    "Tagesspiegel",
    "Welt",
    "Zeit",
    "n-tv",
-   "rbb24",
    "taz"
   ],
   "redaktionen": 12,
