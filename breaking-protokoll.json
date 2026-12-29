@@ -1,46 +1,5 @@
 [
  {
-  "zeit": "2026-12-08T15:30:35+00:00",
-  "titel": "Indiana Jones trifft Sparkassenvorstand: Wie Ulrich Siegmund mit kalkulierter Optik die Wahl gewann",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Berliner Verlag",
-   "Deutsche Welle",
-   "Deutschlandradio",
-   "FAZ",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 1,
-  "bund": 11
- },
- {
-  "zeit": "2026-12-08T15:40:42+00:00",
-  "titel": "Liveblog Sachsen-Anhalt: ++ Acht Minister im Landtag vereidigt ++",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Berliner Verlag",
-   "Deutschlandradio",
-   "FAZ",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 1,
-  "bund": 10
- },
- {
   "zeit": "2026-12-08T15:40:42+00:00",
   "titel": "Berliner Ex-Polizist wegen dreister Täuschung angeklagt",
   "ausgeloest": false,
@@ -4219,5 +4178,30 @@
    "FAZ",
    "Holtzbrinck/DvH"
   ]
+ },
+ {
+  "zeit": "2026-12-29T18:20:38+00:00",
+  "titel": "Neukölln: Unbekannte beschmieren Wahlkreisbüro von Ferat Koçak",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Spiegel",
+   "Springer"
+  ],
+  "berlin": 0,
+  "bund": 3
+ },
+ {
+  "zeit": "2026-12-29T18:20:38+00:00",
+  "titel": "Jahreswechsel: Pyrotechnik-Verbote und rund 4.000 Polizisten zu Silvester",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 3,
+  "bund": 1
  }
 ]
