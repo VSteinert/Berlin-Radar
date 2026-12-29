@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-08T15:40:42+00:00",
-  "titel": "Berliner Ex-Polizist wegen dreister Täuschung angeklagt",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Funke",
-   "Spiegel"
-  ],
-  "berlin": 2,
-  "bund": 1
- },
- {
   "zeit": "2026-12-08T16:10:34+00:00",
   "titel": "Berlin und weitere Länder wollen AfD-Verbot prüfen lassen",
   "ausgeloest": false,
@@ -4194,6 +4182,19 @@
  {
   "zeit": "2026-12-29T18:20:38+00:00",
   "titel": "Jahreswechsel: Pyrotechnik-Verbote und rund 4.000 Polizisten zu Silvester",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 3,
+  "bund": 1
+ },
+ {
+  "zeit": "2026-12-29T18:40:38+00:00",
+  "titel": "Polizei gibt mehrere Schüsse ab: Mann in Lichtenrade muss notoperiert werden",
   "ausgeloest": false,
   "redaktionen": [
    "ARD",
