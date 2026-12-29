@@ -106,7 +106,6 @@
     "ander",
     "angriff",
     "befragt",
-    "diesmal",
     "druckmittel",
     "hand",
     "hegseth",
@@ -189,23 +188,6 @@
     "widerstand"
    ],
    [
-    "angriff",
-    "beantragt",
-    "bundesregier",
-    "china",
-    "dringlichkeitssitz",
-    "erlaesst",
-    "kuba",
-    "kubanisch",
-    "militaeranlag",
-    "reisew",
-    "russland",
-    "setzt",
-    "sicherheitsrat",
-    "sondersitz",
-    "york"
-   ],
-   [
     "1200",
     "angriff",
     "angst",
@@ -224,6 +206,22 @@
     "richtig",
     "rund",
     "trump"
+   ],
+   [
+    "angriff",
+    "attackiert",
+    "franzoesisch",
+    "gefaellt",
+    "giftet",
+    "havanna",
+    "koll",
+    "kuba",
+    "macro",
+    "praesident",
+    "schert",
+    "trump",
+    "verurteilt",
+    "voelkerrechtswidrig"
    ]
   ],
   "seit": "2026-12-28T20:46:20+00:00"
