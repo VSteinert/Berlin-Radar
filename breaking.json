@@ -1,16 +1,16 @@
 {
  "thema": {
-  "titel": "Silvester: Rund 4.000 Polizisten in Berlin im Einsatz",
-  "quelle": "rbb24",
-  "link": "https://www.rbb24.de/panorama/beitrag/2026/12/polizisten-einsatz-silvester-neujahr-berlin.html",
-  "zeit": "2026-12-29T17:30:14+00:00",
+  "titel": "Jahreswechsel - Feuerwerk für Silvester darf verkauft werden",
+  "quelle": "Deutschlandfunk",
+  "link": "https://www.deutschlandfunk.de/feuerwerk-fuer-silvester-darf-verkauft-werden-102.html",
+  "zeit": "2026-12-29T19:52:07+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Morgenpost",
    "Berliner Zeitung",
-   "Deutschlandfunk",
    "FAZ",
-   "Tagesspiegel"
+   "Tagesspiegel",
+   "rbb24"
   ],
   "redaktionen": 6,
   "_woerter": [
@@ -43,12 +43,6 @@
     "verkauft"
    ],
    [
-    "einsatz",
-    "polizist",
-    "rund",
-    "silvest"
-   ],
-   [
     "bewusst",
     "boell",
     "feuerwerk",
@@ -62,23 +56,6 @@
     "verkauf",
     "verzicht",
     "waehrend"
-   ],
-   [
-    "anreis",
-    "ausland",
-    "bestimmt",
-    "erwart",
-    "erwartet",
-    "extra",
-    "gaest",
-    "hotel",
-    "hotelbuch",
-    "party",
-    "rund",
-    "silvest",
-    "sonst",
-    "steig",
-    "tourist"
    ],
    [
     "1800",
@@ -99,26 +76,6 @@
     "verkauf",
     "verkaufsstart",
     "waehrend"
-   ],
-   [
-    "ausgelass",
-    "feier",
-    "feuerwehr",
-    "hundert",
-    "jahreswechsel",
-    "kraeft",
-    "mensch",
-    "pausenlo",
-    "polizei",
-    "polizist",
-    "pyrotechnik",
-    "rund",
-    "silvest",
-    "strass",
-    "unterweg",
-    "verbot",
-    "waehrend",
-    "zusaetzlich"
    ]
   ],
   "seit": "2026-12-29T17:30:46+00:00"
