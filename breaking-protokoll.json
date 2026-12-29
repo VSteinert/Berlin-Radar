@@ -1,24 +1,6 @@
 [
  {
   "zeit": "2026-12-08T15:30:35+00:00",
-  "titel": "Siegmund ist gewählt – jetzt will Wegner ein AfD-Verbot prüfen lassen",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Berliner Verlag",
-   "Deutsche Welle",
-   "FAZ",
-   "RTL",
-   "Spiegel",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 1,
-  "bund": 8
- },
- {
-  "zeit": "2026-12-08T15:30:35+00:00",
   "titel": "Indiana Jones trifft Sparkassenvorstand: Wie Ulrich Siegmund mit kalkulierter Optik die Wahl gewann",
   "ausgeloest": false,
   "redaktionen": [
@@ -4225,5 +4207,17 @@
   ],
   "berlin": 4,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-29T17:30:46+00:00",
+  "titel": "Verkauf von Feuerwerk für Silvester in Deutschland gestartet",
+  "ausgeloest": true,
+  "redaktionen": [
+   "ARD",
+   "Berliner Verlag",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH"
+  ]
  }
 ]
