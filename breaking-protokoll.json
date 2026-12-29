@@ -1,23 +1,5 @@
 [
  {
-  "zeit": "2026-12-08T14:54:47+00:00",
-  "titel": "Liveblog: ++ Merz sieht \"Demokratie nicht abgewählt\" ++",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Deutsche Welle",
-   "FAZ",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Springer",
-   "taz"
-  ],
-  "berlin": 1,
-  "bund": 8
- },
- {
   "zeit": "2026-12-08T15:00:43+00:00",
   "titel": "Weltausstellung: Senat will die Expo nach Berlin holen",
   "ausgeloest": false,
@@ -4229,5 +4211,17 @@
    "Berliner Verlag",
    "Holtzbrinck/DvH"
   ]
+ },
+ {
+  "zeit": "2026-12-29T16:30:40+00:00",
+  "titel": "Wegen linker Demonstranten: Berliner Linke kommt nicht mehr ins eigene Büro",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Berliner Verlag",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
