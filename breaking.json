@@ -1,16 +1,15 @@
 {
  "thema": {
-  "titel": "Verkauf von Feuerwerk für Silvester in Deutschland gestartet",
-  "quelle": "Tagesschau",
-  "link": "https://www.tagesschau.de/inland/gesellschaft/verkauf-start-feuerwerk-silvester-100.html",
-  "zeit": "2026-12-29T06:31:28+00:00",
+  "titel": "Silvester-Newsblog: ++ 4.000 Polizisten in der Silvesternacht in Berlin im Einsatz ++",
+  "quelle": "rbb24",
+  "link": "https://www.rbb24.de/panorama/beitrag/2026/12/silvester-jahreswechsel-2026-2027-newsblog-ticker.html",
+  "zeit": "2026-12-29T16:01:15+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Zeitung",
    "Deutschlandfunk",
    "FAZ",
-   "Tagesspiegel",
-   "rbb24"
+   "Tagesspiegel"
   ],
   "redaktionen": 5,
   "_woerter": [
@@ -60,37 +59,22 @@
     "waehrend"
    ],
    [
-    "boell",
-    "boellerverbot",
-    "brandenburg",
-    "darf",
-    "feier",
+    "bundespolizei",
+    "deutsch",
+    "dienstag",
+    "einsatz",
     "feuerwerk",
-    "kauf",
-    "komm",
-    "kostenfrei",
-    "lieg",
-    "naeh",
-    "neujahr",
-    "party",
-    "rueck",
+    "gege",
+    "grenz",
+    "lauf",
+    "newsblog",
+    "polizist",
+    "polnischer",
     "silvest",
-    "verbotszon",
-    "wann"
-   ],
-   [
-    "begonn",
-    "bildet",
-    "eindeck",
-    "fans",
-    "feuerwerk",
-    "gestartet",
-    "nacht",
-    "pyrotechnik",
-    "schlang",
-    "silvest",
-    "verkauf",
-    "waehrend"
+    "silvesterfeierlichkeit",
+    "silvesternacht",
+    "verkauft",
+    "vorbereit"
    ]
   ],
   "seit": "2026-12-29T17:30:46+00:00"
