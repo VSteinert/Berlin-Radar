@@ -24,6 +24,22 @@
   "_woerter": [
    [
     "angriff",
+    "anlas",
+    "dringlichkeitssitz",
+    "kuba",
+    "militaerschlag",
+    "nation",
+    "protest",
+    "russisch",
+    "sicherheitsrat",
+    "sondersitz",
+    "teilt",
+    "vereint",
+    "vertret",
+    "zusamm"
+   ],
+   [
+    "angriff",
     "druck",
     "kuba",
     "militaerschlag"
@@ -65,35 +81,6 @@
    ],
    [
     "angriff",
-    "anlas",
-    "dringlichkeitssitz",
-    "kuba",
-    "militaerschlag",
-    "nation",
-    "protest",
-    "russisch",
-    "sicherheitsrat",
-    "sondersitz",
-    "teilt",
-    "vereint",
-    "vertret",
-    "zusamm"
-   ],
-   [
-    "angesicht",
-    "angriff",
-    "aufgeruf",
-    "deeskalatio",
-    "europaeisch",
-    "forder",
-    "kuba",
-    "laend",
-    "militaerisch",
-    "unio",
-    "vorgehen"
-   ],
-   [
-    "angriff",
     "kuba",
     "reaktion"
    ],
@@ -104,20 +91,6 @@
     "kubanisch",
     "zerstoer",
     "ziel"
-   ],
-   [
-    "angriff",
-    "angriffsbegruend",
-    "attack",
-    "berat",
-    "demokrat",
-    "dringlichkeitssitz",
-    "drohnengefahr",
-    "gerechtfertigt",
-    "kuba",
-    "sicherheitsrat",
-    "trump",
-    "zweifel"
    ],
    [
     "allerding",
@@ -190,6 +163,40 @@
     "richtig",
     "rund",
     "trump"
+   ],
+   [
+    "angriff",
+    "attackiert",
+    "franzoesisch",
+    "gefaellt",
+    "giftet",
+    "havanna",
+    "koll",
+    "kuba",
+    "macro",
+    "praesident",
+    "schert",
+    "trump",
+    "verurteilt",
+    "voelkerrechtswidrig"
+   ],
+   [
+    "angriff",
+    "bedroh",
+    "begruend",
+    "begruendet",
+    "bild",
+    "drohn",
+    "eigen",
+    "entwickelt",
+    "hoch",
+    "kuba",
+    "praesident",
+    "regier",
+    "trump",
+    "veroeffentlicht",
+    "weck",
+    "zweifel"
    ]
   ],
   "seit": "2026-12-28T20:46:20+00:00"
