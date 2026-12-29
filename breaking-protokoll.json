@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-08T15:00:43+00:00",
-  "titel": "Weltausstellung: Senat will die Expo nach Berlin holen",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Funke"
-  ],
-  "berlin": 2,
-  "bund": 1
- },
- {
   "zeit": "2026-12-08T15:30:35+00:00",
   "titel": "Siegmund ist gewählt – jetzt will Wegner ein AfD-Verbot prüfen lassen",
   "ausgeloest": false,
@@ -4222,6 +4210,20 @@
    "Holtzbrinck/DvH"
   ],
   "berlin": 2,
+  "bund": 1
+ },
+ {
+  "zeit": "2026-12-29T17:10:39+00:00",
+  "titel": "Silvester: Rund 4.000 Polizisten in Berlin im Einsatz",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Berliner Verlag",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 4,
   "bund": 1
  }
 ]
