@@ -1,18 +1,37 @@
 {
  "thema": {
-  "titel": "Silvester-Newsblog: ++ 4.000 Polizisten in der Silvesternacht in Berlin im Einsatz ++",
+  "titel": "Silvester: Rund 4.000 Polizisten in Berlin im Einsatz",
   "quelle": "rbb24",
-  "link": "https://www.rbb24.de/panorama/beitrag/2026/12/silvester-jahreswechsel-2026-2027-newsblog-ticker.html",
-  "zeit": "2026-12-29T16:01:15+00:00",
+  "link": "https://www.rbb24.de/panorama/beitrag/2026/12/polizisten-einsatz-silvester-neujahr-berlin.html",
+  "zeit": "2026-12-29T17:30:14+00:00",
   "breaking": true,
   "bestaetigt": [
+   "Berliner Morgenpost",
    "Berliner Zeitung",
    "Deutschlandfunk",
    "FAZ",
    "Tagesspiegel"
   ],
-  "redaktionen": 5,
+  "redaktionen": 6,
   "_woerter": [
+   [
+    "bundespolizei",
+    "deutsch",
+    "dienstag",
+    "einsatz",
+    "feuerwerk",
+    "gege",
+    "grenz",
+    "lauf",
+    "newsblog",
+    "polizist",
+    "polnischer",
+    "silvest",
+    "silvesterfeierlichkeit",
+    "silvesternacht",
+    "verkauft",
+    "vorbereit"
+   ],
    [
     "boell",
     "darf",
@@ -22,6 +41,12 @@
     "raket",
     "silvest",
     "verkauft"
+   ],
+   [
+    "einsatz",
+    "polizist",
+    "rund",
+    "silvest"
    ],
    [
     "bewusst",
@@ -37,6 +62,23 @@
     "verkauf",
     "verzicht",
     "waehrend"
+   ],
+   [
+    "anreis",
+    "ausland",
+    "bestimmt",
+    "erwart",
+    "erwartet",
+    "extra",
+    "gaest",
+    "hotel",
+    "hotelbuch",
+    "party",
+    "rund",
+    "silvest",
+    "sonst",
+    "steig",
+    "tourist"
    ],
    [
     "1800",
@@ -59,22 +101,24 @@
     "waehrend"
    ],
    [
-    "bundespolizei",
-    "deutsch",
-    "dienstag",
-    "einsatz",
-    "feuerwerk",
-    "gege",
-    "grenz",
-    "lauf",
-    "newsblog",
+    "ausgelass",
+    "feier",
+    "feuerwehr",
+    "hundert",
+    "jahreswechsel",
+    "kraeft",
+    "mensch",
+    "pausenlo",
+    "polizei",
     "polizist",
-    "polnischer",
+    "pyrotechnik",
+    "rund",
     "silvest",
-    "silvesterfeierlichkeit",
-    "silvesternacht",
-    "verkauft",
-    "vorbereit"
+    "strass",
+    "unterweg",
+    "verbot",
+    "waehrend",
+    "zusaetzlich"
    ]
   ],
   "seit": "2026-12-29T17:30:46+00:00"
