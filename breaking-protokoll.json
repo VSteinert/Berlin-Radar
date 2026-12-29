@@ -1,23 +1,6 @@
 [
  {
   "zeit": "2026-12-08T14:20:34+00:00",
-  "titel": "Reaktionen auf Siegmund-Wahl - \"Historische Zäsur\"",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Deutsche Welle",
-   "Deutschlandradio",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Springer",
-   "Süddeutsche"
-  ],
-  "berlin": 1,
-  "bund": 7
- },
- {
-  "zeit": "2026-12-08T14:20:34+00:00",
   "titel": "Rechtsextremismus - Mehrere Bundesländer wollen Aussichten für AfD-Verbot prüfen",
   "ausgeloest": false,
   "redaktionen": [
@@ -4238,5 +4221,18 @@
    "RTL",
    "Springer"
   ]
+ },
+ {
+  "zeit": "2026-12-29T11:00:39+00:00",
+  "titel": "Mohammed auf Rang 3 – diese Babynamen liegen in Berlin vorn",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "FAZ",
+   "Funke"
+  ],
+  "berlin": 1,
+  "bund": 3
  }
 ]
