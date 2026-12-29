@@ -15,6 +15,16 @@
   "redaktionen": 5,
   "_woerter": [
    [
+    "boell",
+    "darf",
+    "duerf",
+    "feuerwerk",
+    "jahreswechsel",
+    "raket",
+    "silvest",
+    "verkauft"
+   ],
+   [
     "bewusst",
     "boell",
     "feuerwerk",
@@ -28,16 +38,6 @@
     "verkauf",
     "verzicht",
     "waehrend"
-   ],
-   [
-    "boell",
-    "darf",
-    "duerf",
-    "feuerwerk",
-    "jahreswechsel",
-    "raket",
-    "silvest",
-    "verkauft"
    ],
    [
     "1800",
@@ -77,27 +77,6 @@
     "silvest",
     "verbotszon",
     "wann"
-   ],
-   [
-    "aerzt",
-    "ansturm",
-    "bald",
-    "boell",
-    "feuerwerk",
-    "feuerwerksfan",
-    "frueh",
-    "hochbetrieb",
-    "komm",
-    "notaufnahm",
-    "polizei",
-    "raket",
-    "sachs",
-    "schlang",
-    "stand",
-    "torschlusspanik",
-    "verbot",
-    "verkaufsbegin",
-    "warn"
    ],
    [
     "begonn",
