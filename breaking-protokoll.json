@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-09T06:50:39+00:00",
-  "titel": "\"Konrad Adenauer\" - Ehemaliger Regierungs-Flieger in Berliner Museum gebracht",
-  "ausgeloest": true,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Deutschlandradio",
-   "Funke",
-   "Holtzbrinck/DvH"
-  ]
- },
- {
   "zeit": "2026-12-09T10:40:35+00:00",
   "titel": "Mann bei Hochhausbrand in Berlin-Spandau lebensgefährlich verletzt",
   "ausgeloest": false,
@@ -4183,6 +4171,18 @@
  {
   "zeit": "2026-12-30T13:50:44+00:00",
   "titel": "Regierungsbildung: Rot-Grün-Rot verhandelt weiter",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Deutschlandradio",
+   "FAZ"
+  ],
+  "berlin": 0,
+  "bund": 3
+ },
+ {
+  "zeit": "2026-12-30T14:00:39+00:00",
+  "titel": "Regierungsbildung: Rot-grün-rote Koalitionsgespräche vor der Ziellinie",
   "ausgeloest": false,
   "redaktionen": [
    "Agentur",
