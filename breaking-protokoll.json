@@ -1,23 +1,5 @@
 [
  {
-  "zeit": "2026-12-08T19:20:34+00:00",
-  "titel": "\"Habe mir nichts vorzuwerfen\": Leiter von Siegmunds Staatskanzlei hat Neonazi-Vergangenheit",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Deutschlandradio",
-   "Funke",
-   "RTL",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 1,
-  "bund": 8
- },
- {
   "zeit": "2026-12-09T04:40:36+00:00",
   "titel": "Für 3000 Euro gekauft: Wie eine Berlinerin ein Mädchen zur Sklavin machte",
   "ausgeloest": false,
@@ -4200,6 +4182,18 @@
   "ausgeloest": false,
   "redaktionen": [
    "FAZ",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 1,
+  "bund": 2
+ },
+ {
+  "zeit": "2026-12-30T09:20:37+00:00",
+  "titel": "Festivals: Diese Festivals steigen 2027 in Sachsen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
    "Funke",
    "Holtzbrinck/DvH"
   ],
