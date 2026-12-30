@@ -1,34 +1,5 @@
 [
  {
-  "zeit": "2026-12-09T10:40:35+00:00",
-  "titel": "Mann bei Hochhausbrand in Berlin-Spandau lebensgefährlich verletzt",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Funke"
-  ],
-  "berlin": 2,
-  "bund": 1
- },
- {
-  "zeit": "2026-12-09T11:20:35+00:00",
-  "titel": "\"Große Belastung für Koalition\", Torben Lehning, ARD Berlin, über Abweichler bei Ministerpräsidentenwahl in Sachsen-Anhalt",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Berliner Verlag",
-   "FAZ",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Springer",
-   "taz"
-  ],
-  "berlin": 1,
-  "bund": 7
- },
- {
   "zeit": "2026-12-09T11:50:34+00:00",
   "titel": "Liveblog Sachsen-Anhalt: ++ Siegmund will Migrationspolitik schnell ändern ++",
   "ausgeloest": true,
@@ -4191,5 +4162,32 @@
   ],
   "berlin": 0,
   "bund": 3
+ },
+ {
+  "zeit": "2026-12-30T15:40:41+00:00",
+  "titel": "Rot-Grün-Rot in Berlin: Ausgerechnet die Verlierer entscheiden, ob Eralp regiert",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Berliner Verlag",
+   "Deutschlandradio",
+   "FAZ",
+   "Springer"
+  ],
+  "berlin": 1,
+  "bund": 3
+ },
+ {
+  "zeit": "2026-12-30T15:40:41+00:00",
+  "titel": "\"Mehrere Lkw-Ladungen\": Polizei findet eine Tonne Pyrotechnik in Berliner Lagerhalle",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Funke",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel"
+  ],
+  "berlin": 1,
+  "bund": 4
  }
 ]
