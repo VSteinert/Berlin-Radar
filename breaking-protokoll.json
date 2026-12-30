@@ -1,25 +1,5 @@
 [
  {
-  "zeit": "2026-12-09T11:50:34+00:00",
-  "titel": "Liveblog Sachsen-Anhalt: ++ Siegmund will Migrationspolitik schnell ändern ++",
-  "ausgeloest": true,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Berliner Verlag",
-   "Deutsche Welle",
-   "Deutschlandradio",
-   "FAZ",
-   "Funke",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ]
- },
- {
   "zeit": "2026-12-09T12:20:35+00:00",
   "titel": "Rehlinger hält Arbeitsgruppe zu AfD-Verbotsverfahren für notwendig, Söder sieht keine Chance für AfD-Verbot",
   "ausgeloest": false,
@@ -4189,5 +4169,17 @@
   ],
   "berlin": 1,
   "bund": 4
+ },
+ {
+  "zeit": "2026-12-30T17:00:39+00:00",
+  "titel": "Berlin-Lichtenberg: Polizei räumt mit Feuerwerk vollgestopfte Halle",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Funke",
+   "RTL"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
