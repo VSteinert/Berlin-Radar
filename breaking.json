@@ -1,24 +1,19 @@
 {
  "thema": {
-  "titel": "Berlin - Rot-Grün-Rot verhandelt weiter",
-  "quelle": "Deutschlandfunk",
-  "link": "https://www.deutschlandfunk.de/rot-gruen-rot-verhandelt-weiter-100.html",
-  "zeit": "2026-12-30T18:16:06+00:00",
+  "titel": "Koalitionsverhandlungen: Rot-Grün-Rot in Berlin hat weiter Gesprächsbedarf",
+  "quelle": "rbb24",
+  "link": "https://www.rbb24.de/politik/berlin-wahl-2026/beitraege/spd-linke-gruene-berlin-verhandlungen-weiterer-termin-koalition.html",
+  "zeit": "2026-12-30T18:36:41+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Zeitung",
+   "Deutschlandfunk",
    "Tagesspiegel",
    "Welt",
-   "Zeit",
-   "rbb24"
+   "Zeit"
   ],
   "redaktionen": 6,
   "_woerter": [
-   [
-    "gespraechsbedarf",
-    "grue",
-    "koalitionsverhandl"
-   ],
    [
     "fortgesetzt",
     "grue",
@@ -27,6 +22,11 @@
     "koalitionsverhandl",
     "link",
     "verhandelt"
+   ],
+   [
+    "gespraechsbedarf",
+    "grue",
+    "koalitionsverhandl"
    ],
    [
     "einig",
