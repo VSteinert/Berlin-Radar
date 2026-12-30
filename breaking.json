@@ -11,6 +11,7 @@
    "Deutschlandfunk",
    "FAZ",
    "Spiegel",
+   "Tagesschau",
    "Tagesspiegel",
    "Zeit",
    "n-tv"
@@ -19,17 +20,35 @@
   "_woerter": [
    [
     "beschlagnahmt",
+    "pyrotechnik",
+    "silvest",
+    "tonn"
+   ],
+   [
+    "beschlagnahmt",
+    "besonder",
+    "boell",
+    "bundeslaender",
+    "dortmund",
+    "fund",
+    "gelang",
+    "gross",
+    "illegal",
+    "kugelbomb",
+    "mehrer",
+    "polizist",
+    "pyrotechnik",
+    "raket",
+    "tonn",
+    "tonnenweis"
+   ],
+   [
+    "beschlagnahmt",
     "ermittl",
     "feuerwerkskoerp",
     "rund",
     "tonn",
     "zwoelf"
-   ],
-   [
-    "beschlagnahmt",
-    "pyrotechnik",
-    "silvest",
-    "tonn"
    ],
    [
     "beschlagnahmt",
