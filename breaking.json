@@ -1,19 +1,27 @@
 {
  "thema": {
-  "titel": "Berlin-Lichtenberg: Polizei räumt mit Feuerwerk vollgestopfte Halle",
-  "quelle": "rbb24",
-  "link": "https://www.rbb24.de/panorama/beitrag/2026/12/tonne-pyrotechnik-boeller-feuerwerk-berlin-beschlagnahmt.html",
-  "zeit": "2026-12-30T21:46:17+00:00",
+  "titel": "Tonnenweise illegale Pyrotechnik in mehreren Bundesländern beschlagnahmt",
+  "quelle": "Tagesschau",
+  "link": "https://www.tagesschau.de/inland/gesellschaft/illegale-pyrotechnik-100.html",
+  "zeit": "2026-12-30T21:38:30+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Morgenpost",
    "Deutschlandfunk",
    "FAZ",
    "Zeit",
-   "n-tv"
+   "n-tv",
+   "rbb24"
   ],
   "redaktionen": 6,
   "_woerter": [
+   [
+    "beschlagnahmt",
+    "fuenf",
+    "pyrotechnik",
+    "silvest",
+    "tonn"
+   ],
    [
     "beamt",
     "beschlagnahmt",
@@ -61,10 +69,19 @@
    ],
    [
     "beschlagnahmt",
-    "fuenf",
+    "besonder",
+    "boell",
+    "bundeslaender",
+    "fund",
+    "gross",
+    "illegal",
+    "kugelbomb",
+    "macht",
+    "mehrer",
+    "polizist",
     "pyrotechnik",
-    "silvest",
-    "tonn"
+    "raket",
+    "tonnenweis"
    ],
    [
     "beschlagnahmt",
