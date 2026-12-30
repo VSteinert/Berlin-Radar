@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-09T14:40:36+00:00",
-  "titel": "Lichtenberg: Streit in Bar eskaliert – Messerstich verletzt Mann lebensgefährlich",
-  "ausgeloest": false,
-  "redaktionen": [
-   "Agentur",
-   "Funke",
-   "Holtzbrinck/DvH"
-  ],
-  "berlin": 2,
-  "bund": 1
- },
- {
   "zeit": "2026-12-09T14:52:56+00:00",
   "titel": "„Symbole der Hoffnung“: Kulturrat wirbt für Welterbe Berliner Mauer",
   "ausgeloest": false,
@@ -4171,5 +4159,18 @@
   ],
   "berlin": 1,
   "bund": 3
+ },
+ {
+  "zeit": "2026-12-30T18:40:41+00:00",
+  "titel": "Berlin - Rot-Grün-Rot verhandelt weiter",
+  "ausgeloest": true,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Berliner Verlag",
+   "Deutschlandradio",
+   "Holtzbrinck/DvH",
+   "Springer"
+  ]
  }
 ]
