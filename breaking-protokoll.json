@@ -1,18 +1,6 @@
 [
  {
   "zeit": "2026-12-08T19:20:34+00:00",
-  "titel": "Prozess in Berlin: Frau soll Kind gekauft und als \"Dienstmädchen\" ausgebeutet haben",
-  "ausgeloest": false,
-  "redaktionen": [
-   "FAZ",
-   "Funke",
-   "RTL"
-  ],
-  "berlin": 1,
-  "bund": 2
- },
- {
-  "zeit": "2026-12-08T19:20:34+00:00",
   "titel": "\"Habe mir nichts vorzuwerfen\": Leiter von Siegmunds Staatskanzlei hat Neonazi-Vergangenheit",
   "ausgeloest": false,
   "redaktionen": [
@@ -4205,5 +4193,17 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-30T08:20:39+00:00",
+  "titel": "Berlin: Mann stirbt nach Polizeischüssen in Berlin",
+  "ausgeloest": false,
+  "redaktionen": [
+   "FAZ",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
