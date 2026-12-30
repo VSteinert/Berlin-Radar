@@ -1,25 +1,5 @@
 [
  {
-  "zeit": "2026-12-09T15:30:36+00:00",
-  "titel": "Durchsage einer Schulleiterin: „Wir müssen uns schützen gegen die, die die Demokratie zerstören“",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Berliner Verlag",
-   "Deutschlandradio",
-   "FAZ",
-   "Funke",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 1,
-  "bund": 10
- },
- {
   "zeit": "2026-12-09T15:50:35+00:00",
   "titel": "Liveblog Sachsen-Anhalt: ++ Merkel spricht von \"Einschnitt in die Geschichte\" ++",
   "ausgeloest": false,
@@ -4166,5 +4146,18 @@
    "Funke",
    "RTL"
   ]
+ },
+ {
+  "zeit": "2026-12-30T23:10:08+00:00",
+  "titel": "Böller und Raketen: Berliner Polizei findet fünf Tonnen Pyrotechnik in Lagerhalle",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "FAZ",
+   "Funke"
+  ],
+  "berlin": 1,
+  "bund": 3
  }
 ]
