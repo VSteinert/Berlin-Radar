@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-09T12:20:35+00:00",
-  "titel": "Rehlinger hält Arbeitsgruppe zu AfD-Verbotsverfahren für notwendig, Söder sieht keine Chance für AfD-Verbot",
-  "ausgeloest": false,
-  "redaktionen": [
-   "Deutschlandradio",
-   "Funke",
-   "taz"
-  ],
-  "berlin": 2,
-  "bund": 1
- },
- {
   "zeit": "2026-12-09T13:10:34+00:00",
   "titel": "Ratlos, aber breitbeinig: Merz' BSW-Manöver war erwartbar - und zeigt sein größtes Problem",
   "ausgeloest": false,
@@ -4181,5 +4169,20 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2026-12-30T17:10:46+00:00",
+  "titel": "Ermittlungen: Rund zwölf Tonnen Feuerwerkskörper beschlagnahmt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "FAZ",
+   "Funke",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel"
+  ],
+  "berlin": 1,
+  "bund": 5
  }
 ]
