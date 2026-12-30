@@ -1,26 +1,5 @@
 [
  {
-  "zeit": "2026-12-09T05:00:34+00:00",
-  "titel": "+++ Sachsen-Anhalt +++: Söder nach AfD-Erfolg – „Wir müssen mehr liefern“",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Berliner Verlag",
-   "Deutsche Welle",
-   "Deutschlandradio",
-   "FAZ",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 1,
-  "bund": 11
- },
- {
   "zeit": "2026-12-09T06:01:56+00:00",
   "titel": "Früherer Regierungsflieger „Konrad Adenauer“ kommt ins Berliner Museum",
   "ausgeloest": false,
@@ -4199,5 +4178,17 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-30T10:50:38+00:00",
+  "titel": "Berlin - Rot-Grün-Rot verhandelt weiter",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Deutschlandradio",
+   "FAZ"
+  ],
+  "berlin": 0,
+  "bund": 3
  }
 ]
