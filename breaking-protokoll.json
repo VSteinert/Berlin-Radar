@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-09T06:20:34+00:00",
-  "titel": "\"Konrad Adenauer\" - Ehemaliger Regierungs-Flieger in Berliner Museum gebracht",
-  "ausgeloest": false,
-  "redaktionen": [
-   "Agentur",
-   "Deutschlandradio",
-   "Funke"
-  ],
-  "berlin": 1,
-  "bund": 2
- },
- {
   "zeit": "2026-12-09T06:50:39+00:00",
   "titel": "\"Konrad Adenauer\" - Ehemaliger Regierungs-Flieger in Berliner Museum gebracht",
   "ausgeloest": true,
@@ -4191,5 +4179,17 @@
   ],
   "berlin": 0,
   "bund": 4
+ },
+ {
+  "zeit": "2026-12-30T13:50:44+00:00",
+  "titel": "Regierungsbildung: Rot-Grün-Rot verhandelt weiter",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Deutschlandradio",
+   "FAZ"
+  ],
+  "berlin": 0,
+  "bund": 3
  }
 ]
