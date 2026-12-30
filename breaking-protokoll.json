@@ -1,24 +1,5 @@
 [
  {
-  "zeit": "2026-12-09T13:30:34+00:00",
-  "titel": "Deutschland Liveblog: Linke stören Beginn von Merz’ Regierungsbefragung",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Berliner Verlag",
-   "Deutsche Welle",
-   "FAZ",
-   "Funke",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche"
-  ],
-  "berlin": 1,
-  "bund": 9
- },
- {
   "zeit": "2026-12-09T14:40:36+00:00",
   "titel": "Lichtenberg: Streit in Bar eskaliert – Messerstich verletzt Mann lebensgefährlich",
   "ausgeloest": false,
@@ -4173,6 +4154,19 @@
    "Agentur",
    "Berliner Verlag",
    "Deutschlandradio",
+   "Springer"
+  ],
+  "berlin": 1,
+  "bund": 3
+ },
+ {
+  "zeit": "2026-12-30T17:49:43+00:00",
+  "titel": "Regierungsbildung in Berlin: Noch keine vollständige Einigung bei Koalitionsverhandlungen in Berlin",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Berliner Verlag",
+   "Deutschlandradio",
+   "Holtzbrinck/DvH",
    "Springer"
   ],
   "berlin": 1,
