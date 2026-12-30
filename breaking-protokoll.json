@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-09T06:01:56+00:00",
-  "titel": "Früherer Regierungsflieger „Konrad Adenauer“ kommt ins Berliner Museum",
-  "ausgeloest": false,
-  "redaktionen": [
-   "Agentur",
-   "Deutschlandradio",
-   "Funke"
-  ],
-  "berlin": 1,
-  "bund": 2
- },
- {
   "zeit": "2026-12-09T06:20:34+00:00",
   "titel": "\"Konrad Adenauer\" - Ehemaliger Regierungs-Flieger in Berliner Museum gebracht",
   "ausgeloest": false,
@@ -4190,5 +4178,18 @@
   ],
   "berlin": 0,
   "bund": 3
+ },
+ {
+  "zeit": "2026-12-30T13:40:39+00:00",
+  "titel": "Mit ihren Steuerplänen hilft die Berliner Linke ausgerechnet wohlhabenden Eliten",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Deutschlandradio",
+   "FAZ",
+   "Springer"
+  ],
+  "berlin": 0,
+  "bund": 4
  }
 ]
