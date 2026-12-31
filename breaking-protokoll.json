@@ -1,24 +1,5 @@
 [
  {
-  "zeit": "2026-12-10T05:40:35+00:00",
-  "titel": "Siegmund-Show in Berlin?",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Deutschlandradio",
-   "FAZ",
-   "Funke",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 1,
-  "bund": 9
- },
- {
   "zeit": "2026-12-10T05:50:42+00:00",
   "titel": "AfD-Regierung will sämtliche Rundfunk-Staatsverträge kündigen",
   "ausgeloest": false,
@@ -4065,5 +4046,23 @@
   ],
   "berlin": 0,
   "bund": 3
+ },
+ {
+  "zeit": "2026-12-31T23:50:33+00:00",
+  "titel": "Silvester: Der Norden feiert ins neue Jahr 2027",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Berliner Verlag",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Süddeutsche"
+  ],
+  "berlin": 1,
+  "bund": 8
  }
 ]
