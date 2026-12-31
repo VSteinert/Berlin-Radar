@@ -1,29 +1,5 @@
 [
  {
-  "zeit": "2026-12-09T19:40:36+00:00",
-  "titel": "Strom- und Wasserversorgung in Bernau bei Berlin großflächig ausgefallen",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Funke",
-   "Holtzbrinck/DvH"
-  ],
-  "berlin": 3,
-  "bund": 0
- },
- {
-  "zeit": "2026-12-09T19:50:35+00:00",
-  "titel": "Größere Ausfälle von Strom und Wasser in Bernau - S-Bahn eingestellt",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Funke",
-   "Holtzbrinck/DvH"
-  ],
-  "berlin": 3,
-  "bund": 0
- },
- {
   "zeit": "2026-12-09T20:00:34+00:00",
   "titel": "Liveblog Sachsen-Anhalt: + AfD-Regierung will Rundfunkstaatsverträge kündigen +",
   "ausgeloest": false,
@@ -4071,5 +4047,31 @@
    "Spiegel",
    "Süddeutsche"
   ]
+ },
+ {
+  "zeit": "2026-12-31T22:20:33+00:00",
+  "titel": "134: Umleitung",
+  "ausgeloest": true,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL"
+  ]
+ },
+ {
+  "zeit": "2026-12-31T22:20:33+00:00",
+  "titel": "Feiernde auf der Sonnenallee mit Böllern beworfen – acht Festnahmen in Berlin",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "FAZ",
+   "Spiegel",
+   "Springer"
+  ],
+  "berlin": 0,
+  "bund": 4
  }
 ]
