@@ -1,20 +1,6 @@
 [
  {
   "zeit": "2026-12-10T05:40:35+00:00",
-  "titel": "Tausende Menschen in Bernau stundenlang ohne Strom",
-  "ausgeloest": false,
-  "redaktionen": [
-   "Agentur",
-   "Funke",
-   "RTL",
-   "Spiegel",
-   "Springer"
-  ],
-  "berlin": 1,
-  "bund": 4
- },
- {
-  "zeit": "2026-12-10T05:40:35+00:00",
   "titel": "Siegmund-Show in Berlin?",
   "ausgeloest": false,
   "redaktionen": [
@@ -4067,5 +4053,17 @@
   ],
   "berlin": 0,
   "bund": 7
+ },
+ {
+  "zeit": "2026-12-31T23:40:35+00:00",
+  "titel": "Silvester: Berlin heißt das neue Jahr willkommen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Spiegel",
+   "Süddeutsche"
+  ],
+  "berlin": 0,
+  "bund": 3
  }
 ]
