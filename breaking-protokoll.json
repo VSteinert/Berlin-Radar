@@ -1,18 +1,5 @@
 [
  {
-  "zeit": "2026-12-10T00:00:35+00:00",
-  "titel": "Bernau: Tausende Menschen in Stadt bei Berlin stundenlang ohne Strom",
-  "ausgeloest": false,
-  "redaktionen": [
-   "Agentur",
-   "Funke",
-   "RTL",
-   "Spiegel"
-  ],
-  "berlin": 1,
-  "bund": 3
- },
- {
   "zeit": "2026-12-10T05:40:35+00:00",
   "titel": "Tausende Menschen in Bernau stundenlang ohne Strom",
   "ausgeloest": false,
@@ -4064,5 +4051,21 @@
   ],
   "berlin": 0,
   "bund": 6
+ },
+ {
+  "zeit": "2026-12-31T23:30:36+00:00",
+  "titel": "Silvesternacht: Feiernde in Berlin mit Böllern beschossen – Sprit-Probleme bei der Feuerwehr",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "FAZ",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche"
+  ],
+  "berlin": 0,
+  "bund": 7
  }
 ]
