@@ -1,24 +1,5 @@
 [
  {
-  "zeit": "2026-12-09T18:40:35+00:00",
-  "titel": "Befragung des Kanzlers: Schäm dich, Faschist, Steigbügelhalter",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Deutsche Welle",
-   "Deutschlandradio",
-   "FAZ",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 1,
-  "bund": 9
- },
- {
   "zeit": "2026-12-09T18:56:04+00:00",
   "titel": "Parlament - Tumulte im Bundestag bei Merz-Befragung",
   "ausgeloest": false,
@@ -4088,6 +4069,18 @@
    "ARD",
    "Agentur",
    "Berliner Verlag"
+  ],
+  "berlin": 1,
+  "bund": 2
+ },
+ {
+  "zeit": "2026-12-31T20:50:33+00:00",
+  "titel": "Einsatzgeschehen an Silvester: Spritprobleme bei Feuerwehr – Engpässe an Tankstellen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Funke",
+   "Süddeutsche"
   ],
   "berlin": 1,
   "bund": 2
