@@ -1,24 +1,5 @@
 [
  {
-  "zeit": "2026-12-09T20:00:34+00:00",
-  "titel": "Liveblog Sachsen-Anhalt: + AfD-Regierung will Rundfunkstaatsverträge kündigen +",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Deutsche Welle",
-   "Deutschlandradio",
-   "FAZ",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 1,
-  "bund": 9
- },
- {
   "zeit": "2026-12-09T21:00:34+00:00",
   "titel": "„Extrem wirtschaftsschädlich“ – Deutsche-Bank-Chef Sewing sieht AfD als „Standortrisiko“",
   "ausgeloest": false,
@@ -4073,5 +4054,19 @@
   ],
   "berlin": 0,
   "bund": 4
+ },
+ {
+  "zeit": "2026-12-31T23:10:38+00:00",
+  "titel": "Jahreswechsel: Hamburg begrüßt 2027 - Tausende feiern ins neue Jahr",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "FAZ",
+   "Spiegel"
+  ],
+  "berlin": 0,
+  "bund": 5
  }
 ]
