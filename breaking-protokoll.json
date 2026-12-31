@@ -1,25 +1,5 @@
 [
  {
-  "zeit": "2026-12-09T15:50:35+00:00",
-  "titel": "Liveblog Sachsen-Anhalt: ++ Merkel spricht von \"Einschnitt in die Geschichte\" ++",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Berliner Verlag",
-   "Deutschlandradio",
-   "FAZ",
-   "Funke",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 1,
-  "bund": 10
- },
- {
   "zeit": "2026-12-09T16:20:34+00:00",
   "titel": "Sachsen-Anhalt: Angela Merkel nennt mögliche CDU-Stimmen für Siegmund »furchtbar«",
   "ausgeloest": false,
@@ -4159,5 +4139,17 @@
   ],
   "berlin": 1,
   "bund": 3
+ },
+ {
+  "zeit": "2026-12-31T09:50:46+00:00",
+  "titel": "Jahreswechsel: „Ruhe vor dem Sturm“ - Nacht vor Silvester noch recht ruhig",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "FAZ"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
