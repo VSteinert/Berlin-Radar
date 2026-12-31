@@ -1,24 +1,5 @@
 [
  {
-  "zeit": "2026-12-09T18:56:04+00:00",
-  "titel": "Parlament - Tumulte im Bundestag bei Merz-Befragung",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Deutsche Welle",
-   "Deutschlandradio",
-   "FAZ",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 1,
-  "bund": 9
- },
- {
   "zeit": "2026-12-09T19:20:34+00:00",
   "titel": "Parlament: Bundestag beschließt Widerspruchsregelung für Organspenden",
   "ausgeloest": false,
@@ -4084,5 +4065,18 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2026-12-31T21:30:53+00:00",
+  "titel": "Engpässe an Tankstellen: Spritprobleme bei der Berliner Feuerwehr?",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Funke",
+   "RTL",
+   "Süddeutsche"
+  ],
+  "berlin": 1,
+  "bund": 3
  }
 ]
