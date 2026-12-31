@@ -1,25 +1,5 @@
 [
  {
-  "zeit": "2026-12-09T19:20:34+00:00",
-  "titel": "Parlament: Bundestag beschließt Widerspruchsregelung für Organspenden",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Deutsche Welle",
-   "Deutschlandradio",
-   "FAZ",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 1,
-  "bund": 10
- },
- {
   "zeit": "2026-12-09T19:40:36+00:00",
   "titel": "Strom- und Wasserversorgung in Bernau bei Berlin großflächig ausgefallen",
   "ausgeloest": false,
@@ -4078,5 +4058,18 @@
   ],
   "berlin": 1,
   "bund": 3
+ },
+ {
+  "zeit": "2026-12-31T21:40:35+00:00",
+  "titel": "Sprit-Alarm: Bei der Berliner Feuerwehr wird es ausgerechnet an Silvester knapp",
+  "ausgeloest": true,
+  "redaktionen": [
+   "Agentur",
+   "Berliner Verlag",
+   "Funke",
+   "RTL",
+   "Spiegel",
+   "Süddeutsche"
+  ]
  }
 ]
