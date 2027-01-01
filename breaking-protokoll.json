@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-10T11:20:43+00:00",
-  "titel": "Organisierte Kriminalität in Berlin: Polizei registriert mehr Fälle",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Funke"
-  ],
-  "berlin": 2,
-  "bund": 1
- },
- {
   "zeit": "2026-12-10T11:40:37+00:00",
   "titel": "Handgranaten, Pumpgun, Sturmgewehr: Deutlich mehr Organisierte Kriminalität in Berlin – Polizei erhöht Druck auf türkische Banden",
   "ausgeloest": false,
@@ -4046,5 +4034,18 @@
   ],
   "berlin": 1,
   "bund": 7
+ },
+ {
+  "zeit": "2027-01-01T10:12:33+00:00",
+  "titel": "Silvester 2026 Berlin: Mehr als 400 Festnahmen – Kugelbomben vom Dach abgefeuert",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "FAZ",
+   "Funke",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 3
  }
 ]
