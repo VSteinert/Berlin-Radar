@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-10T08:20:34+00:00",
-  "titel": "Unfälle: Zu schnell bei Schnee und Glätte - vier Unfälle auf A73",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Funke"
-  ],
-  "berlin": 2,
-  "bund": 1
- },
- {
   "zeit": "2026-12-10T08:40:36+00:00",
   "titel": "AfD-Regierung in Sachsen-Anhalt - Schuster: \"Jüdische Gemeinden sorgen sich um Schutz und Unterstützung\"",
   "ausgeloest": false,
@@ -4057,5 +4045,21 @@
   ],
   "berlin": 1,
   "bund": 4
+ },
+ {
+  "zeit": "2027-01-01T04:30:34+00:00",
+  "titel": "Jahreswechsel: Deutschland feiert ins neue Jahr - Festnahmen und Verletzte",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Süddeutsche"
+  ],
+  "berlin": 1,
+  "bund": 6
  }
 ]
