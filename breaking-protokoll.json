@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-10T14:30:42+00:00",
-  "titel": "Bundesgerichtshof - 13-jährige Haftstrafe wegen Messerattacke an Berliner Holocaust-Mahnmal ist rechtskräftig",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Deutschlandradio"
-  ],
-  "berlin": 1,
-  "bund": 2
- },
- {
   "zeit": "2026-12-10T14:40:35+00:00",
   "titel": "Woidke: „Die AfD will Brandenburg zum Atomklo machen“",
   "ausgeloest": false,
@@ -4040,6 +4028,18 @@
    "ARD",
    "FAZ",
    "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
+ },
+ {
+  "zeit": "2027-01-01T12:50:33+00:00",
+  "titel": "Silvester-Ticker: ++ ++ Mehr als 400 Festnahmen in der Silvesternacht in Berlin ++ Etliche Verletzte durch Böller ++",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Funke",
+   "Spiegel"
   ],
   "berlin": 2,
   "bund": 1
