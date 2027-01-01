@@ -1,24 +1,5 @@
 [
  {
-  "zeit": "2026-12-10T07:50:33+00:00",
-  "titel": "+++ Nachrichten zu Sachsen-Anhalt +++: Erste Ministerpräsidentenkonferenz mit der AfD",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Deutschlandradio",
-   "FAZ",
-   "Funke",
-   "Holtzbrinck/DvH",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 1,
-  "bund": 9
- },
- {
   "zeit": "2026-12-10T08:20:34+00:00",
   "titel": "Unfälle: Zu schnell bei Schnee und Glätte - vier Unfälle auf A73",
   "ausgeloest": false,
@@ -4058,6 +4039,20 @@
    "Agentur",
    "Deutschlandradio",
    "Holtzbrinck/DvH",
+   "Süddeutsche"
+  ],
+  "berlin": 1,
+  "bund": 4
+ },
+ {
+  "zeit": "2027-01-01T02:50:33+00:00",
+  "titel": "Silvester - Große Feier am Brandenburger Tor - viele Länder begrüßten bereits 2027",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "FAZ",
    "Süddeutsche"
   ],
   "berlin": 1,
