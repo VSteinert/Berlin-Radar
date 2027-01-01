@@ -1,42 +1,5 @@
 [
  {
-  "zeit": "2026-12-10T08:40:36+00:00",
-  "titel": "AfD-Regierung in Sachsen-Anhalt - Schuster: \"Jüdische Gemeinden sorgen sich um Schutz und Unterstützung\"",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Deutschlandradio",
-   "FAZ",
-   "Funke",
-   "Holtzbrinck/DvH",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 1,
-  "bund": 8
- },
- {
-  "zeit": "2026-12-10T08:50:35+00:00",
-  "titel": "Ministerpräsidentenkonferenz: Siegmund kritisiert AfD-Verbotsdebatte",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Deutschlandradio",
-   "FAZ",
-   "Funke",
-   "Holtzbrinck/DvH",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 1,
-  "bund": 9
- },
- {
   "zeit": "2026-12-10T09:00:34+00:00",
   "titel": "Ministerpräsidentenkonferenz: Siegmund fühlt sich vor Ministerpräsidentenkonferenz »nicht isoliert«",
   "ausgeloest": false,
@@ -4060,6 +4023,34 @@
    "Süddeutsche"
   ],
   "berlin": 1,
+  "bund": 6
+ },
+ {
+  "zeit": "2027-01-01T04:50:33+00:00",
+  "titel": "Feiern, Feuerwerk, Traditionen: Die Bilder zum Jahreswechsel 2027",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "FAZ",
+   "Süddeutsche"
+  ],
+  "berlin": 1,
+  "bund": 3
+ },
+ {
+  "zeit": "2027-01-01T04:50:33+00:00",
+  "titel": "Zweijähriger durch Böller verletzt – Über 200 Festnahmen in Berlin – Brennende Barrikaden in Leipzig",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche"
+  ],
+  "berlin": 0,
   "bund": 6
  }
 ]
