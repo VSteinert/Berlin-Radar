@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-10T10:20:44+00:00",
-  "titel": "Berlin als kriminelle Tummelwiese: Handgranaten, Pumpgun, Sturmgewehr",
-  "ausgeloest": false,
-  "redaktionen": [
-   "Agentur",
-   "Funke",
-   "Holtzbrinck/DvH"
-  ],
-  "berlin": 2,
-  "bund": 1
- },
- {
   "zeit": "2026-12-10T10:30:35+00:00",
   "titel": "Lagebild für 2025: Deutlich mehr Organisierte Kriminalität in Berlin",
   "ausgeloest": false,
@@ -4037,5 +4025,21 @@
   ],
   "berlin": 2,
   "bund": 1
+ },
+ {
+  "zeit": "2027-01-01T08:50:52+00:00",
+  "titel": "Silvester-Ticker: ++ Blitzer in Berlin-Kreuzberg weggesprengt ++ Etliche Verletzte durch Böller ++",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "FAZ",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche"
+  ],
+  "berlin": 1,
+  "bund": 6
  }
 ]
