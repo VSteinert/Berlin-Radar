@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-10T10:30:35+00:00",
-  "titel": "Lagebild für 2025: Deutlich mehr Organisierte Kriminalität in Berlin",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Funke"
-  ],
-  "berlin": 2,
-  "bund": 1
- },
- {
   "zeit": "2026-12-10T11:20:43+00:00",
   "titel": "Organisierte Kriminalität in Berlin: Polizei registriert mehr Fälle",
   "ausgeloest": false,
@@ -4041,5 +4029,22 @@
   ],
   "berlin": 1,
   "bund": 6
+ },
+ {
+  "zeit": "2027-01-01T09:20:46+00:00",
+  "titel": "Menschen weltweit feiern den Jahreswechsel",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Deutschlandradio",
+   "FAZ",
+   "RTL",
+   "Spiegel",
+   "Springer",
+   "Süddeutsche",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 7
  }
 ]
