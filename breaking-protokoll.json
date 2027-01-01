@@ -1,23 +1,5 @@
 [
  {
-  "zeit": "2026-12-10T17:10:35+00:00",
-  "titel": "Deutschland Liveblog: Merz spricht nach MPK von „guter Atmosphäre“",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Deutschlandradio",
-   "FAZ",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 0,
-  "bund": 9
- },
- {
   "zeit": "2026-12-10T17:20:37+00:00",
   "titel": "Berlin-Mitte: Verein reicht Petition für Erhalt von NS-Bunker ein",
   "ausgeloest": false,
@@ -4010,6 +3992,19 @@
  {
   "zeit": "2027-01-01T19:20:33+00:00",
   "titel": "Mann hantiert in Berliner U-Bahn mit Schreckschusswaffen - 33-Jähriger festgenommen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Berliner Verlag",
+   "Springer"
+  ],
+  "berlin": 1,
+  "bund": 3
+ },
+ {
+  "zeit": "2027-01-01T21:30:33+00:00",
+  "titel": "Männer posieren mit Waffen in Berliner U-Bahn – 33-Jähriger festgenommen",
   "ausgeloest": false,
   "redaktionen": [
    "ARD",
