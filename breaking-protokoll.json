@@ -1,23 +1,6 @@
 [
  {
   "zeit": "2026-12-10T07:30:34+00:00",
-  "titel": "MPK mit Siegmund: Liminski warnt Siegmund vor Inszenierung in Berlin",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "FAZ",
-   "Funke",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Süddeutsche"
-  ],
-  "berlin": 1,
-  "bund": 7
- },
- {
-  "zeit": "2026-12-10T07:30:34+00:00",
   "titel": "Frost, Schnee und Glätte für Berlin und Brandenburg angekündigt",
   "ausgeloest": false,
   "redaktionen": [
@@ -4061,5 +4044,21 @@
   ],
   "berlin": 1,
   "bund": 3
+ },
+ {
+  "zeit": "2027-01-01T01:30:35+00:00",
+  "titel": "Silvester-Ticker: ++ Mehr als 200 Festnahmen in Berlin ++",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Süddeutsche"
+  ],
+  "berlin": 1,
+  "bund": 6
  }
 ]
