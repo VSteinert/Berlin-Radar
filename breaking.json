@@ -1,9 +1,9 @@
 {
  "thema": {
-  "titel": "Neujahrsfeiern: Deutschland begrüßt das neue Jahr",
-  "quelle": "Tagesschau",
-  "link": "https://www.tagesschau.de/inland/gesellschaft/neues-jahr-deutschland-2027-berlin-100.html",
-  "zeit": "2027-01-01T10:52:49+00:00",
+  "titel": "Silvester-Ticker: ++ ++ Mehr als 400 Festnahmen in der Silvesternacht in Berlin ++ Etliche Verletzte durch Böller ++",
+  "quelle": "rbb24",
+  "link": "https://www.rbb24.de/panorama/beitrag/2026/12/silvester-jahreswechsel-2026-2027-neujahr-ticker-newsblog.html",
+  "zeit": "2027-01-01T13:38:02+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Kurier",
@@ -16,7 +16,6 @@
    "Welt",
    "Zeit",
    "n-tv",
-   "rbb24",
    "taz"
   ],
   "redaktionen": 11,
@@ -133,28 +132,6 @@
     "zeigt"
    ],
    [
-    "feier",
-    "ganz",
-    "jahresbegin",
-    "mensch",
-    "welt"
-   ],
-   [
-    "2027",
-    "begruesst",
-    "fand",
-    "feier",
-    "friedlich",
-    "groesst",
-    "meist",
-    "mensch",
-    "million",
-    "mitternacht",
-    "neujahrsfeier",
-    "silvesterfei",
-    "statt"
-   ],
-   [
     "aerzt",
     "auge",
     "betroff",
@@ -170,42 +147,6 @@
     "potsdam",
     "silvest",
     "silvesternacht"
-   ],
-   [
-    "2027",
-    "bilanz",
-    "feier",
-    "festnahm",
-    "feuerwerk",
-    "friedlich",
-    "insgesamt",
-    "meist",
-    "mensch",
-    "schad",
-    "scheint",
-    "silvesternacht",
-    "startet",
-    "tote",
-    "weltweit",
-    "wenig"
-   ],
-   [
-    "bezahlt",
-    "boellerverbot",
-    "erstmal",
-    "feier",
-    "feuerwerkskoerp",
-    "jahreswechsel",
-    "knallt",
-    "mensch",
-    "niederlaend",
-    "niederland",
-    "schert",
-    "silvest",
-    "sollt",
-    "toter",
-    "trotz",
-    "verbot"
    ]
   ],
   "seit": "2026-12-31T22:20:33+00:00"
