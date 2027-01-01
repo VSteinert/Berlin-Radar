@@ -41,6 +41,44 @@
    [
     "2027",
     "begruesst",
+    "bild",
+    "feier",
+    "feuerwerk",
+    "ganz",
+    "gebetet",
+    "getanzt",
+    "jahreswechsel",
+    "laengst",
+    "mensch",
+    "sogar",
+    "sport",
+    "tradition",
+    "unge",
+    "vielerort",
+    "welt"
+   ],
+   [
+    "2027",
+    "australi",
+    "beeindruckend",
+    "begin",
+    "begruesst",
+    "besonder",
+    "dimensi",
+    "erreicht",
+    "feier",
+    "feuerwerk",
+    "jahr",
+    "lichtershow",
+    "mensch",
+    "spektakulaer",
+    "sydney",
+    "welt",
+    "york"
+   ],
+   [
+    "2027",
+    "begruesst",
     "brandenburg",
     "feier",
     "feiert",
@@ -104,23 +142,6 @@
     "sydney",
     "welt",
     "willkomm"
-   ],
-   [
-    "2027",
-    "begruess",
-    "bild",
-    "feier",
-    "feuerwerk",
-    "ganz",
-    "gebetet",
-    "getanzt",
-    "jahreswechsel",
-    "laengst",
-    "mensch",
-    "stund",
-    "tradition",
-    "vielerort",
-    "welt"
    ],
    [
     "angriff",
@@ -213,12 +234,6 @@
     "verk",
     "verletz",
     "vielerort"
-   ],
-   [
-    "feier",
-    "jahreswechsel",
-    "mensch",
-    "weltweit"
    ]
   ],
   "seit": "2026-12-31T22:20:33+00:00"
