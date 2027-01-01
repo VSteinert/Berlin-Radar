@@ -1,32 +1,5 @@
 [
  {
-  "zeit": "2026-12-10T06:30:36+00:00",
-  "titel": "Berlin - Siegmund nimmt erstmals an Ministerpräsidentenkonferenz teil",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Deutschlandradio",
-   "FAZ",
-   "Funke",
-   "Holtzbrinck/DvH",
-   "RTL"
-  ],
-  "berlin": 1,
-  "bund": 5
- },
- {
-  "zeit": "2026-12-10T06:50:36+00:00",
-  "titel": "Wettervorhersage: Regen, Wind und Schneeschauer zum Wochenausklang",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Funke"
-  ],
-  "berlin": 1,
-  "bund": 2
- },
- {
   "zeit": "2026-12-10T07:30:34+00:00",
   "titel": "MPK mit Siegmund: Liminski warnt Siegmund vor Inszenierung in Berlin",
   "ausgeloest": false,
@@ -4058,5 +4031,35 @@
   ],
   "berlin": 1,
   "bund": 6
+ },
+ {
+  "zeit": "2027-01-01T01:20:34+00:00",
+  "titel": "Neujahrsfeiern: Deutschland begrüßt das neue Jahr",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "FAZ",
+   "Holtzbrinck/DvH",
+   "RTL",
+   "Spiegel",
+   "Süddeutsche"
+  ],
+  "berlin": 1,
+  "bund": 7
+ },
+ {
+  "zeit": "2027-01-01T01:20:34+00:00",
+  "titel": "Bundesweit mehrere Festnahmen: Unfälle, Böller-Verletzungen und Überfall: Einsatzreiche Silvesternacht in Deutschland",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "RTL",
+   "Springer",
+   "taz"
+  ],
+  "berlin": 1,
+  "bund": 3
  }
 ]
