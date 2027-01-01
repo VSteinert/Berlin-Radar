@@ -1,22 +1,6 @@
 [
  {
   "zeit": "2026-12-10T14:30:42+00:00",
-  "titel": "„Man kann ja keine Brandmauer um ein ganzes Bundesland ziehen“",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "FAZ",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Springer",
-   "Süddeutsche"
-  ],
-  "berlin": 0,
-  "bund": 7
- },
- {
-  "zeit": "2026-12-10T14:30:42+00:00",
   "titel": "Bundesgerichtshof - 13-jährige Haftstrafe wegen Messerattacke an Berliner Holocaust-Mahnmal ist rechtskräftig",
   "ausgeloest": false,
   "redaktionen": [
@@ -4047,5 +4031,17 @@
   ],
   "berlin": 1,
   "bund": 2
+ },
+ {
+  "zeit": "2027-01-01T12:10:35+00:00",
+  "titel": "Silvester 2026 Berlin: Mehr als 400 Festnahmen – Video zeigt explodierende Kugelbombe",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "FAZ",
+   "Funke"
+  ],
+  "berlin": 2,
+  "bund": 1
  }
 ]
