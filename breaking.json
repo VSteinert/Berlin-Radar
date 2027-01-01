@@ -1,9 +1,9 @@
 {
  "thema": {
-  "titel": "Feiern, Feuerwerk, Traditionen: Die Bilder zum Jahreswechsel 2027",
+  "titel": "Neujahrsfeiern: Deutschland begrüßt das neue Jahr",
   "quelle": "Tagesschau",
-  "link": "https://www.tagesschau.de/multimedia/bilder/jahreswechsel-162.html",
-  "zeit": "2027-01-01T06:45:00+00:00",
+  "link": "https://www.tagesschau.de/inland/gesellschaft/neues-jahr-deutschland-2027-berlin-100.html",
+  "zeit": "2027-01-01T10:52:49+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Kurier",
@@ -61,20 +61,6 @@
     "zeigt"
    ],
    [
-    "angegriff",
-    "brandenburg",
-    "einsatzkraeft",
-    "festnahm",
-    "feuerwerkskoerp",
-    "getoetet",
-    "mensch",
-    "niedersachs",
-    "silvest",
-    "tote",
-    "verletzt",
-    "zahlreich"
-   ],
-   [
     "feier",
     "ganz",
     "jahresbegin",
@@ -84,21 +70,35 @@
    [
     "2027",
     "begruesst",
-    "bild",
+    "fand",
     "feier",
-    "feuerwerk",
-    "ganz",
-    "gebetet",
-    "getanzt",
-    "jahreswechsel",
-    "laengst",
+    "friedlich",
+    "groesst",
+    "meist",
     "mensch",
-    "sogar",
-    "sport",
-    "tradition",
-    "unge",
-    "vielerort",
-    "welt"
+    "million",
+    "mitternacht",
+    "neujahrsfeier",
+    "silvesterfei",
+    "statt"
+   ],
+   [
+    "2027",
+    "bilanz",
+    "feier",
+    "festnahm",
+    "feuerwerk",
+    "friedlich",
+    "insgesamt",
+    "meist",
+    "mensch",
+    "schad",
+    "scheint",
+    "silvesternacht",
+    "startet",
+    "tote",
+    "weltweit",
+    "wenig"
    ],
    [
     "bezahlt",
@@ -117,24 +117,6 @@
     "toter",
     "trotz",
     "verbot"
-   ],
-   [
-    "2027",
-    "begruesst",
-    "besonder",
-    "bild",
-    "feierlichkeit",
-    "feuerwerk",
-    "fried",
-    "gazastreif",
-    "hoffn",
-    "jedoch",
-    "kuba",
-    "mensch",
-    "schau",
-    "sorg",
-    "ukrain",
-    "welt"
    ]
   ],
   "seit": "2026-12-31T22:20:33+00:00"
