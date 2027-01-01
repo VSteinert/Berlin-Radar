@@ -1,9 +1,9 @@
 {
  "thema": {
-  "titel": "Mann gerät unter Tram und stirbt",
-  "quelle": "rbb24",
-  "link": "https://www.rbb24.de/panorama/beitrag/2027/01/berlin-lichtenberg-tram-unfall-mann-toedlich-verletzt.html",
-  "zeit": "2027-01-01T06:05:06+00:00",
+  "titel": "Feiern, Feuerwerk, Traditionen: Die Bilder zum Jahreswechsel 2027",
+  "quelle": "Tagesschau",
+  "link": "https://www.tagesschau.de/multimedia/bilder/jahreswechsel-162.html",
+  "zeit": "2027-01-01T06:45:00+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Kurier",
@@ -12,11 +12,11 @@
    "FAZ",
    "Spiegel",
    "Süddeutsche",
-   "Tagesschau",
    "Tagesspiegel",
    "Welt",
    "Zeit",
-   "n-tv"
+   "n-tv",
+   "rbb24"
   ],
   "redaktionen": 9,
   "_woerter": [
@@ -38,24 +38,6 @@
     "tausend",
     "tick",
     "unfall"
-   ],
-   [
-    "2027",
-    "begruesst",
-    "feier",
-    "festnahm",
-    "ganz",
-    "geheiss",
-    "gross",
-    "hundert",
-    "koel",
-    "mensch",
-    "muench",
-    "plaetz",
-    "silvest",
-    "staedt",
-    "willkomm",
-    "zentral"
    ],
    [
     "2027",
@@ -94,32 +76,6 @@
     "sydney",
     "welt",
     "york"
-   ],
-   [
-    "geraet",
-    "mann",
-    "stirbt",
-    "tram"
-   ],
-   [
-    "bekannt",
-    "bemerkt",
-    "fahrend",
-    "haelt",
-    "kurz",
-    "mann",
-    "meter",
-    "mitgeschleift",
-    "prallt",
-    "silvesternacht",
-    "spaet",
-    "stirbt",
-    "tram",
-    "tramfahr",
-    "unfall",
-    "zeit",
-    "zunaechst",
-    "zusammenstos"
    ],
    [
     "2027",
