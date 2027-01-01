@@ -1,9 +1,9 @@
 {
  "thema": {
-  "titel": "Menschen weltweit feiern den Jahreswechseln",
-  "quelle": "Tagesschau",
-  "link": "https://www.tagesschau.de/tagesschau_20_uhr/video-1709150.html",
-  "zeit": "2026-12-31T19:11:12+00:00",
+  "titel": "Mann gerät unter Tram und stirbt",
+  "quelle": "rbb24",
+  "link": "https://www.rbb24.de/panorama/beitrag/2027/01/berlin-lichtenberg-tram-unfall-mann-toedlich-verletzt.html",
+  "zeit": "2027-01-01T06:05:06+00:00",
   "breaking": true,
   "bestaetigt": [
    "Berliner Kurier",
@@ -12,11 +12,11 @@
    "FAZ",
    "Spiegel",
    "Süddeutsche",
+   "Tagesschau",
    "Tagesspiegel",
    "Welt",
    "Zeit",
-   "n-tv",
-   "rbb24"
+   "n-tv"
   ],
   "redaktionen": 9,
   "_woerter": [
@@ -183,6 +183,26 @@
    ],
    [
     "2027",
+    "ausnahmezustand",
+    "blieb",
+    "dach",
+    "feuerwerk",
+    "flog",
+    "hamburg",
+    "jahreswechsel",
+    "kugelbomb",
+    "neujahrsfeier",
+    "niedersachs",
+    "ruhig",
+    "silvest",
+    "stuttgart",
+    "sylt",
+    "volksfest",
+    "zugleich",
+    "zwischenfaell"
+   ],
+   [
+    "2027",
     "begruesst",
     "besonder",
     "bild",
@@ -213,27 +233,6 @@
     "silvesternacht",
     "stadtteil",
     "word"
-   ],
-   [
-    "angriff",
-    "ausrueck",
-    "besonder",
-    "einsatzkraeft",
-    "festnahm",
-    "feuerwerksunfall",
-    "gezielt",
-    "haeufig",
-    "jahreswechsel",
-    "mann",
-    "muess",
-    "nebe",
-    "niedersachs",
-    "polizist",
-    "pyrotechnik",
-    "stirbt",
-    "verk",
-    "verletz",
-    "vielerort"
    ]
   ],
   "seit": "2026-12-31T22:20:33+00:00"
