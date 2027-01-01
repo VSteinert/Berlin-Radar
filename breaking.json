@@ -67,13 +67,6 @@
    ],
    [
     "2027",
-    "begruess",
-    "mensch",
-    "nordost",
-    "silvest"
-   ],
-   [
-    "2027",
     "begruesst",
     "boellerei",
     "brandenburg",
@@ -86,24 +79,6 @@
     "neukoell",
     "polizei",
     "stadtteil"
-   ],
-   [
-    "2026",
-    "2027",
-    "begruess",
-    "begruesst",
-    "entsetz",
-    "erschreck",
-    "froh",
-    "ganz",
-    "geknallt",
-    "hint",
-    "liegt",
-    "silvestertag",
-    "sorgt",
-    "viel",
-    "vorfall",
-    "wuenscht"
    ],
    [
     "2027",
@@ -198,6 +173,44 @@
     "werf",
     "wirklich",
     "zahl"
+   ],
+   [
+    "allerding",
+    "angriff",
+    "drohn",
+    "feuerpaus",
+    "herrsch",
+    "jahreswechsel",
+    "krieg",
+    "kyjiw",
+    "massiv",
+    "neujahrswaffenruh",
+    "russland",
+    "schwer",
+    "sollt",
+    "spricht",
+    "ukrain",
+    "verstoess",
+    "wirft"
+   ],
+   [
+    "boell",
+    "boeller",
+    "feiert",
+    "feuerwehr",
+    "geboellert",
+    "gelsenkirch",
+    "gottesdienst",
+    "heisst",
+    "kracht",
+    "leichtsinnig",
+    "maenn",
+    "news",
+    "problem",
+    "schw",
+    "silvest",
+    "sprit",
+    "verletzt"
    ]
   ],
   "seit": "2026-12-31T22:20:33+00:00"
