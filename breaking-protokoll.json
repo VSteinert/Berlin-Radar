@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-10T11:40:37+00:00",
-  "titel": "Handgranaten, Pumpgun, Sturmgewehr: Deutlich mehr Organisierte Kriminalität in Berlin – Polizei erhöht Druck auf türkische Banden",
-  "ausgeloest": false,
-  "redaktionen": [
-   "Agentur",
-   "Funke",
-   "Holtzbrinck/DvH"
-  ],
-  "berlin": 2,
-  "bund": 1
- },
- {
   "zeit": "2026-12-10T14:30:42+00:00",
   "titel": "„Man kann ja keine Brandmauer um ein ganzes Bundesland ziehen“",
   "ausgeloest": false,
@@ -4047,5 +4035,17 @@
   ],
   "berlin": 1,
   "bund": 3
+ },
+ {
+  "zeit": "2027-01-01T11:38:18+00:00",
+  "titel": "Silvesternacht: So verlief der Jahreswechsel in Thüringen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
