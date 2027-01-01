@@ -1,24 +1,5 @@
 [
  {
-  "zeit": "2026-12-10T14:40:35+00:00",
-  "titel": "Woidke: „Die AfD will Brandenburg zum Atomklo machen“",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Berliner Verlag",
-   "Deutschlandradio",
-   "FAZ",
-   "Holtzbrinck/DvH",
-   "RTL",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 0,
-  "bund": 10
- },
- {
   "zeit": "2026-12-10T14:50:37+00:00",
   "titel": "AfD-Regierungschef in Berlin: Siegmund schweigt bei erster Ministerpräsidentenkonferenz",
   "ausgeloest": false,
@@ -4042,6 +4023,19 @@
    "Spiegel"
   ],
   "berlin": 2,
+  "bund": 1
+ },
+ {
+  "zeit": "2027-01-01T17:50:35+00:00",
+  "titel": "Videos in sozialen Medien zeigen mutmaßliche Täter: Blitzer am Berliner Mehringdamm in Silvesternacht gesprengt",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Berliner Verlag",
+   "Funke",
+   "Holtzbrinck/DvH"
+  ],
+  "berlin": 3,
   "bund": 1
  }
 ]
