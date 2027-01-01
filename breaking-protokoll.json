@@ -1,41 +1,5 @@
 [
  {
-  "zeit": "2026-12-10T09:00:34+00:00",
-  "titel": "Ministerpräsidentenkonferenz: Siegmund fühlt sich vor Ministerpräsidentenkonferenz »nicht isoliert«",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Deutschlandradio",
-   "FAZ",
-   "Funke",
-   "Holtzbrinck/DvH",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 1,
-  "bund": 8
- },
- {
-  "zeit": "2026-12-10T09:50:39+00:00",
-  "titel": "„Ich habe mich an Donald Trump erinnert“ – Buchsteiner beobachtet Siegmund in Berlin",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Deutschlandradio",
-   "FAZ",
-   "Holtzbrinck/DvH",
-   "Spiegel",
-   "Springer",
-   "Süddeutsche",
-   "taz"
-  ],
-  "berlin": 0,
-  "bund": 9
- },
- {
   "zeit": "2026-12-10T10:10:38+00:00",
   "titel": "Ministerpräsidentenkonferenz: Siegmund: Finanzminister nimmt Kassensturz vor",
   "ausgeloest": false,
@@ -4052,5 +4016,29 @@
   ],
   "berlin": 0,
   "bund": 6
+ },
+ {
+  "zeit": "2027-01-01T06:00:34+00:00",
+  "titel": "Silvester-Bilder: So heißt die Welt 2027 willkommen",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Süddeutsche"
+  ],
+  "berlin": 1,
+  "bund": 2
+ },
+ {
+  "zeit": "2027-01-01T06:00:34+00:00",
+  "titel": "Toter durch Feuerwerk, brennende Barrikaden, Kugelbomben vom Dach geschossen – So lief Silvester",
+  "ausgeloest": false,
+  "redaktionen": [
+   "Agentur",
+   "Funke",
+   "Springer"
+  ],
+  "berlin": 1,
+  "bund": 2
  }
 ]
