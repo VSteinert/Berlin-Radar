@@ -1,17 +1,5 @@
 [
  {
-  "zeit": "2026-12-10T07:30:34+00:00",
-  "titel": "Frost, Schnee und Glätte für Berlin und Brandenburg angekündigt",
-  "ausgeloest": false,
-  "redaktionen": [
-   "ARD",
-   "Agentur",
-   "Funke"
-  ],
-  "berlin": 2,
-  "bund": 1
- },
- {
   "zeit": "2026-12-10T07:50:33+00:00",
   "titel": "+++ Nachrichten zu Sachsen-Anhalt +++: Erste Ministerpräsidentenkonferenz mit der AfD",
   "ausgeloest": false,
@@ -4060,5 +4048,19 @@
   ],
   "berlin": 1,
   "bund": 6
+ },
+ {
+  "zeit": "2027-01-01T02:10:33+00:00",
+  "titel": "Silvester-Ticker: ++ Dutzende Festnahmen wegen Böller-Angriffen in Berlin ++",
+  "ausgeloest": false,
+  "redaktionen": [
+   "ARD",
+   "Agentur",
+   "Deutschlandradio",
+   "Holtzbrinck/DvH",
+   "Süddeutsche"
+  ],
+  "berlin": 1,
+  "bund": 4
  }
 ]
